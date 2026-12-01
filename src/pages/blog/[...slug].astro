@@ -4,10 +4,13 @@ import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
-	}));
+	return posts.map((post) => {
+		const cleanSlug = post.data.slug || post.id.replace(/^\d+[_-]/, '').replace(/_/g, '-');
+		return {
+			params: { slug: cleanSlug },
+			props: post,
+		};
+	});
 }
 type Props = CollectionEntry<'blog'>;
 
@@ -15,6 +18,6 @@ const post = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} lang="es">
 	<Content />
 </BlogPost>

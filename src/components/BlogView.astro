@@ -1,0 +1,372 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from './BaseHead.astro';
+import Footer from './Footer.astro';
+import FormattedDate from './FormattedDate.astro';
+import Header from './Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { translateText } from '../i18n/autoTranslate';
+import type { Lang } from '../i18n/ui';
+import { translatePath } from '../i18n/utils';
+
+interface Props {
+	lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const translatedPosts = await Promise.all(
+	posts.map(async (post) => ({
+		...post,
+		translatedTitle: await translateText(post.data.title, lang),
+		translatedDescription: post.data.description
+			? await translateText(post.data.description, lang)
+			: '',
+	})),
+);
+
+const content = {
+	es: {
+		metaTitle: 'Blog',
+		pageTitle: 'BLOG GASTRONÓMICO',
+		pageSubtitle: 'Hablemos sobre los mejores bares y restaurantes de Valencia',
+		emptyText: 'Muy pronto publicaremos las primeras reseñas detalladas.',
+		cierreTitle: '¿BUSCAS DÓNDE IR AHORA MISMO?',
+		cierreText:
+			'Explora todos los locales probados en el mapa interactivo y filtra por barrio, presupuesto o tipo de plan.',
+		cierreBtn: 'Explorar el mapa completo →',
+	},
+	va: {
+		metaTitle: 'Blog',
+		pageTitle: 'BLOG GASTRONÒMIC',
+		pageSubtitle: 'Parlem sobre els millors bars i restaurants de València',
+		emptyText: 'Molt prompte publicarem les primeres ressenyes detallades.',
+		cierreTitle: 'BUSQUES ON ANAR ARA MATEIX?',
+		cierreText:
+			'Explora tots els locals provats al mapa interactiu i filtra per barri, pressupost o tipus de pla.',
+		cierreBtn: 'Explorar el mapa complet →',
+	},
+	en: {
+		metaTitle: 'Blog',
+		pageTitle: 'FOOD BLOG',
+		pageSubtitle: 'Stories and reviews from the best bars and restaurants in Valencia',
+		emptyText: 'Our first in-depth reviews are coming very soon.',
+		cierreTitle: 'LOOKING FOR WHERE TO EAT RIGHT NOW?',
+		cierreText:
+			'Explore every tested venue on the interactive map and filter by neighborhood, budget, or vibe.',
+		cierreBtn: 'Explore the full map →',
+	},
+}[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead title={`${content.metaTitle} | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			:root {
+				--accent: #d9381e;
+				--orange-brand: #ff6b4a;
+				--bg-light: #ffffff;
+				--text-main: #111111;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				scrollbar-width: none;
+				-ms-overflow-style: none;
+				width: 100%;
+				overflow-x: hidden;
+				background-color: #ffffff;
+			}
+
+			html::-webkit-scrollbar,
+			body::-webkit-scrollbar {
+				display: none;
+				width: 0;
+				height: 0;
+			}
+
+			body {
+				margin: 0;
+				padding: 0;
+				background-color: #ffffff;
+				color: var(--text-main);
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+				width: 100%;
+				overflow-x: hidden;
+			}
+
+			/* --- CABECERA DE TÍTULO UNIFICADA --- */
+			.page-header-title {
+				text-align: center;
+				padding: 0.6rem 1rem 0.55rem 1rem;
+				background: #ffffff;
+				border-bottom: 1px solid #eaeaea;
+			}
+
+			.page-header-title h1 {
+				margin: 0;
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+				font-size: 1.4rem;
+				font-weight: 500;
+				text-transform: uppercase;
+				letter-spacing: 2.5px;
+				color: #111111;
+				line-height: 1.15;
+			}
+
+			.page-header-subtitle {
+				margin: 0.2rem 0 0 0;
+				font-size: 0.75rem;
+				font-weight: 400;
+				color: #666666;
+				letter-spacing: 0.8px;
+				text-transform: uppercase;
+			}
+
+			/* --- CONTENIDO PRINCIPAL --- */
+			main {
+				width: 100%;
+				max-width: 100% !important;
+				margin: 0;
+				padding: 0;
+				background-color: #ffffff;
+			}
+
+			.blog-section {
+				max-width: 1020px;
+				margin: 0 auto;
+				padding: 4rem 1.5rem 5rem 1.5rem;
+			}
+
+			.blog-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 3rem 2rem;
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+
+			.blog-grid li:first-child {
+				grid-column: 1 / -1;
+				margin-bottom: 0.5rem;
+			}
+
+			.blog-card {
+				display: flex;
+				flex-direction: column;
+				text-decoration: none;
+				color: inherit;
+				transition: transform 0.2s ease;
+			}
+
+			.blog-card:hover {
+				transform: translateY(-4px);
+			}
+
+			.blog-img-wrap {
+				position: relative;
+				width: 100%;
+				aspect-ratio: 16 / 9;
+				overflow: hidden;
+				background-color: #f0f0f0;
+				margin-bottom: 0.95rem;
+			}
+
+			.blog-grid li:first-child .blog-img-wrap {
+				aspect-ratio: 21 / 9;
+			}
+
+			.blog-img-wrap img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+				border-radius: 0 !important;
+				transition: transform 0.35s ease;
+			}
+
+			.blog-card:hover .blog-img-wrap img {
+				transform: scale(1.03);
+			}
+
+			.blog-meta {
+				font-size: 0.72rem;
+				font-weight: 700;
+				letter-spacing: 1.1px;
+				text-transform: uppercase;
+				color: var(--orange-brand);
+				margin-bottom: 0.4rem;
+			}
+
+			.blog-title {
+				margin: 0 0 0.45rem 0;
+				color: #111111;
+				font-size: 1.15rem;
+				font-weight: 800;
+				letter-spacing: 0.5px;
+				text-transform: uppercase;
+				line-height: 1.25;
+				transition: color 0.2s ease;
+			}
+
+			.blog-grid li:first-child .blog-title {
+				font-size: 1.55rem;
+			}
+
+			.blog-card:hover .blog-title {
+				color: var(--orange-brand);
+			}
+
+			.blog-excerpt {
+				margin: 0;
+				font-size: 0.9rem;
+				line-height: 1.55;
+				color: #444444;
+			}
+
+			.blog-empty {
+				text-align: center;
+				color: #666666;
+				font-size: 0.95rem;
+				padding: 2rem 0;
+			}
+
+			/* --- FRANJA DE CIERRE UNIFICADA --- */
+			.franja-cierre {
+				width: 100%;
+				padding: 4.5rem 1.5rem;
+				background-color: #111111;
+				color: #ffffff;
+			}
+
+			.cierre-center {
+				max-width: 720px;
+				margin: 0 auto;
+				text-align: center;
+			}
+
+			.franja-title {
+				margin: 0;
+				font-size: 1.55rem;
+				font-weight: 500;
+				letter-spacing: 2.5px;
+				text-transform: uppercase;
+				color: #ffffff;
+			}
+
+			.cierre-center p {
+				margin: 1.2rem 0 0 0;
+				font-size: 1.02rem;
+				line-height: 1.7;
+				opacity: 0.85;
+			}
+
+			.franja-footer {
+				text-align: center;
+				margin-top: 2rem;
+			}
+
+			.ver-mas-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.5rem;
+				color: #ffffff;
+				text-decoration: none;
+				font-size: 0.88rem;
+				font-weight: 500;
+				letter-spacing: 1.8px;
+				text-transform: uppercase;
+				padding-bottom: 4px;
+				border-bottom: 1px solid transparent;
+				transition: opacity 0.2s ease, border-color 0.2s ease;
+			}
+
+			.ver-mas-link:hover {
+				opacity: 0.8;
+				border-bottom-color: currentColor;
+			}
+
+			@media (max-width: 720px) {
+				.blog-section {
+					padding: 2.5rem 1.25rem 3.5rem 1.25rem;
+				}
+				.blog-grid {
+					grid-template-columns: 1fr;
+					gap: 2.25rem;
+				}
+				.blog-grid li:first-child .blog-img-wrap {
+					aspect-ratio: 16 / 9;
+				}
+				.blog-grid li:first-child .blog-title {
+					font-size: 1.25rem;
+				}
+				.franja-cierre {
+					padding: 3.5rem 1.25rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+
+		<div class="page-header-title">
+			<h1>{content.pageTitle}</h1>
+			<p class="page-header-subtitle">{content.pageSubtitle}</p>
+		</div>
+
+		<main>
+			<section class="blog-section">
+				{translatedPosts.length > 0 ? (
+					<ul class="blog-grid">
+						{translatedPosts.map((post) => {
+							const cleanSlug = post.data.slug || post.id.replace(/^\d+[_-]/, '').replace(/_/g, '-');
+							return (
+								<li>
+									<a href={translatePath(`/blog/${cleanSlug}/`, lang)} class="blog-card">
+										{post.data.heroImage && (
+											<div class="blog-img-wrap">
+												<Image width={960} height={480} src={post.data.heroImage} alt={post.translatedTitle} />
+											</div>
+										)}
+										<div class="blog-meta">
+											<FormattedDate date={post.data.pubDate} />
+										</div>
+										<h2 class="blog-title">{post.translatedTitle}</h2>
+										{post.translatedDescription && (
+											<p class="blog-excerpt">{post.translatedDescription}</p>
+										)}
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				) : (
+					<p class="blog-empty">{content.emptyText}</p>
+				)}
+			</section>
+
+			<section class="franja-cierre">
+				<div class="cierre-center">
+					<h2 class="franja-title">{content.cierreTitle}</h2>
+					<p>{content.cierreText}</p>
+					<div class="franja-footer">
+						<a href={translatePath('/mapa', lang)} class="ver-mas-link">{content.cierreBtn}</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,156 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+interface Props {
+	title: string;
+	subtitle?: string;
+	description: string;
+}
+
+const { title, subtitle, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} />
+		<style>
+			:root {
+				--accent: #d9381e;
+				--orange-brand: #ff6b4a;
+				--bg-light: #ffffff;
+				--text-main: #111111;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				scrollbar-width: none;
+				-ms-overflow-style: none;
+				width: 100%;
+				overflow-x: hidden;
+				background-color: #ffffff;
+			}
+
+			html::-webkit-scrollbar,
+			body::-webkit-scrollbar {
+				display: none;
+				width: 0;
+				height: 0;
+			}
+
+			body {
+				margin: 0;
+				padding: 0;
+				background-color: #ffffff;
+				color: var(--text-main);
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+				width: 100%;
+				overflow-x: hidden;
+			}
+
+			/* --- CABECERA DE TÍTULO UNIFICADA --- */
+			.page-header-title {
+				text-align: center;
+				padding: 0.6rem 1rem 0.55rem 1rem;
+				background: #ffffff;
+				border-bottom: 1px solid #eaeaea;
+			}
+
+			.page-header-title h1 {
+				margin: 0;
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+				font-size: 1.4rem;
+				font-weight: 500;
+				text-transform: uppercase;
+				letter-spacing: 2.5px;
+				color: #111111;
+				line-height: 1.15;
+			}
+
+			.page-header-subtitle {
+                margin: 0.2rem 0 0 0;
+                font-size: 0.75rem;
+                font-weight: 400;
+                color: #666666;
+                letter-spacing: 0.8px;
+                text-transform: uppercase;
+            }
+
+			/* --- CONTENIDO LEGAL --- */
+			main {
+				width: 100%;
+				max-width: 100% !important;
+				margin: 0;
+				padding: 0;
+				background-color: #ffffff;
+			}
+
+			.legal-container {
+				max-width: 780px;
+				margin: 0 auto;
+				padding: 3.5rem 1.5rem 4.5rem 1.5rem;
+				font-size: 0.98rem;
+				line-height: 1.75;
+				color: #222222;
+				text-align: justify;
+			}
+
+			.legal-container :global(h2) {
+				margin: 2.2rem 0 0.75rem 0;
+				font-size: 1.12rem;
+				font-weight: 800;
+				letter-spacing: 0.6px;
+				text-transform: uppercase;
+				color: #111111;
+				text-align: left;
+			}
+
+			.legal-container :global(h2:first-child) {
+				margin-top: 0;
+			}
+
+			.legal-container :global(p) {
+				margin: 0 0 1.1rem 0;
+			}
+
+			.legal-container :global(ul) {
+				margin: 0 0 1.25rem 0;
+				padding-left: 1.25rem;
+			}
+
+			.legal-container :global(li) {
+				margin-bottom: 0.5rem;
+			}
+
+			@media (max-width: 720px) {
+				.legal-container {
+					padding: 2.5rem 1.25rem 3.5rem 1.25rem;
+					text-align: left;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+
+		<div class="page-header-title">
+			<h1>{title}</h1>
+			{subtitle && <p class="page-header-subtitle">{subtitle}</p>}
+		</div>
+
+		<main>
+			<div class="legal-container">
+				<slot />
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>

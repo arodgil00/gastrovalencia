@@ -1,36 +1,40 @@
 ---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
 const today = new Date();
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Gastro Valencia. Todos los derechos reservados.
-	<div class="legal-links">
-		<a href="/aviso-legal">Aviso Legal</a> | 
-		<a href="/politica-de-privacidad">Política de Privacidad</a> | 
-		<a href="/politica-de-cookies">Política de Cookies</a>
-	</div>
+    &copy; {today.getFullYear()} Gastro Valencia. {t('footer.rights')}
+    <div class="legal-links">
+        <a href="/aviso-legal">{t('footer.legal')}</a> | 
+        <a href="/politica-de-privacidad">{t('footer.privacy')}</a> | 
+        <a href="/politica-de-cookies">{t('footer.cookies')}</a>
+    </div>
 </footer>
 
 <style>
-	footer {
-		padding: 2em 1em 4em 1em;
-		background: #fafafa;
-		color: #666;
-		text-align: center;
-		font-size: 0.9em;
-		border-top: 1px solid #eee;
-		margin-top: 3em;
-	}
-	.legal-links {
-		margin-top: 0.8em;
-	}
-	.legal-links a {
-		color: #666;
-		text-decoration: none;
-		margin: 0 0.4em;
-	}
-	.legal-links a:hover {
-		color: #d9381e;
-		text-decoration: underline;
-	}
+    footer {
+        padding: 2em 1em 4em 1em;
+        background: #ffffff;
+        color: #666;
+        text-align: center;
+        font-size: 0.9em;
+        border-top: 1px solid #eee;
+        margin-top: 0 !important;
+    }
+    .legal-links {
+        margin-top: 0.8em;
+    }
+    .legal-links a {
+        color: #666;
+        text-decoration: none;
+        margin: 0 0.4em;
+    }
+    .legal-links a:hover {
+        color: #d9381e;
+        text-decoration: underline;
+    }
 </style>

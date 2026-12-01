@@ -15,10 +15,15 @@ const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
 <style>
 	a {
 		display: inline-block;
-		text-decoration: none;
+		text-decoration: none !important;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		letter-spacing: 0.8px;
+	}
+	a:hover {
+		text-decoration: none !important;
 	}
 	a.active {
-		font-weight: bolder;
-		text-decoration: underline;
+		font-weight: 700;
+		text-decoration: none !important;
 	}
 </style>

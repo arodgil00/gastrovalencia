@@ -1,0 +1,314 @@
+﻿ID,Nombre,Zona,Categoría,Puntuación,Destacado,PrecioNivel,Almuerzo,Descripción
+restaurante_del_este,Restaurante del Este,La Saïdia,bulgaro,,false,,,Cocina búlgara y especialidades del este de Europa
+hundred1,Hundred Burgers,,burger,10,true,3,,Hamburguesería de referencia
+hundred2,Hundred Burgers,El Pla del Real,burger,10,true,3,,Hamburguesería de referencia
+hundred3,Hundred Burgers,Paterna,burger,10,true,3,,Hamburguesería de referencia. Versión casa americana
+hundred4,Hundred Burgers,Poblats Marítims,burger,10,true,3,,"Hamburguesería de referencia. Mercabañal, rollo street-food muy interesante"
+five-guys,Five Guys,Ciutat Vella,burger,10,true,2,,"Es literalmente lo que buscas si quieres una burger de fats food, donde te eliges tú los ingredientes. Las patatas son top"
+jenkins1,Jenkin's,Eixample,burger,8.5,false,3,,Hamburguesas premiadas y grill
+jenkins2,Jenkin's,Benicalap,burger,8.5,false,3,,Hamburguesas premiadas y grill
+jenkins3,Jenkin's,Algirós,burger,8.5,false,3,,Hamburguesas premiadas y grill
+jenkins4,Jenkin's,Poblats Marítims,burger,8.5,false,3,,Hamburguesas premiadas y grill. Mercader Cabañal
+soul1,Soul Coffee Beer,Paiporta,burger,8.5,false,3,,Cervecería y hamburguesas gourmet en Paiporta
+soul2,Street Soul,Ciutat Vella,burger,8.5,false,3,,"Cervecería y hamburguesas gourmet"
+circo1,Circo Burger,Eixample,burger,8,false,3,,Buenas hamburguesas
+circo2,Circo Burger,Ciutat Vella,burger,8,false,3,,Buenas hamburguesas
+circo3,Circo Burger,La Eliana,burger,8,false,3,,Buenas hamburguesas
+one-burger,One Burger,El Pla del Real,burger,8,false,3,,"Local genuino y buenas hamburguesas. Recomiendo coger la one burger, que era el rollo original del local."
+lamburguesa1,LaMburguesa,Ciutat Vella,burger,8,false,3,,Cadena local de hamburguesas gourmet
+lamburguesa2,LaMburguesa,Jesús,burger,8,false,3,,Cadena local de hamburguesas gourmet
+lamburguesa3,LaMburguesa,Camins al Grau,burger,8,false,3,,Cadena local de hamburguesas gourmet
+lamburguesa4,LaMburguesa,Godella,burger,8,false,3,,Cadena local de hamburguesas gourmet
+lamburguesa5,LaMburguesa,Godella,burger,8,false,3,,Cadena local de hamburguesas gourmet
+lamburguesa6,LaMburguesa,Bétera,burger,8,false,3,,Cadena local de hamburguesas gourmet
+foodo1,Foodo,Ciutat Vella,burger,7.5,false,3,,Hamburguesas y comida urbana
+foodo2,Foodo,Campanar,burger,7.5,false,3,,Hamburguesas y comida urbana. Nuevo centro
+temple-smash-burger,Temple Smash Burger,Castellón,burger,7.5,false,3,,Especialidad en smash burgers guarras en Castellón
+la-muralla,La Muralla,Villarreal,burger,7.5,false,3,,Hamburguesería en Villarreal
+antiga,Antiga,Benimaclet,burger,,false,,,Hamburguesería
+duality-smash-burger,Duality Smash Burger,Ciutat Vella,burger,,false,,,Especialidad en smash burgers para take away
+street-by-roberts,Street by Roberts,Eixample,burger,,false,2,,Street food y hamburguesas.
+ikore-kofi,Ikore Kofi,Eixample,cafeteria-especialidad,0,false,1,,Tostador y cafetería de especialidad
+blackbird,Blackbird,Eixample,cafeteria-especialidad,,false,,,Café de especialidad y repostería artesana propia en Ruzafa.
+fav-coffee,Fav Coffee,Ciutat Vella,cafeteria-especialidad,,false,,,Café de especialidad (pendiente de visitar).
+bastard1,Bastard Coffee & Kitchen,Eixample,cafeteria-moderna,9,false,3,,Cafetería moderna con brunch de estilo americano
+bastard2,Bastard Coffee & Kitchen,,cafeteria-moderna,9,false,3,,Cafetería moderna con brunch de estilo americano
+bastard3,Bastard Coffee & Kitchen,,cafeteria-moderna,9,false,3,,Cafetería moderna con brunch de estilo americano
+dulce-de-leche1,Dulce de Leche,Ciutat Vella,cafeteria-moderna,8.5,false,1,,Pastelería y cafetería moderna con variada barra de tartas y dulces
+dulce-de-leche2,Dulce de Leche,Extramurs,cafeteria-moderna,8.5,false,1,,Pastelería y cafetería moderna con variada barra de tartas y dulces
+dulce-de-leche3,Dulce de Leche,Eixample,cafeteria-moderna,8.5,false,1,,Pastelería y cafetería moderna con variada barra de tartas y dulces
+dulce-de-leche4,Dulce de Leche,Camins al Grau,cafeteria-moderna,8.5,false,1,,"Pastelería y cafetería moderna con variada barra de tartas y dulces"
+cofix,Cultura Coffee Republic,Algirós,cafeteria-moderna,8.5,false,1,,"Cafetería moderna y rápida"
+la-petite-brioche,La Petite Brioche,Eixample,cafeteria-moderna,,false,,,Cafetería acogedora con bollería artesana y meriendas
+pasaje-94,Pasaje 94,Ciutat Vella,cafeteria-moderna,,false,,,"Cafetería y espacio con encanto. Interesante visita"
+la-mas-bonita2,La Más Bonita,Eixample,cafeteria-moderna | neotradicional,8.5,false,3,,"Cafetería, brunch y comidas modernas"
+la-mas-bonita3,La Más Bonita,Eixample,cafeteria-moderna | neotradicional,8.5,false,3,,"Cafetería, brunch y comidas modernas"
+la-mas-bonita1,La Más Bonita,Poblats Marítims,cafeteria-moderna | neotradicional | turismo,8.5,false,3,,"Cafetería, brunch y comidas frente al mar, de estilo mediterráneo. Playa de la Patacona"
+valor1,Chocolatería Valor,Ciutat Vella,cafeteria-tradicional,10,true,1,,Chocolatería tradicional con churros
+valor2,Chocolatería Valor,Ciutat Vella,cafeteria-tradicional,10,false,1,,Chocolatería tradicional con churros
+valor3,Chocolatería Valor,Camins al Grau,cafeteria-tradicional,10,false,1,,Chocolatería tradicional con churros. Dentro del Corte Ingles (Av. Francia)
+orxateria-daniel1,Horchatería Daniel,Alboraya,cafeteria-tradicional,10,true,2,,Cuna histórica de la horchata tradicional y fartons en Alboraya
+subies1,Horchatería Subies,Almácera,cafeteria-tradicional,10,true,2,,Horchatería artesana tradicional
+els-sariers,Horchatería Els Sariers,Benimaclet,cafeteria-tradicional,10,false,2,,Horchatería tradicional. Buena terraza
+panach,Horchatería Panach,Alboraya,cafeteria-tradicional,10,false,2,,Horchata artesana de autor en Alboraya
+rin,Horchatería Rin,Benimaclet,cafeteria-tradicional,10,false,2,,Horchatería tradicional en Valencia
+cal_carrero,Cal Carrero,Patraix,cafeteria-tradicional | esmorzaret,,false,,,Especialidad en esmorzaret
+horno-hugo-rodriguez,Horno Hugo Rodríguez,Extramurs,cafeteria-tradicional | panaderia,8,false,1,,Horno y pastelería tradicional
+la-beata-ines,Horno La Beata Inés,Mareny de Barraquetes,cafeteria-tradicional | panaderia,8,false,1,,Horno mítico todo su producto ser tamaño XXL
+santa-catalina1,Horchatería Santa Catalina,Ciutat Vella,cafeteria-tradicional | turismo,10,true,1,,Horchatería y chocolatería histórica. Especialidad en buñuelos y chocolate caliente. Lugar emblemático
+santa-catalina2,La Terraza de Santa Catalina,Ciutat Vella,cafeteria-tradicional | turismo,10,false,1,,Horchatería y chocolatería histórica. Especialidad en buñuelos y chocolate caliente
+orxateria-daniel2,Horchatería Daniel,Ciutat Vella,cafeteria-tradicional | turismo,10,false,2,,Orxatería emblemática de Valencia. Sitio muy recomendado
+orxateria-daniel3,Horchatería Daniel,Eixample,cafeteria-tradicional | turismo,10,false,2,,Orxatería emblemática de Valencia. Sitio muy recomendado. Dentro de Mercado de Colon
+subies2,Horchatería Subies,Ciutat Vella,cafeteria-tradicional | turismo,10,false,2,,Horchatería artesana tradicional
+bunyols-bienve,Bunyols Bienve,Eixample,cafeteria-tradicional | turismo,,false,,,Puesto ambulante de buñuelos. Abre únicamente en fallas. Visita muy recomendada
+five-coffee,Five Coffee,Eixample,Cafetería de especialidad,,false,2,,Cafetería de especialidad urbana
+ramen_sur_y_norte,Ramen Sur y Norte,Extramurs,chino,,false,,,Restaurante chino especializado en fideos y noodles artesanales
+apotheke,Apotheke Cocktail Bar,Eixample,cocteleria,9.5,true,2,,Coctelería speakeasy ambientada en los años 20. Experiencia muy recomendada. Recomendado reservar
+portafoglio,Pizza a Portafoglio,Eixample,cocteleria,,true,2,,Pizzaería italiana para llevar
+beach_club,Marina Beach Club,Poblats Marítims,Coctelería,,false,4,,"Lugar de ocio junto a la playa. Cócteles, piscina, tumbonas, fiesta... Buen ambiente para turistas"
+mi_gente,Mi Gente,Extramurs,colombiano,6.5,false,2,,Cocina colombiana tradicional
+bear_chicken,Bear Chicken,Extramurs,coreano,5,false,2,,Lugar de comida rápida coreana. Pollo frito coreano y corn dogs. El trato no es muy bueno
+qiqihary,Qiqihary New Korean BBQ,Bonaire,coreano,,false,,,Local muy recomendado de barbacoa y brasas al estilo coreano en Bonaire
+la_taula_de_yoon,La Taula de Yoon,Eixample,coreano,,false,,,Cocina casera coreana
+xiong_he_jia,Xiong He Jia,Extramurs,dumplings,,false,,,Cocina taiwanesa y dumplings tradicionales
+vapor_dumpling_bar,Vapor Dumpling Bar,Eixample,dumplings,,false,,,Local de moda en Ruzafa de dumplings fusion
+el_nino_lloron,El Niño Llorón,,esmorzaret | supermercado,,false,,,Ultramarinos y charcutería con posibilidad de bocadillos para llevar
+spicy_soul_hot_pot,Spicy Soul Hot Pot,Extramurs,hot-pot,,false,,,Hot pot chino picante en caldera tradicional
+swagat1,Swagat,Eixample,indio,9,true,2,,Especialidades de la India y curry.
+swagat2,Swagat 2,Camins al Grau,indio,9,true,2,,Especialidades de la India y curry.
+swagat3,Swagat,Torrent,indio,9,true,2,,Especialidades de la India y curry.
+swagat4,Swagat,La Eliana,indio,9,true,2,,"Especialidades de la India y curry."
+indian_garden,Indian Garden,Extramurs,indio,8.5,true,3,,Restaurante de cocina tradicional india.
+grosso_napoletano1,Grosso Napoletano,Ciutat Vella,italiano,8.5,false,2,,Restaurante de pizza napolitana con estética muy chula
+grosso_napoletano2,Grosso Napoletano,Algiros,italiano,8.5,false,2,,Restaurante de pizza napolitana con estética muy chula. Cerca de Plaza Xúquer
+grosso_napoletano3,Grosso Napoletano,Alfafar,italiano,8.5,false,2,,Restaurante de pizza napolitana con estética muy chula
+spacca_napoli1,Spacca Napoli,Extramurs,italiano,8,false,2,,Restaurante napolitano de pizzas en horno de piedra y platos típico italianos
+spacca_napoli2,Spacca Napoli 2.0,Eixample,italiano,8,false,2,,Auténtica pizza napolitana
+pizzeria_ja_fritta,Pizzería Já Fritta,El cabanyal,italiano,,false,3,,Especialidad en pizza frita napolitana. Para llevar
+santa_rita,Santa Rita,Ciutat Vella,italiano,,false,4,,Trattoria y pizzería
+san_tomasso,Santa Rita,Ciutat Vella,italiano,,false,4,,Trattoria y pizzería
+italena,Italeña,L'Eliana,italiano,,false,,,Restaurante italiano en L'Eliana
+i_grullaio,I' Grullaio,Extramurs,italiano,,false,,,Cocina italiana
+la_shawarmeria,La Shawarmería,Algiros,kebab,10,true,2,,Lugar de referencia en shawarma en Valencia
+el_rey_de_istanbul,El Rey de Istanbul,Campanar,kebab,9,false,2,,Kebab y comida turca. En la parte de abajo de Nuevo Centro
+serendipia,Serendipia,Eixample,kebab,8,false,8,,Döner kebab y platos turcos
+kings_corner1,King's Corner Brasil,L'Olivereta,kebab,7.5,false,2,,Local de french tacos y kebabs
+kings_corner1,King's Corner Primado Reig,Benimaclet,kebab,7.5,false,2,,Local de french tacos y kebabs
+kebab_farhan,Kebab Farhan,Benimaclet,kebab,,false,,,Döner kebab popular en Benimaclet
+hommus,Hommus,Eixample,kebab,,false,,,Especialidad en falafel y cocina del Medio Oriente
+johnny_usta,Johnny Usta,Ciutat Vella,kebab,,false,,,Döner kebab artesanal
+brasas_turcas,Brasas Turcas,Campanar,kebab,,false,,,Especialidad en carnes turcas a la brasa
+munzur_grill,Munzur Grill,La Saidia,kebab,,false,,,Parrilla turca y döner
+sahara_kebab,Sahara Kebab,Patraix,kebab,,false,,,Döner kebab y durum.
+almunia,Almunia,Ciutat Vella,marroqui,9.5,true,2,,Restaurante de cocina tradicional marroquí y cuscús. Muy buen menú de comida entre semana
+balansiya,Balansiya,Algirós,marroqui,9,true,3,,Restaurante andalusí y marroquí tradicional
+aladwaq,Aladwaq,Ciutat Vella,marroqui,,false,,,Cocina árabe y marroquí
+lindala,Líndala Restobar,Poblats Marítims,neotradicional,10,true,3,,"Restobar de cocina neotradicional en el entorno marítimo de Valencia, gran nivel de carta gracias a su chef Julio Rodríguez"
+pope,Ultramarinos Pope,El Pla del Real,neotradicional,9,true,3,6 - 10 €,Ultramarinos y delicatessen con una selección de productos y una propuesta para comer o picar. Combina el espíritu de una tienda gourmet con el de un local gastronómico informal.
+pope_deli,Pope Delicatessen,Eixample,neotradicional,9,false,3,6 - 10 €,"Deli de inspiración neoyorquina especializado en pastrami preparado a diario y sándwiches contundentes. Una propuesta para quienes buscan sabores clásicos de los delicatessen de Nueva York."
+la_picaeta,La Picaeta,Eixample,neotradicional,8,false,2,,"Un local de cocina neotradicional donde las tapas y los platos para compartir son los protagonistas. Una buena opción para alargar el tapeo en el Eixample."
+turqueta,Turqueta,Eixample,neotradicional,8,false,3,,Restaurante del grupo Saona inspirado en Menorca: una propuesta mediterránea actual que busca trasladar al comedor el ambiente relajado y luminoso de la isla.
+tagomago,Tagomago,Eixample,neotradicional,8,false,3,,"Restaurante del grupo Saona con una propuesta mediterránea de aire más gastronómico, donde el producto y las influencias de otras cocinas aportan un toque contemporáneo."
+begin_mar,Begin Profundidades Marinas,Ciutat Vella,neotradicional,8.5,false,3,,"Cocina real food en un espacio inmersivo inspirado en las profundidades marinas. Una propuesta de sabores mediterráneos e internacionales en un entorno tematizado."
+saona1,Saona,Eixampe,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona2,Saona,Algirós,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona3,Saona,El Pla del Real,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona4,Saona,Ciutat Vella,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona5,Saona,Rascanya,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir. Está en el centro comercial Arena."
+saona6,Saona,El Pla del Real,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona7,Saona,Eixample,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona8,Saona,Camins al Grau,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir. Está en el centro comercial Aqua."
+saona9,Saona,Ciutat Vella,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona10,Saona,Camins al Grau,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona11,Saona,Benicalap,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona12,Saona,Quatre Carreres,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona13,Saona,Alfafar,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+saona14,Saona,Paterna,neotradicional,7.5,false,2,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir. Está en Heron City."
+begin_inv,Begin Invernadero,Algiros,neotradicional,8,false,3,,"Cocina real food en un espacio que recrea un invernadero, rodeado de vegetación. Su propuesta combina ingredientes frescos y platos de inspiración mediterránea e internacional; también cuenta con menú para estudiantes."
+voltereta_manhattan,Voltereta Manhattan,Eixample,neotradicional,8,false,3,,"Un restaurante inmersivo inspirado en Nueva York, con estética urbana y una propuesta gastronómica internacional. En ocasiones, la experiencia se completa con música en directo."
+voltereta_kyoto,Voltereta Kyoto,Camins al Grau,neotradicional,5.5,false,3,,"Un restaurante temático inspirado en Japón y en la estética de Kioto, con una ambientación pensada para trasladarte a otro lugar y una propuesta gastronómica de influencias asiáticas."
+saona_casino,Saona Casino,Ciutat Vella,neotradicional,,false,,,"Cocina mediterránea informal en un ambiente cuidado y acogedor. Su carta combina platos de inspiración tradicional con toques actuales, en formato ideal para compartir."
+begin_jard,Begin Jardín Secreto,Eixample,neotradicional,8,false,3,,"Cocina real food en un espacio que recrea un jardín secreto, con vegetación y una ambientación muy cuidada. La carta combina sabores mediterráneos e internacionales."
+begin_huerta,Begin Huerta,Camins al Grau,neotradicional,8,false,3,,"Cocina real food en un espacio inspirado en la huerta valenciana, con protagonismo de los ingredientes vegetales y de temporada y una carta de influencias mediterráneas e internacionales."
+begin_origen,Begin Origen,Benicalap,neotradicional,8,false,3,,Cocina real food en un espacio de ambientación selvática y artesanal. La experiencia combina una decoración inmersiva con una carta de inspiración mediterránea e internacional.
+voltereta_casa,Voltereta Casa,Benicalap,neotradicional,,false,3,,"Un restaurante temático que recrea el ambiente de una casa y evoca la cocina casera y los sabores de siempre, con platos reconocibles reinterpretados y guiños a distintas culturas."
+voltereta_bali,Voltereta Bali,Eixample,neotradicional,,false,3,,"Un restaurante inmersivo ambientado en una jungla tropical de Bali. La decoración envolvente acompaña una carta de inspiración asiática e internacional."
+honest_greens,Honest Greens,Ciutat Vella,neotradicional,8.5,false,2,,"Cocina saludable basada en ingredientes frescos y de temporada, con platos personalizables, opciones vegetales y proteínas cocinadas al momento. Una alternativa informal para comer bien."
+ultramarinos_huerta,Ultramarinos Huerta,Eixample,neotradicional,8.5,false,3,,"Bar de tapas con una propuesta inspirada en los sabores de la huerta valenciana. Cocina informal para descubrir producto y platos pensados para compartir."
+bar_cassalla,Bar Cassalla,Extramurs,neotradicional,8,false,3,10 - 12 €,"Bar de barrio frente al antiguo Mercado de Abastos, con una propuesta centrada en la barra, la chacinería, los quesos artesanos y la parrilla. La cassalla pone el acento valenciano."
+bar_mistela,Bar Mistela,Rascanya,neotradicional,8,false,3,,"Bar de barrio en la zona de Benicalap-Torrefiel, con almuerzos y bocadillos como parte importante de su oferta. También sirve platos del día, guisos y arroces de cocina casera."
+bajoqueta_bar,Bajoqueta Bar,Campanar,neotradicional,,false,,,"Bar de Campanar de cocina informal, con tapas y platos para compartir. Una propuesta de aire valenciano para una comida distendida o un picoteo."
+ardacho,Ardacho,Extramurs,neotradicional,,false,,,"Bar y restaurante de cocina neotradicional, con una propuesta informal que combina referencias a la cocina de siempre y un enfoque actual."
+camaleon,Restaurante Camaleón,Extramurs,neotradicional,,false,,,Restaurante de cocina neotradicional que parte de sabores reconocibles y les da un enfoque actual. Una opción para sentarse a comer en un ambiente informal.
+fun_tastik,Fun-tastik,Eixample,neotradicional,,false,,,"Restaurante de cocina informal y enfoque neotradicional, con una propuesta desenfadada para compartir y disfrutar de una comida o cena sin demasiadas formalidades."
+piscolabis_barra,Piscolabis Barra,Eixample,neotradicional,,false,,,"Barra gastronómica en la que los pequeños bocados y las tapas marcan el ritmo. Un lugar para tomar algo, picar varios platos y acompañarlos con una copa de vino."
+barbaric,Barbaric,Jesús,neotradicional,,false,,,"Bar de cocina neotradicional en el barrio de Jesús, con una propuesta informal para comer o picar en un ambiente cercano."
+no_bar_ricard_camarena,NO BAR by Ricard Camarena,Ponblats Marítims,neotradicional,,false,,,"Bar de estilo popular impulsado por Ricard Camarena en el Cabanyal, que revisita la cultura del bar valenciano con bocadillos, producto de mercado y una barra de carácter propio."
+palace_fesol,Palace Fesol,Eixample,neotradicional | arrocería,,false,,,"Casa histórica de la cocina valenciana, con más de un siglo de trayectoria familiar. Su carta pone el foco en los arroces y en recetas tradicionales como el all i pebre y la titaina."
+vermudez,Vermúdez,Extramurs,neotradicional | esmorzaret,9,false,3,8 - 10 €,"Vermutería de ambiente animado con tapas y platos para compartir, inspirados en la cocina de siempre. A su propuesta se han sumado los almuerzos, además del aperitivo y el vermut."
+bar_cremaet,Bar Cremaet,Camins al Grau,neotradicional | esmorzaret,8,false,3,10 - 12 €,"Un bar valenciano donde el esmorzar ocupa un lugar central y el cremaet es parte de la identidad. Su oferta incluye bocadillos, tapas, chacinería, brasa y arroces."
+la_chata_ultramarinos,La Chata Ultramarinos,Eixample,neotradicional | esmorzaret,,false,,,"Ultramarinos de aire tradicional con cocina casera valenciana y un punto creativo. También organiza esmorzaret los viernes y sábados, con bocadillos inspirados en recetas de siempre."
+taberna_el_carrer,Taberna El Carrer,Campanar,neotradicional | esmorzaret,,false,,,"Taberna de Campanar con cocina de inspiración tradicional y ambiente de bar de barrio. Su propuesta incluye esmorzaret y platos informales para disfrutar sin complicaciones."
+plattering,Plattering,Eixample,neotradicional | esmorzaret,,false,,,"Local especializado en esmorzaret, con bocadillos y tortilla de patata como protagonistas. Una parada para disfrutar del almuerzo valenciano en clave informal."
+vaqueta,Vaqueta Gastro Mercat,Ciutat Vella,neotradicional | turismo,,false,4,,"Gastromercado junto al Mercado Central, con acceso a través de una antigua verdulería. Su propuesta reúne producto local, platos para compartir, arroces valencianos, carnes maduradas y guiños a otras cocinas."
+honest-greens,Honest Greens,Ciutat Vella,neotradicoional | cafeteria-moderna,8.5,false,3,,"Bowls interesantes. Comida vegetariana, veggie y realfooder"
+raimundo1,Raimundo Panadería,Extramurs,panaderia,10,true,2,,"Horno emblemático de la ciudad de Valencia, en Ángel Guimerá"
+aspai1,Aspai Obrador,Extramurs,panaderia,10,true,2,,"Obrador de pan de muy buena calidad. Muy buen horno, y muy buenos productos"
+aspai2,Aspai Obrador,Eixample,panaderia,10,true,2,,"Obrador de pan de muy buena calidad. Muy buen horno, y muy buenos productos"
+aspai3,Aspai Obrador,Eixample,panaderia,10,true,2,,"Obrador de pan de muy buena calidad. Muy buen horno, y muy buenos productos"
+aspai4,Aspai Obrador,El Pla del Real,panaderia,10,true,2,,"Obrador de pan de muy buena calidad. Muy buen horno, y muy buenos productos"
+raimundo2,Raimundo Panadería,Jesús,panaderia,,false,,,Horno emblemático de la ciudad de Valencia
+rinconcito_peruano,El Rinconcito Peruano,Extramurs,peruano,9,true,2,,Cocina peruana tradicional y ceviches
+rinconcito_peruano_brasas,El Rinconcito Peruano con Brasas,Extramurs,peruano,9,true,2,,Cocina peruana tradicional y ceviches
+city_poke1,City Poké,Ciutat Vella,poke,7.5,false,1,,Bowls de poké hawaiano saludable
+city_poke2,City Poké,Campanar,poke,7.5,false,1,,Bowls de poké hawaiano saludable
+city_poke3,City Poké,Campanar,poke,7.5,false,1,,Bowls de poké hawaiano saludable
+city_poke4,City Poké,Benimaclet,poke,7.5,false,1,,Bowls de poké hawaiano saludable
+ryukishin,Ryukishin,Eixample,ramen,9.5,true,2,,Restaurante de ramen muy top
+yummy,Yummy Ramen,Ciutat Vella,ramen,8.5,true,2,,Ramen artesanal y platos de fideos. Sitia muy recomendado
+udon1,Udon,Ciutat Vella,ramen,7.5,false,2,,Noodle bar y comida asiática. Buen menú semanal
+udon2,Udon Aqua,Camins al Grau,ramen,7.5,false,2,,Noodle bar y comida asiática. Buen menú semanal
+udon_cs,Udon Salera,Castellón,ramen,7.5,false,2,,Noodle bar y comida asiática. Buen menú semanal
+buga1,Buga Ramen,Benicmaclet,ramen,,false,,,Ramen ambientado en cultura pop y anime
+buga2,Buga Ramen 2,Ciutat Vella,ramen,,false,,,Ramen ambientado en cultura pop y anime
+natsu1,Natsu Ramen,Ciutat Vella,ramen,,false,,,Especialidad en ramen
+natsu2,Natsu Ramen,Alicante,ramen,,false,,,Especialidad en ramen
+ryukishin2,Ryukishin Sushi,Benicalap,ramen | sushi,,false,,,Restaurante de sushi y ramen
+sie7e_sushi_ramen,Sie7e Sushi & Ramen,Extramurs,ramen | sushi,,false,,,"Ramen y sushi (pendiente de visitar)."
+rausell,Rausell,Extramurs,restaurante,10,true,4,7 - 15 €,"Restaurante clásico y casa de comidas para llevar. Gran variedad de platos tradicionales valencianos y producto de calidad. Uno de los pocos locales de valencia que todavía conservan nuestras bravas auténticas, imprescindible probarlas"
+bar_ricardo,Bar Ricardo,Extramurs,restaurante,10,true,4,10 - 12 €,Emblemático bar-restaurante de marisco y tapas valencianas
+el_famos,Casa El Famós,Algirós,restaurante,10,true,4,10 - 12 €,"Arrocería tradicional en plena huerta valenciana"
+matoque,Matoque,Eixample,restaurante,9.5,true,3,,"Restaurante de tapas de estilo neotradicional, con platos pensados para compartir y una cocina que combina sabores reconocibles con una presentación y un enfoque actuales."
+el_portet_del_marina,El Portet del Marina,Poblats Marítims,restaurante,9,false,4,,Restaurante a pie de playa del Marina Beach Club
+panorama,Panorama,Poblats Marítims,restaurante,8,false,4,,Versión más elegante de restaurante del Marina Beach Club
+muro,Muro,Poblats Marítims,restaurante,,false,4,,Restaurante en la Marina con vistas al mar
+casa_montana,Casa Montaña,Poblats Marítims,restaurante,8.5,false,4,,"Histórica taberna del Cabanyal con una bodega centenaria"
+la_taska_sidreria,La Taska Sidrería,Eixample,restaurante,8.5,false,3,,Sidrería asturiana especializada en carnes
+jomi,Casa Jomi,Poblats Marítims,restaurante,,false,,,Restaurante de cocina tradicional en Natzaret
+raro,Somos Raro,El Pla del Real,restaurante,,false,,,Restaurante de cocina creativa
+la_taberna_casera,La Taberna Casera,Poblats Marítims,restaurante,,false,,,Restaurante de comida casera y raciones
+casa_borras_pinedo,Casa Borrás,Poblats del Sud,restaurante,,false,,8 - 10 €,Arrocería tradicional en Pinedo que también sirve buenos almuerzos
+restaurante_taberna_gallega,Restaurante Taberna Gallega,Eixample,restaurante,,false,,,Restaurante especializado en mariscos y cocina gallega
+nuria_brasserie,Nuria Brasserie,Extramurs,restaurante,,false,4,,"Gran local especializado en carnes a la brasa"
+casa_baina,Casa Baina,Catarroja,restaurante | arrocería,9.5,true,3,,"Gran arrocería en el entorno del Puerto de Catarroja y la Albufera, lugar muy recomendado de paella valenciana y arroces típicos valencianos"
+noray_puig,Arrocería Noray,El Puig,restaurante | arrocería,8.5,false,4,,Arrocería en primera línea de playa en El Puig
+la_chipirona,La Chipirona Playa,Poblats Marítims,restaurante | arrocería,9,false,3,,Arrocería y tapas junto a la playa
+flor_de_valencia,Flor de Valencia,Camins al Grau,restaurante | arrocería,,false,,,Arrocería y restaurante de cocina valenciana
+la_ferrera,La Ferrera,Poblats del Sud,restaurante | arrocería,,false,,,Arrocería junto al paseo marítimo de Pinedo
+la_genuina,La Genuina,Poblats del Sud,restaurante | arrocería,,false,,,Restaurante en una barraca valenciana tradicional. Especialidad en arroces melosos
+va_de_bo_restaurant,Va de Bo Restaurant,El Pla del real,restaurante | arrocería,,false,5,,Arrocería y restaurante de cocina tradicional
+restaurante_napicol,Restaurante Napicol,Meliana,restaurante | arrocería,,false,4,,Arrocería y cocina de huerta en Meliana
+restaurante_yarza,Restaurante Yarza,Eixample,restaurante | arrocería,,false,5,,Arrocería y cocina de mercado en Cánovas
+casa_carmela,Casa Carmela,Poblats Marítims,restaurante | arrocería,,false,5,,Arrocería mítica con paellas a la leña junto al mar
+el_porton_de_sorni,El Portón de Sorní,Eixample,restaurante | arrocería,,false,4,,Arrocería y restaurante tradicional en la calle Sorní
+tabalet_pinedo,Tabalet Arrocería,Poblats del Sud,restaurante | arrocería,,false,,,Arrocería en la playa de Pinedo
+abi_pinedo,restaurant Abi,Poblats del Sud,restaurante | arrocería,,false,,,Arrocería junto a la playa de Pinedo
+casa_salvador_cullera,Casa Salvador,Cullera,restaurante | arrocería | turismo,9.5,true,4,,"Templo histórico de la paella junto a l'Estany de Cullera"
+azul,Azul,Poblats Marítims,restaurante | Coctelería,7.5,false,3,,Barecito al final del espigón norte de la Marina de Valencia. Ideal para tomar algo
+casa_baldo,Casa Baldo 1915,Ciutat Vella,restaurante | esmorzaret,8,false,3,10 - 12 €,"Establecimiento histórico de 1915, especializado en esmorzaret y comidas valencianas"
+maca_meu_castellon,Maca Meu,Castelló de la Plana,restaurante | esmorzaret,8.5,true,3,10 - 12 €,Especialidad en carnes y brasas junto al Teatro Principal
+la_lluna_de_valencia,La Lluna de Valencia,Almàssera,restaurante | esmorzaret | arrocería,8.5,false,4,10 - 12 €,"Restaurante típico valenciano en la horta nord, especializado en esmorzaret y arroces"
+la_garrofera_serra,La Garrofera,Serra,restaurante | esmorzaret | arrocería,9,true,3,,"Arroces a leña y esmorzarets a la brasa en plena Sierra Calderona. Lugar muy recomendado, gran ambiente familiar. Abre solo findes de semana"
+miel,Miel Polen Jalea Real,Ciutat Vella,supermercado,10,true,2,,Gran variedad de mieles y productos relacionados. Tienda histórica del centro de Valencia
+gargallo1,Jamones Juan Gargallo,Estramurs,supermercado,10,true,3,,Tienda de fiambres de alta calidad. Especialidad en jamones
+hyper-asia,Hyper Asia,Extramurs,supermercado,9.5,true,3,,Gran supermercado junto a la Estación del Norte. Especialidad en productos y utensilios de cocina asiáticos. También tiene sección sudamericana y árabe
+taj-mahal,Supermercado Taj Mahal Tres Cruces,L'Olivereta,supermercado,9.5,true,2,,"Productos árabes, latinos. Carne halal"
+dawfood,Dawfood,Extramurs,supermercado,8.5,false,3,,Supermercado pequeño tailandés. buen trato al cliente
+la-bottega,La Bottega,Extramurs,supermercado,7,false,2,,Tienda italiana dentro del Mercado de Rojas Clemente
+quart-de-kilo,La Bottega,Extramurs,supermercado,8,false,2,,"Gran variedad de productos de proximidad"
+italianissimo-valencia,Supermarket Italianissimo,Patraix,supermercado,,false,,,Tienda de productos gourmet importados de Italia
+la-despensa-de-frida,La Despensa de Frida,Eixample,supermercado,,false,,,Tienda especializada en ingredientes y productos mexicanos. Dentro del Mercado de Ruzafa
+tienda-tangra,Tienda Tangra,,supermercado,,false,,,Tienda de alimentación y productos del este de Europa
+aoyama1,Aoyama,Eixample,sushi,9,true,2,,"Buffet libre a la carta de cocina japonesa, con una amplia variedad de sushi y otros platos para disfrutar de diferentes especialidades en una misma comida."
+aoyama2,AoyamaII,Eixample,sushi,9,true,2,,"Buffet libre a la carta de cocina japonesa, con una amplia variedad de sushi y otros platos para disfrutar de diferentes especialidades en una misma comida."
+museko,Fuji Museko,Museros,sushi,9,true,2,,"Buffet libre especializado en sushi, una opción para probar distintas piezas y combinaciones de la cocina japonesa sin limitarse a un único plato."
+sibuya1,Sibuya Urban Sushi Bar,Ciutat Vella,sushi,8,false,3,,"Sushi bar de estética urbana que apuesta por una visión actual de la cocina japonesa, con rolls y elaboraciones creativas que combinan tradición e influencias contemporáneas."
+sibuya2,Sibuya Urban Sushi Bar,Quatre Carreres,sushi,8,false,3,,"Sushi bar de estética urbana que apuesta por una visión actual de la cocina japonesa, con rolls y elaboraciones creativas que combinan tradición e influencias contemporáneas. Dentro del CC El Saler"
+sibuya3,Sibuya Urban Sushi Bar,Aldaia,sushi,8,false,3,,"Sushi bar de estética urbana que apuesta por una visión actual de la cocina japonesa, con rolls y elaboraciones creativas que combinan tradición e influencias contemporáneas. Dentro del CC Bonaire"
+sibuya4,Sibuya Urban Sushi Bar,Alicante,sushi,8,false,3,,"Sushi bar de estética urbana que apuesta por una visión actual de la cocina japonesa, con rolls y elaboraciones creativas que combinan tradición e influencias contemporáneas."
+sibuya5,Sibuya Urban Sushi Bar,Alicante,sushi,8,false,3,,"Sushi bar de estética urbana que apuesta por una visión actual de la cocina japonesa, con rolls y elaboraciones creativas que combinan tradición e influencias contemporáneas."
+sibuya6,Sibuya Urban Sushi Bar,Elche,sushi,8,false,3,,"Sushi bar de estética urbana que apuesta por una visión actual de la cocina japonesa, con rolls y elaboraciones creativas que combinan tradición e influencias contemporáneas."
+sibuya7,Sibuya Urban Sushi Bar,Elche,sushi,8,false,3,,"Sushi bar de estética urbana que apuesta por una visión actual de la cocina japonesa, con rolls y elaboraciones creativas que combinan tradición e influencias contemporáneas."
+sibuya8,Sibuya Urban Sushi Bar,Elda,sushi,8,false,3,,"Sushi bar de estética urbana que apuesta por una visión actual de la cocina japonesa, con rolls y elaboraciones creativas que combinan tradición e influencias contemporáneas."
+teikit1,Teikit,Extramurs,sushi,7.5,false,1,,Propuesta de sushi creativo pensada especialmente para llevar. Una alternativa práctica para disfrutar de rolls y combinaciones japonesas sin necesidad de sentarse en un restaurante
+teikit2,Teikit,El Pla del Real,sushi,7.5,false,1,,Propuesta de sushi creativo pensada especialmente para llevar. Una alternativa práctica para disfrutar de rolls y combinaciones japonesas sin necesidad de sentarse en un restaurante.
+kyoto,Kyoto,Campanar,sushi,7.5,false,2,,"Una referencia para descubrir y valorar su propuesta de cocina nipona."
+samurai1,Samurai,Eixample,sushi,7,false,2,,Buffet libre de cocina japonesa con sushi y otras elaboraciones tradicionales. Una propuesta para combinar diferentes platos y probar un poco de todo.
+samurai1,Samurai II,Eixample,sushi,7,false,2,,Buffet libre de cocina japonesa con sushi y otras elaboraciones tradicionales. Una propuesta para combinar diferentes platos y probar un poco de todo.
+ashita1,Ashita,Extramurs,sushi,7,false,2,,"Buffet libre a la carta especializado en sushi, ideal para recorrer una selección variada de piezas y disfrutar de una comida japonesa a base de pequeños bocados."
+ashita2,Ashita,Algiros,sushi,7,false,2,,"Buffet libre a la carta especializado en sushi, ideal para recorrer una selección variada de piezas y disfrutar de una comida japonesa a base de pequeños bocados."
+osaka2,Osaka II,,sushi,7,false,2,,"Restaurante japonés con sistema kaitenzushi: las piezas de sushi circulan en una cinta transportadora para que puedas escoger directamente los bocados que más te apetezcan."
+kaisen1,Kaisen Experience,Extramurs,sushi,6,false,2,,"Buffet a la carta que combina sushi con otras propuestas de cocina asiática, una opción para alternar entre diferentes elaboraciones y sabores."
+kaisen2,Kaisen Experience,Paterna,sushi,6,false,2,,"Buffet a la carta que combina sushi con otras propuestas de cocina asiática, una opción para alternar entre diferentes elaboraciones y sabores. En CC Heron City"
+kaisen3,Kaisen Experience,Alfafar,sushi,6,false,2,,"Buffet a la carta que combina sushi con otras propuestas de cocina asiática, una opción para alternar entre diferentes elaboraciones y sabores. En CC Heron City"
+okawa,Okawa BBQ Japanese - Sushi,Camins al Grau,Sushi,,false,,,"Restaurante de barbacoa japones y sushi"
+kuro_obi,Kuro Obi Sushi,Burjassot,sushi,,false,,,"Restaurante japonés centrado en el sushi y otras especialidades niponas, una alternativa para disfrutar de los sabores clásicos de esta cocina."
+yoki,Sushi Yoki,,sushi,,false,,,"Restaurante japonés con una propuesta centrada en el sushi y otras especialidades niponas, para disfrutar de diferentes sabores y elaboraciones de esta gastronomía."
+momiji,Momiji Atelier,Eixample,sushi,,false,5,,Barra japonesa de alta calidad situada en el Mercado de Colón. Una propuesta para acercarse a la gastronomía nipona desde una experiencia más centrada en el producto y la elaboración. Pendiente de visitar.
+sunn,Sunn,,sushi,,false,,,Restaurante de cocina japonesa y sushi. Una opción por descubrir para conocer su selección de especialidades niponas.
+izakaya,Izakaya Tasca Japonesa,Castellón,sushi,,false,,,"Tasca japonesa tradicional en Castellón, con el concepto de izakaya como referencia: un espacio para acercarse a la gastronomía nipona en un ambiente informal. Pendiente de visitar."
+tora,Tora Taberna Japonesa,Eixample,sushi,,false,,,"Taberna japonesa de estilo izakaya en Ruzafa, inspirada en los locales informales de Japón donde compartir diferentes platos y disfrutar de la gastronomía nipona. Pendiente de visitar."
+tairyo_kaiten,Tairyo Kaiten Sushi,Eixample,sushi,,false,,,"Buffet de sushi con sistema kaitenzushi, en el que las piezas circulan por una cinta transportadora para escoger directamente los bocados que más te apetezcan. Pendiente de visitar."
+little_thai1,Little Thai - Desmadre,Extramurs,tailandes,8,false,2,,Antiguo sitio de comida tailandesa. Ahora se ha fusionado con otro y es Desmadre. recomiendo la comida tailandesa que tienen en carta. El resto de la carta sin probar
+little_thai2,Little Thai,Eixample,tailandes,8,false,2,,Franquicia de comida tailandesa rápida
+little_thai3,Little Thai,Algiros,tailandes,8,false,2,,Franquicia de comida tailandesa rápida
+nam_prik_thai,Nam Prik Thai,Eixample,tailandes,,false,,,Cocina tailandesa tradicional
+thai_khao_kaeng,Thai Khao Kaeng,Extramurs,tailandes,,false,,,Comida tailandesa para llevar
+meso_pedro,El Mesó,Nazaret,tradicional,10,true,3,8 - 12 €,El Mesó de Pedro. Bar tradicional en pleno centro de Nazaret. Muy buen producto y muy buen servicio
+casa_quitin,Casa Quitin,Burjassot,tradicional,8.5,true,3,8 - 10 €,Gran bar de brasas con solera. Muy buenos almuerzos a la brasa. Carnes a la brasa y platos típicos valencianos
+bar_congo,Bar Congo,Eixample,tradicional,7.5,false,2,7 - 9 €,Un histórico de bar revivido. Buenas tapas valencianas. Tienes que probar sus conguitos
+bar_castilla,Bar Castilla,Extramurs,tradicional,9,false,2,8 - 10 €,Bar tradicional con menú entre semana. Especialidad en cocido madrileño los miércoles
+los_malaguenos,Restaurante Los Malagueños,Algiros,tradicional,5.5,false,2,,Bar de barrio con tapas básicas. Ambiente de estudiante
+aquarium,Cervecería Aquarium,Eixample,tradicional,,false,,,Bar y cervecería clásica tradicional
+villaplana,Bar Villaplana,,tradicional,8,false,2,,Bar tradicional
+la_pilareta,Bar La Pilareta,Ciutat Vella,tradicional,10,true,3,,Mítica casa de las clochinas y tapas tradicionales en El Carmen
+los_toneles,Los Toneles,Ciutat Vella,tradicional,8.5,false,3,,Bar histórico junto a la plaza de toros
+boatella,Boatella,Ciutat Vella,tradicional,,false,,,Histórico bar de tapas junto al Mercado Central
+el_kiosko,Bar El Kiosko,Ciutat Vella,tradicional,,false,,,Histórico bar de tapas junto al Mercado Central
+bar_jm,J.M. Restaurante,Eixample,tradicional,,false,,,Bar tradicional especializado en calderetas. Buen ambiente
+los_picapiedra,Los Picapiedra,Ciutat Vella,tradicional,,false,,,Especialidad en tapas variadas
+el_templat,Taberna El Templat,Ciutat Vella,tradicional,,false,,,
+asador_l_alfabega_alginet,Asador L'Alfàbega,Alginet,tradicional,,false,,,Asador tradicional poligonero en Alginet
+bodega_avellanas,Bodega Avellanas,Ciutat Vella,tradicional,,false,,,Bodega tradicional con especialidad en tortilla de patatas
+vermuteria_bocatin,Bocatín del Carmen,Ciutat Vella,tradicional,,false,,,Vermutería y aperitivos
+la_samorra,Taberna La Samorra,Ciutat Vella,tradicional,,false,,,Bar y taberna tradicional
+casa_victoria,Casa Victoria,,tradicional,,false,,,Comida casera y bar tradicional
+la_cantina_de_ruzafa,La Cantina de Ruzafa,Eixample,tradicional,,false,,,Cantina tradicional en el barrio de Ruzafa
+tanto_monta,Tanto Monta,Algiros,tradicional,,false,,,Bar de pinchos y tapas
+el_albero,Taberna El Albero,Eixample,tradicional | andaluz,9.5,true,2,,Taberna andaluza en valencia. Buen ambiente y buenas tapas
+el_molinon,Sidrería El Molinón,,tradicional | asturiano,9,true,3,,Taberna asturiana tradicional con sidra y raciones
+che,Taberna Ché,Eixample,tradicional | cocina-vasca,9.5,true,3,,Taberna vasca en valencia. Sitio con solera
+sagardi,Sagardi,Ciutat Vella,tradicional | cocina-vasca,8.5,false,3,,Taverna vasca tradicional con barra de pintxos
+barrika_cervezera,Barrika Cervezera,Campanar,tradicional | cocina-vasca,,false,,,Cervecería de inspiración vasco-asturiana
+bar_canada,Bar Canadá,Eixample,tradicional | esmorzaret,10,true,2,7 - 9 €,Grandes tapas y bocadillos valencianos a precio de barrio.
+bodega_flor,Bodega Flor,El Cabañal,tradicional | esmorzaret,10,true,2,6 - 8 €,Bar con mucha solera junto al Mercado del Cabanyal. Almuerzos tradicionales valencianos
+bar_guimera,Bar Guimerá,Extramurs,tradicional | esmorzaret,10,true,2,5 - 8 €,"Gran almuerzo de cazuela. También incluye menú de barrio siempre muy bueno"
+la_pergola,Kiosko La Pérgola,El Pla del Real,tradicional | esmorzaret,10,true,2,5 - 8 €,"Kiosko genuino en el Paseo de la Alameda, con gran terraza. Debes probar sus dos bocadillos clásicos: el Super Bombón y el Full equip. Muy típico acompañarlos con tabasco"
+la_cooperativa,La Cooperativa,Patraix,tradicional | esmorzaret,10,true,3,8 - 12 €,Especialidad en almuerzos y esmorzaret XXL
+pata_negra_castellon,Pata Negra,Castellón,tradicional | esmorzaret,9.5,true,2,6 - 10 €,"Bar poligonero para almuerzos, no defrauda"
+la_pascuala,Bodega La Pascuala,El Cabañal,tradicional | esmorzaret,9,true,2,8 - 10 €,Templo del esmorzaret con bocadillos XXL de barra entera.
+nuevo_oslo,Bar Nuevo Oslo,Extramurs,tradicional | esmorzaret,8,false,2,8 - 12 €,"Especialidad en esmorzaret XL, gran variedad de bocadillos clásicos y mezclas más modernas"
+prueba1,Prueba,Zona,tradicional | esmorzaret,5,true,6,7 - 10 €,Esto es una prueba
+casa_calabuig,Casa Calabuig,El Grao,tradicional | esmorzaret,8.5,false,2,,Histórico bar marítimo al final de la avenida del puerto
+la_taberna_vinos_y_tapas,"La Taberna, Vinos y Tapas",Camins al Grau,tradicional | esmorzaret,8.5,false,2,8 - 10 €,Bar de barrio cerca de la Ciudad de las Artes. Buenos desayunos y almuerzos
+ca_cent_duros,Ca Cent Duros,Borbotó,tradicional | esmorzaret,10,true,2,8 - 10 €,Bar tradicional en la huerta norte de Valencia. Especialidad en esmorzaret
+hort_i_mar,Hort i Mar,Carpesa,tradicional | esmorzaret,9.5,true,3,10 - 12 €,Almuerzo de cazuela en Carpesa junto a la huerta
+el_pastoret_naquera,El Pastoret,Náquera,tradicional | esmorzaret,10,true,3,10 - 15 €,Referente del esmorzaret gigantesco en Náquera. Templo de ruteros
+llar_del_jubilat_serra,Llar del Jubilat,Serra,tradicional | esmorzaret,9.5,false,2,6 - 8 €,"Bar tradicional de esmorzaret popular en Serra. Buen sitio para ruteros"
+bar_torrent_l_eliana,Heladería Bar Torrent,L'Eliana,tradicional | esmorzaret,9,false,2,6 - 8 €,Especialidad en esmorzaret tradicional en L'Eliana
+bar_jucar,Bar Cervecería Júcar,El Cabanyal,tradicional | esmorzaret,,false,,,Bar popular especialidad en esmorzaret
+ca_rakel,Ca Rakel,El Cabañal,tradicional | esmorzaret,,false,,,Especialidad en esmorzaret valenciano
+la_revoltosa,La Revoltosa Bar,,tradicional | esmorzaret,,false,,,Especialidad en esmorzaret
+bar_serreria,Bar Serrería,Poblats Marítims,tradicional | esmorzaret,,false,,,Especialidad en esmorzaret
+club_de_campo_las_palmeras,Club de Campo Las Palmeras,Las Palmeras,tradicional | esmorzaret,,true,,,Especialidad en esmorzaret
+bar_restaurante_ana_3,Bar Restaurante Ana 3,,tradicional | esmorzaret,,false,,,Especialidad en almuerzos populares y esmorzaret
+bar_el_mercado_del_cabanal,Bar El Mercado del Cabanyal,El Cabanyal,tradicional | esmorzaret,,false,,,Bar de mercado con producto fresco y esmorzaret
+bergamonte,Bergamonte,La Pobla de Farnals,tradicional | esmorzaret,,false,,,Restaurante barraca tradicional y esmorzaret en La Pobla de Farnals
+el_trocito_del_medio,El Trocito del Medio,Ciutat Vella,tradicional | esmorzaret,,false,,,Bar tradicional junto al Mercado Central. Buenos almuerzos
+prueba2,"Prueba Sin Visitar",Zona,tradicional | esmorzaret | turismo,,false,2,7 - 10 €,Esto es una prueba de un local sin visitar
+el_clavo,Taberna El Clavo,El Grau,tradicional | lateria,8.5,true,3,,Taberna marinera especialidad en conservas y latería
+la_lateria,La Latería del Carmen,Ciutat Vella,tradicional | lateria,9,true,2,,Bar concepto latería y conservas de calidad.
+gargallo2,Jamones Juan Gargallo,Campanar,tradicional | supermercado,10,true,2,,"Tienda de fiambres de gran calidad. Especialidad en jamones. Dispone de bar al lado, muy recomendado. Dentro de Nuevo Centro"
+bar_central,Central Bar by Ricard Camarena,Ciutat Vella,tradicional | turismo,,false,,,"Bar de tapas dentro del Mercado Central"
+la-mas-bonita4,La Más Bonita - El Palmeral,Eixample,turismo,8,false,3,,"Cafetería, brunch y comidas en la arena. Disponible solo en verano"
+brutal_58,Brutal 58,Eixample,venezolano,5.5,false,2,,Comida urbana venezolana y arepas

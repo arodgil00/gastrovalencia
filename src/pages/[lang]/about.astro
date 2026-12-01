@@ -1,0 +1,15 @@
+---
+import AboutView from '../../components/AboutView.astro';
+import type { Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+    return [
+        { params: { lang: 'va' } },
+        { params: { lang: 'en' } }
+    ];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+---
+
+<AboutView lang={lang} />

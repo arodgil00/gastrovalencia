@@ -1,0 +1,15 @@
+---
+import HomeView from '../../components/HomeView.astro';
+import type { Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+    return [
+        { params: { lang: 'va' } },
+        { params: { lang: 'en' } }
+    ];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+---
+
+<HomeView lang={lang} />

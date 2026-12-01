@@ -5,80 +5,342 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import type { Lang } from '../i18n/ui';
+import { translatePath } from '../i18n/utils';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	lang?: Lang;
+};
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, local, lang = 'es' } = Astro.props;
+
+const mapUrl = local
+	? translatePath(`/mapa?local=${encodeURIComponent(local)}`, lang)
+	: translatePath('/mapa', lang);
+
+const copy = {
+	es: {
+		backBtn: '← Volver al blog',
+		updated: 'Actualizado el',
+		cierreTitle: '¿QUIERES PROBAR ESTE LOCAL?',
+		cierreText:
+			'Encuéntralo en nuestro mapa interactivo junto con su ubicación exacta, rango de precios y valoración.',
+		cierreBtn: 'Abrir el mapa interactivo →',
+	},
+	va: {
+		backBtn: '← Tornar al blog',
+		updated: 'Actualitzat el',
+		cierreTitle: 'VOLS PROVAR AQUEST LOCAL?',
+		cierreText:
+			'Troba’l al nostre mapa interactiu juntament amb la seua ubicació exacta, rang de preus i valoració.',
+		cierreBtn: 'Obrir el mapa interactiu →',
+	},
+	en: {
+		backBtn: '← Back to blog',
+		updated: 'Updated on',
+		cierreTitle: 'WANT TO VISIT THIS SPOT?',
+		cierreText:
+			'Find it on our interactive map with its exact location, price range, and rating.',
+		cierreBtn: 'Open interactive map →',
+	},
+}[lang];
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang={lang}>
 	<head>
 		<BaseHead title={title} description={description} />
 		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
+			:root {
+				--accent: #d9381e;
+				--orange-brand: #ff6b4a;
+				--bg-light: #ffffff;
+				--text-main: #111111;
 			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				scrollbar-width: none;
+				-ms-overflow-style: none;
+				width: 100%;
+				overflow-x: hidden;
+				background-color: #ffffff;
+			}
+
+			html::-webkit-scrollbar,
+			body::-webkit-scrollbar {
+				display: none;
+				width: 0;
+				height: 0;
+			}
+
+			body {
+				margin: 0;
+				padding: 0;
+				background-color: #ffffff;
+				color: var(--text-main);
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+				width: 100%;
+				overflow-x: hidden;
+			}
+
+			main {
+				width: 100%;
+				max-width: 100% !important;
+				margin: 0;
+				padding: 0;
+				background-color: #ffffff;
+			}
+
+			.post-container {
+				max-width: 820px;
+				margin: 0 auto;
+				padding: 2.5rem 1.5rem 5rem 1.5rem;
+			}
+
+			.back-link {
+				display: inline-block;
+				margin-bottom: 1.75rem;
+				font-size: 0.78rem;
+				font-weight: 700;
+				letter-spacing: 1.4px;
+				text-transform: uppercase;
+				text-decoration: none;
+				color: #666666;
+				transition: color 0.2s ease;
+			}
+
+			.back-link:hover {
+				color: var(--orange-brand);
+			}
+
+			.post-header {
+				margin-bottom: 2rem;
+			}
+
+			.post-meta {
+				font-size: 0.75rem;
+				font-weight: 700;
+				letter-spacing: 1.2px;
+				text-transform: uppercase;
+				color: var(--orange-brand);
+				margin-bottom: 0.65rem;
+			}
+
+			.last-updated-on {
+				display: inline;
+				font-style: normal;
+				font-weight: 500;
+				color: #777777;
+				margin-left: 0.5rem;
+			}
+
+			.post-header h1 {
+				margin: 0 0 0.85rem 0;
+				font-size: 2.1rem;
+				font-weight: 800;
+				letter-spacing: 0.6px;
+				text-transform: uppercase;
+				line-height: 1.18;
+				color: #111111;
+			}
+
+			.post-lead {
+				margin: 0;
+				font-size: 1.05rem;
+				line-height: 1.6;
+				color: #555555;
+			}
+
 			.hero-image {
 				width: 100%;
+				margin-bottom: 2.5rem;
+				background-color: #f0f0f0;
 			}
+
 			.hero-image img {
 				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
+				width: 100%;
+				height: auto;
+				max-height: 480px;
+				object-fit: cover;
+				border-radius: 0 !important;
+				box-shadow: none !important;
 			}
+
 			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
+				width: 100%;
+				font-size: 1.02rem;
+				line-height: 1.78;
+				color: #222222;
+				text-align: justify;
 			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
+
+			.prose :global(h2) {
+				margin: 2.2rem 0 0.8rem 0;
+				font-size: 1.35rem;
+				font-weight: 800;
+				letter-spacing: 0.6px;
+				text-transform: uppercase;
+				color: #111111;
+				text-align: left;
 			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
+
+			.prose :global(h3) {
+				margin: 1.75rem 0 0.6rem 0;
+				font-size: 1.1rem;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.4px;
+				color: #111111;
+				text-align: left;
 			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
+
+			.prose :global(p) {
+				margin: 0 0 1.25rem 0;
 			}
-			.last-updated-on {
+
+			.prose :global(img) {
+				display: block;
+				width: 100%;
+				height: auto;
+				margin: 2rem 0;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+			}
+
+			.prose :global(blockquote) {
+				margin: 1.75rem 0;
+				padding: 0.9rem 1.25rem;
+				border-left: 3px solid var(--orange-brand);
+				background-color: #fafafa;
+				color: #333333;
 				font-style: italic;
+				text-align: left;
+			}
+
+			.prose :global(a) {
+				color: var(--orange-brand);
+				text-decoration: underline;
+			}
+
+			/* --- FRANJA DE CIERRE UNIFICADA --- */
+			.franja-cierre {
+				width: 100%;
+				padding: 4.5rem 1.5rem;
+				background-color: #111111;
+				color: #ffffff;
+			}
+
+			.cierre-center {
+				max-width: 720px;
+				margin: 0 auto;
+				text-align: center;
+			}
+
+			.franja-title {
+				margin: 0;
+				font-size: 1.55rem;
+				font-weight: 500;
+				letter-spacing: 2.5px;
+				text-transform: uppercase;
+				color: #ffffff;
+			}
+
+			.cierre-center p {
+				margin: 1.2rem 0 0 0;
+				font-size: 1.02rem;
+				line-height: 1.7;
+				opacity: 0.85;
+			}
+
+			.franja-footer {
+				text-align: center;
+				margin-top: 2rem;
+			}
+
+			.ver-mas-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.5rem;
+				color: #ffffff;
+				text-decoration: none;
+				font-size: 0.88rem;
+				font-weight: 500;
+				letter-spacing: 1.8px;
+				text-transform: uppercase;
+				padding-bottom: 4px;
+				border-bottom: 1px solid transparent;
+				transition: opacity 0.2s ease, border-color 0.2s ease;
+			}
+
+			.ver-mas-link:hover {
+				opacity: 0.8;
+				border-bottom-color: currentColor;
+			}
+
+			@media (max-width: 720px) {
+				.post-container {
+					padding: 1.75rem 1.25rem 3.5rem 1.25rem;
+				}
+				.post-header h1 {
+					font-size: 1.6rem;
+				}
+				.prose {
+					text-align: left;
+				}
+				.franja-cierre {
+					padding: 3.5rem 1.25rem;
+				}
 			}
 		</style>
 	</head>
 
 	<body>
 		<Header />
+
 		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
-								</div>
-							)}
-						</div>
-						<h1>{title}</h1>
-						<hr />
+			<article class="post-container">
+				<a href={translatePath('/blog', lang)} class="back-link">{copy.backBtn}</a>
+
+				<header class="post-header">
+					<div class="post-meta">
+						<FormattedDate date={pubDate} />
+						{updatedDate && (
+							<span class="last-updated-on">
+								· {copy.updated} <FormattedDate date={updatedDate} />
+							</span>
+						)}
 					</div>
+					<h1>{title}</h1>
+					{description && <p class="post-lead">{description}</p>}
+				</header>
+
+				{heroImage && (
+					<div class="hero-image">
+						<Image width={1020} height={510} src={heroImage} alt={title} />
+					</div>
+				)}
+
+				<div class="prose">
 					<slot />
 				</div>
 			</article>
+
+			<section class="franja-cierre">
+				<div class="cierre-center">
+					<h2 class="franja-title">{copy.cierreTitle}</h2>
+					<p>{copy.cierreText}</p>
+					<div class="franja-footer">
+						<a href={mapUrl} class="ver-mas-link">{copy.cierreBtn}</a>
+					</div>
+				</div>
+			</section>
 		</main>
+
 		<Footer />
 	</body>
 </html>

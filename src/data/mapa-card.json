@@ -1,6 +1,10 @@
 {
   "imagen": "/Mapa_inicio.png",
-  "textoSuperior": "EXPLORA VALENCIA",
+  "textoSuperior": "CLICK PARA EXPLORAR",
+  "textoSuperior_va": "CLICK PER EXPLORAR",
+  "textoSuperior_en": "CLICK TO EXPLORE",
   "tituloPrincipal": "DESCUBRE NUEVOS LOCALES",
+  "tituloPrincipal_va": "DESCOBREIX NOUS LOCALS",
+  "tituloPrincipal_en": "DISCOVER NEW SPOTS",
   "enlace": "/mapa"
 }

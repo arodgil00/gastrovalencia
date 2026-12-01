@@ -1,0 +1,44 @@
+---
+import { type CollectionEntry, getCollection } from 'astro:content';
+import BlogPost from '../../../layouts/BlogPost.astro';
+import type { Lang } from '../../../i18n/ui';
+import { renderSimpleMarkdown, translateText } from '../../../i18n/autoTranslate';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	const langs: Lang[] = ['va', 'en'];
+
+	return langs.flatMap((lang) =>
+		posts.map((post) => {
+			const cleanSlug = post.data.slug || post.id.replace(/^\d+[_-]/, '').replace(/_/g, '-');
+			return {
+				params: { lang, slug: cleanSlug },
+				props: { post, lang },
+			};
+		}),
+	);
+}
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+	lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+
+const translatedTitle = await translateText(post.data.title, lang);
+const translatedDescription = post.data.description
+	? await translateText(post.data.description, lang)
+	: '';
+const translatedBody = await translateText(post.body || '', lang);
+const translatedHtml = renderSimpleMarkdown(translatedBody);
+---
+
+<BlogPost
+	{...post.data}
+	title={translatedTitle}
+	description={translatedDescription}
+	lang={lang}
+>
+	<Fragment set:html={translatedHtml} />
+</BlogPost>

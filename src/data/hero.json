@@ -1,17 +1,26 @@
 [
   {
-    "imagen": "https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1920&auto=format&fit=crop",
-    "titulo": "Gastro Valencia",
-    "subtitulo": "De la Albufera al plato: las mejores arrocerías tradicionales y secas de la zona."
+    "imagen": "/portada1.jpg",
+    "subtitulo": "Turismo y buena mesa: combina una jornada por la ciudad con los templos gastronómicos imprescindibles",
+    "subtitulo_va": "Turisme i bona taula: combina una jornada per la ciutat amb els temples gastronòmics imprescindibles",
+    "subtitulo_en": "Sightseeing and great food: combine a day in the city with its must-visit culinary temples"
   },
   {
-    "imagen": "https://cac.es/wp-content/uploads/2024/01/Noticia24_Visitantes2023_CAC-1024x683.jpg",
-    "titulo": "Gastro Valencia",
-    "subtitulo": "Turismo y buena mesa: combina una jornada por la ciudad con los templos gastronómicos imprescindibles."
+    "imagen": "/portada2.jpeg",
+    "subtitulo": "De la Albufera al plato: las mejores arrocerías tradicionales y secas de la zona",
+    "subtitulo_va": "De l'Albufera al plat: les millors arrosseries tradicionals i d'arròs sec de la zona",
+    "subtitulo_en": "From the Albufera to the plate: the best traditional and dry-rice restaurants in the area"
   },
   {
-    "imagen": "hhttps://www.rausell.es/wp-content/uploads/2021/08/RAUSELL-2-54-1024x1536.jpg",
-    "titulo": "Gastro Valencia",
-    "subtitulo": "El ritual sagrado del esmorzaret valenciano: bocadillos de categoría, cremaet y barra clásica."
+    "imagen": "/portada3.jpg",
+    "subtitulo": "El ritual sagrado del esmorzaret valenciano: bocadillos de categoría, cremaet y barra clásica",
+    "subtitulo_va": "El ritual sagrat de l'esmorzaret valencià: entrepans de categoria, cremaet i barra clàssica",
+    "subtitulo_en": "The sacred ritual of the Valencian esmorzaret: top-notch sandwiches, cremaet, and classic bar counters"
+  },
+  {
+    "imagen": "/portada4.jpg",
+    "subtitulo": "Valencia Ciudad del Running: después de sumar kilómetros por el Jardín del Turia, toca reponer fuerzas en los mejores locales",
+    "subtitulo_va": "València Ciutat del Running: després de sumar quilòmetres pel Jardí del Túria, toca reposar forces als millors locals",
+    "subtitulo_en": "Valencia Running City: after clocking miles through the Turia Gardens, it's time to refuel at the best local spots"
   }
 ]

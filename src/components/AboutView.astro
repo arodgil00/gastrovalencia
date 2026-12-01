@@ -1,0 +1,1188 @@
+---
+import BaseHead from './BaseHead.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import type { Lang } from '../i18n/ui';
+import { translatePath } from '../i18n/utils';
+import proyPortada1 from '../assets/proyecto/proy_portada1.jpg';
+import proyPortada2 from '../assets/proyecto/proy_portada2.jpg';
+
+// Importaciones de los JSON para calcular las estadísticas en tiempo real
+import tradicionalData from '../data/locales/tradicional.json';
+import restaurantesData from '../data/locales/restaurantes.json';
+import neotradicionalData from '../data/locales/neotradicional.json';
+import burgersData from '../data/locales/burgers.json';
+import sushijapoData from '../data/locales/sushijapo.json';
+import supermercadosData from '../data/locales/supermercados.json';
+import cafeteriasData from '../data/locales/cafeterias.json';
+import internacionalData from '../data/locales/internacional.json';
+
+interface Props {
+    lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+
+const todosLosLocales = [
+    ...((tradicionalData || []) as any[]),
+    ...((restaurantesData || []) as any[]),
+    ...((neotradicionalData || []) as any[]),
+    ...((burgersData || []) as any[]),
+    ...((sushijapoData || []) as any[]),
+    ...((supermercadosData || []) as any[]),
+    ...((cafeteriasData || []) as any[]),
+    ...((internacionalData || []) as any[])
+].filter((item) => item && item.coords && Array.isArray(item.coords) && item.coords.length >= 2);
+
+const localesVisitados = todosLosLocales.filter((item) => Boolean(item.puntuacion || item.puntuacio));
+const totalSpotsTop = localesVisitados.filter(
+    (item) => item.destacado === true || item.destacado === 'true' || item.sello === true || item.top === true
+).length;
+const barriosUnicos = new Set(
+    localesVisitados
+        .map((item) => (item.zona || '').trim())
+        .filter((z) => z !== '' && z.toLowerCase() !== 'zona')
+).size;
+
+// Localización de Bar Canadá y su fotografía real en src/assets/spots/
+const spotImages = import.meta.glob<{ default: { src: string } }>(
+    '../assets/spots/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+    { eager: true }
+);
+
+const barCanada = ((tradicionalData || []) as any[]).find(
+    (item) =>
+        item &&
+        ((item.id && String(item.id).toLowerCase().includes('canada')) ||
+            (item.nombre &&
+                String(item.nombre)
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .includes('canada')))
+);
+
+const rawSpotImg = barCanada?.imagen || barCanada?.img || barCanada?.foto || '';
+const cleanImgName = rawSpotImg.split('/').pop()?.toLowerCase() || '';
+const matchedSpotEntry = Object.entries(spotImages).find(([path]) => {
+    const fileName = path.split('/').pop()?.toLowerCase() || '';
+    return (cleanImgName && fileName === cleanImgName) || fileName.includes('canada');
+});
+const barCanadaImgSrc = matchedSpotEntry ? matchedSpotEntry[1].default.src : proyPortada1.src;
+
+// =========================================================================
+// TEXTOS DE LA PÁGINA (Edita aquí libremente en español, valenciano e inglés)
+// =========================================================================
+const content = {
+    es: {
+        metaTitle: 'El Proyecto',
+        pageTitle: 'EL PROYECTO',
+        pageSubtitle: 'CÓMO SE HA COCINADO GASTRO VALENCIA',
+
+        // Bloque 1: El mapa y la ciudad
+        block1Kicker: 'A PIE DE BARRA Y DE BARRIO',
+        block1Title: 'EL MAPA QUE NOS FALTABA',
+        block1P:
+            'Entre locales pensados para el turista de paso y reseñas infladas en redes, cada vez cuesta más acertar en Valencia. Aquí tienes en un solo mapa los bares, hornos, arrocerías y restaurantes de la ciudad a los que siempre apetece volver.',
+        statsBanner: 'NUESTROS NÚMEROS A DÍA DE HOY',
+        statLocales: 'Locales probados',
+        statTop: 'Spots Top',
+        statBarrios: 'Barrios y zonas',
+
+        // Bloque 2: Cómo nace y quién hay detrás
+        block2Kicker: 'CÓMO NACE Y QUIÉN HAY DETRÁS',
+        block2Title: 'DE UNA LISTA PERSONAL A UNA GUÍA COMPARTIDA',
+        block2P1:
+            'Gastro Valencia empezó hace años como unas simples notas en el móvil para no olvidar dónde hacían el mejor cremaet, qué horno tenía las mejores cocas o en qué bar de barrio merecía la pena pedir el menú del día.',
+        block2P2:
+            'Detrás del proyecto no hay ninguna agencia ni equipo comercial: solo un valenciano apasionado por comer bien, recorrer barrios y apuntar con criterio propio qué merece la pena pedir en cada mesa.',
+        block2P3:
+            'Cada punto del mapa parte de visitas reales, pagando la cuenta como cualquier cliente y valorando el producto, el trato y la regularidad por encima de cualquier moda pasajera.',
+
+        // Franja 2: Las reglas del juego (Anatomía de una ficha)
+        criteriosTitle: 'LAS REGLAS DEL JUEGO',
+        criteriosSubtitle: 'Cómo leer cada ficha del mapa y qué criterio hay detrás de cada dato.',
+        cardDemo: {
+            zona: (barCanada?.zona || 'EIXAMPLE').toUpperCase(),
+            precio: barCanada?.precio || '€€',
+            nota: barCanada?.puntuacion || '10',
+            nombre: (barCanada?.nombre || 'BAR CANADÁ').toUpperCase(),
+            categorias: 'TRADICIONAL, ESMORZARET',
+            desc:
+                barCanada?.descripcion ||
+                'Uno de los pocos bares auténticos de la ciudad de Valencia, abierto desde 1950. Bocadillos y tapas a precios populares, no te defraudarán',
+            almuerzoLabel: 'ALMUERZO',
+            almuerzoPrecio: barCanada?.almuerzo || '7 - 9 €',
+            btnMaps: 'MAPS',
+            btnResena: 'RESEÑA'
+        },
+        calloutsLeft: [
+            {
+                id: 'top',
+                kicker: 'SELLO LOCAL TOP',
+                titulo: 'NUESTRA SELECCIÓN ESPECIAL'
+            },
+            {
+                id: 'zona',
+                kicker: 'BARRIO · ZONA · PUEBLO',
+                titulo: 'UBICACIÓN AL INSTANTE'
+            },
+            {
+                id: 'cats',
+                kicker: 'ETIQUETAS POR TIPO DE PLAN',
+                titulo: 'FILTRA SEGÚN TE APETEZCA'
+            },
+            {
+                id: 'almuerzo',
+                kicker: 'CULTURA DE ESMORZARET',
+                titulo: 'ALMUERZO Y RANGO DE PRECIO'
+            },
+            {
+                id: 'maps',
+                kicker: 'ENLACE DIRECTO A GOOGLE MAPS',
+                titulo: 'CÓMO LLEGAR EN UN CLIC'
+            }
+        ],
+        calloutsRight: [
+            {
+                id: 'nota',
+                kicker: 'TICKET MEDIO Y VALORACIÓN',
+                titulo: 'CRITERIO PROPIO E INDEPENDIENTE'
+            },
+            {
+                id: 'resena',
+                kicker: 'VISITAS REALES A PIE DE BARRA',
+                titulo: 'QUÉ MERECE LA PENA PEDIR'
+            },
+            {
+                id: 'blog',
+                kicker: 'ARTÍCULO EXTENDIDO EN EL BLOG',
+                titulo: 'LEE LA RESEÑA COMPLETA'
+            }
+        ],
+
+        // Franja 3: Cierre
+        cierreTitle: '¿LISTO PARA ELEGIR DÓNDE IR HOY?',
+        cierreText:
+            'Filtra por barrio, presupuesto o tipo de comida en el mapa interactivo, o envíanos tu recomendación desde la portada si nos falta algún clásico.',
+        cierreBtn: 'Explorar el mapa completo →'
+    },
+    va: {
+        metaTitle: 'El Projecte',
+        pageTitle: 'EL PROJECTE',
+        pageSubtitle: "COM S'HA CUINAT GASTRO VALENCIA",
+
+        // Bloc 1: El mapa i la ciutat
+        block1Kicker: 'A PEU DE BARRA I DE BARRI',
+        block1Title: 'EL MAPA QUE ENS FALTAVA',
+        block1P:
+            'Entre locals pensats per al turista de pas i ressenyes inflades en xarxes, cada vegada costa més encertar a València. Ací tens en un sol mapa els bars, forns, arrosseries i restaurants de la ciutat als quals sempre abelleix tornar.',
+        statsBanner: 'ELS NOSTRES NÚMEROS A DIA DE HUI',
+        statLocales: 'Locals provats',
+        statTop: 'Spots Top',
+        statBarrios: 'Barris i zones',
+
+        // Bloc 2: Com naix i qui hi ha darrere
+        block2Kicker: 'COM NAIX I QUI HI HA DARRERE',
+        block2Title: "D'UNA LLISTA PERSONAL A UNA GUIA COMPARTIDA",
+        block2P1:
+            'Gastro Valencia va començar fa anys com unes simples notes al mòbil per a no oblidar on feien el millor cremaet, quin forn tenia les millors coques o en quin bar de barri pagava la pena demanar el menú del dia.',
+        block2P2:
+            'Darrere del projecte no hi ha cap agència ni equip comercial: només un valencià apassionat per menjar bé, recórrer barris i apuntar amb criteri propi què paga la pena demanar en cada taula.',
+        block2P3:
+            'Cada punt del mapa parteix de visites reals, pagant el compte com qualsevol client i valorant el producte, el tracte i la regularitat per damunt de qualsevol moda passatgera.',
+
+        // Franja 2: Les regles del joc
+        criteriosTitle: 'LES REGLES DEL JOC',
+        criteriosSubtitle: 'Com llegir cada fitxa del mapa i quin criteri hi ha darrere de cada dada.',
+        cardDemo: {
+            zona: (barCanada?.zona || 'EIXAMPLE').toUpperCase(),
+            precio: barCanada?.precio || '€€',
+            nota: barCanada?.puntuacio || barCanada?.puntuacion || '10',
+            nombre: (barCanada?.nombre || 'BAR CANADÀ').toUpperCase(),
+            categorias: 'TRADICIONAL, ESMORZARET',
+            desc:
+                barCanada?.descripcio ||
+                barCanada?.descripcion ||
+                'Un dels pocs bars autèntics de la ciutat de València, obert des de 1950. Entrepans i tapes a preus populars, no et defraudaran',
+            almuerzoLabel: 'ESMORZARET',
+            almuerzoPrecio: barCanada?.almuerzo || '7 - 9 €',
+            btnMaps: 'MAPS',
+            btnResena: 'RESSENYA'
+        },
+        calloutsLeft: [
+            {
+                id: 'top',
+                kicker: 'SEGELL LOCAL TOP',
+                titulo: 'LA NOSTRA SELECCIÓ ESPECIAL'
+            },
+            {
+                id: 'zona',
+                kicker: 'BARRI · ZONA · POBLE',
+                titulo: 'UBICACIÓ A L’INSTANT'
+            },
+            {
+                id: 'cats',
+                kicker: 'ETIQUETES PER TIPUS DE PLA',
+                titulo: 'FILTRA SEGONS T’ABELLISCA'
+            },
+            {
+                id: 'almuerzo',
+                kicker: 'CULTURA D’ESMORZARET',
+                titulo: 'ESMORZARET I RANG DE PREU'
+            },
+            {
+                id: 'maps',
+                kicker: 'ENLLAÇ DIRECTE A GOOGLE MAPS',
+                titulo: 'COM ARRIBAR EN UN CLIC'
+            }
+        ],
+        calloutsRight: [
+            {
+                id: 'nota',
+                kicker: 'TIQUET MITJÀ I VALORACIÓ',
+                titulo: 'CRITERI PROPI I INDEPENDENT'
+            },
+            {
+                id: 'resena',
+                kicker: 'VISITES REALS A PEU DE BARRA',
+                titulo: 'QUÈ PAGA LA PENA DEMANAR'
+            },
+            {
+                id: 'blog',
+                kicker: 'ARTICLE EXTÉS AL BLOG',
+                titulo: 'LLIG LA RESSENYA COMPLETA'
+            }
+        ],
+
+        // Franja 3: Tancament
+        cierreTitle: 'LLEST PER A TRIAR ON ANAR HUI?',
+        cierreText:
+            'Filtra per barri, pressupost o tipus de menjar al mapa interactiu, o envia’ns la teua recomanació des de la portada si ens falta algun clàssic.',
+        cierreBtn: 'Explorar el mapa complet →'
+    },
+    en: {
+        metaTitle: 'The Project',
+        pageTitle: 'THE PROJECT',
+        pageSubtitle: 'HOW GASTRO VALENCIA WAS COOKED UP',
+
+        // Block 1: The map and the city
+        block1Kicker: 'AT THE COUNTER & IN THE NEIGHBORHOOD',
+        block1Title: 'THE MAP WE WERE MISSING',
+        block1P:
+            'Between tourist traps and inflated social media hype, finding the real gems in Valencia is getting harder. Here on a single map are the neighborhood bars, bakeries, rice houses, and restaurants worth coming back to.',
+        statsBanner: 'OUR NUMBERS TO DATE',
+        statLocales: 'Venues visited',
+        statTop: 'Spots Top',
+        statBarrios: 'Neighborhoods',
+
+        // Block 2: How it started & who is behind it
+        block2Kicker: 'HOW IT STARTED & WHO IS BEHIND IT',
+        block2Title: 'FROM PERSONAL NOTES TO A SHARED GUIDE',
+        block2P1:
+            'Gastro Valencia began years ago as simple phone notes to remember where to get the best cremaet, which bakery made the finest traditional pastries, or which corner bar served a standout daily lunch.',
+        block2P2:
+            'There is no agency or commercial team behind this project—just a Valencia local passionate about good food, exploring neighborhoods, and recording honest recommendations on what to order at every table.',
+        block2P3:
+            'Every pin comes from real visits, paying the bill like any regular customer and valuing ingredients, hospitality, and consistency over passing trends.',
+
+        // Section 2: The rules of the game
+        criteriosTitle: 'THE RULES OF THE GAME',
+        criteriosSubtitle: 'How to read every pin card on the map and the thinking behind each detail.',
+        cardDemo: {
+            zona: (barCanada?.zona || 'EIXAMPLE').toUpperCase(),
+            precio: barCanada?.precio || '€€',
+            nota: barCanada?.puntuacion || '10',
+            nombre: (barCanada?.nombre || 'BAR CANADÁ').toUpperCase(),
+            categorias: 'TRADITIONAL, ESMORZARET',
+            desc:
+                barCanada?.description ||
+                barCanada?.descripcion ||
+                'One of the few truly authentic bars left in Valencia, open since 1950. Classic sandwiches and tapas at honest neighborhood prices.',
+            almuerzoLabel: 'ESMORZARET',
+            almuerzoPrecio: barCanada?.almuerzo || '7 - 9 €',
+            btnMaps: 'MAPS',
+            btnResena: 'REVIEW'
+        },
+        calloutsLeft: [
+            {
+                id: 'top',
+                kicker: 'LOCAL TOP STAMP',
+                titulo: 'OUR SPECIAL SELECTION'
+            },
+            {
+                id: 'zona',
+                kicker: 'NEIGHBORHOOD · AREA · TOWN',
+                titulo: 'INSTANT LOCATION'
+            },
+            {
+                id: 'cats',
+                kicker: 'TAGS BY PLAN & CRAVING',
+                titulo: 'FILTER YOUR WAY'
+            },
+            {
+                id: 'almuerzo',
+                kicker: 'ESMORZARET CULTURE',
+                titulo: 'MID-MORNING LUNCH & PRICE'
+            },
+            {
+                id: 'maps',
+                kicker: 'DIRECT GOOGLE MAPS LINK',
+                titulo: 'DIRECTIONS IN ONE CLICK'
+            }
+        ],
+        calloutsRight: [
+            {
+                id: 'nota',
+                kicker: 'PRICE TIER & RATING',
+                titulo: 'INDEPENDENT JUDGMENT'
+            },
+            {
+                id: 'resena',
+                kicker: 'REAL COUNTER-SIDE VISITS',
+                titulo: 'WHAT IS WORTH ORDERING'
+            },
+            {
+                id: 'blog',
+                kicker: 'EXTENDED BLOG ARTICLE',
+                titulo: 'READ THE FULL REVIEW'
+            }
+        ],
+
+        // Section 3: Closing
+        cierreTitle: 'READY TO PICK WHERE TO EAT TODAY?',
+        cierreText:
+            'Filter by neighborhood, budget, or cuisine on the interactive map, or drop us a tip on the home page if we are missing a local classic.',
+        cierreBtn: 'Explore the full map →'
+    }
+}[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+    <head>
+        <BaseHead title={`${content.metaTitle} | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+        <style>
+            :root {
+                --accent: #d9381e;
+                --orange-brand: #ff6b4a;
+                --bg-light: #ffffff;
+                --text-main: #111111;
+
+                --franja-hero-bg: #ffffff;
+                --franja-hero-texto: #111111;
+
+                --franja-criterios-bg: #0b325c;
+                --franja-criterios-texto: #ffffff;
+
+                --franja-cierre-bg: #111111;
+                --franja-cierre-texto: #ffffff;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scrollbar-width: none;
+                width: 100%;
+                overflow-x: hidden;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: var(--bg-light);
+                color: var(--text-main);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                width: 100%;
+                overflow-x: hidden;
+                -ms-overflow-style: none;
+            }
+
+            html::-webkit-scrollbar,
+            body::-webkit-scrollbar {
+                display: none;
+                width: 0;
+                height: 0;
+            }
+
+            main {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                max-width: 100% !important;
+            }
+
+            /* --- CABECERA SUPERIOR UNIFICADA --- */
+            .page-header-title {
+                text-align: center;
+                padding: 0.6rem 1rem 0.55rem 1rem;
+                background: #ffffff;
+                border-bottom: 1px solid #eaeaea;
+            }
+
+            .page-header-title h1 {
+                margin: 0;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                font-size: 1.4rem;
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 2.5px;
+                color: #111111;
+                line-height: 1.15;
+            }
+
+            .page-header-subtitle {
+                margin: 0.2rem 0 0 0;
+                font-size: 0.75rem;
+                font-weight: 400;
+                color: #666666;
+                letter-spacing: 0.8px;
+                text-transform: uppercase;
+            }
+
+            .franja {
+                width: 100%;
+                padding: 4.5rem 1.5rem;
+            }
+
+            .franja-inner {
+                max-width: 1020px;
+                margin: 0 auto;
+            }
+
+            .franja-header {
+                text-align: center;
+                margin-bottom: 3.75rem;
+            }
+
+            .franja-title {
+                margin: 0;
+                font-size: 1.55rem;
+                font-weight: 500;
+                letter-spacing: 2.5px;
+                text-transform: uppercase;
+                color: inherit;
+            }
+
+            .franja-subtitle {
+                margin: 0.65rem auto 0 auto;
+                max-width: 580px;
+                font-size: 0.95rem;
+                opacity: 0.82;
+                line-height: 1.55;
+            }
+
+            /* --- FRANJA 1: DOS BLOQUES ALTERNADOS (FOTO + HISTORIA Y NÚMEROS) --- */
+            .franja-hero {
+                background-color: var(--franja-hero-bg);
+                color: var(--franja-hero-texto);
+                padding-top: 4.5rem;
+                padding-bottom: 5rem;
+            }
+
+            .story-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 5rem;
+            }
+
+            .manifesto-split {
+                display: grid;
+                grid-template-columns: 415px 1fr;
+                gap: 3.25rem;
+                align-items: stretch;
+            }
+
+            .manifesto-split.reversed {
+                grid-template-columns: 1fr 415px;
+                align-items: start;
+            }
+
+            .manifesto-square-wrap {
+                position: relative;
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                align-self: start;
+                overflow: hidden;
+                border-radius: 0;
+                background-color: #f0f0f0;
+            }
+
+            .manifesto-square-wrap img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                border-radius: 0;
+            }
+
+            .manifesto-content {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: stretch;
+                height: 100%;
+            }
+
+            .manifesto-split.reversed .manifesto-content {
+                justify-content: flex-start;
+                height: auto;
+            }
+
+            .manifesto-text-group {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .manifesto-kicker {
+                display: block;
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                color: var(--orange-brand);
+                line-height: 1;
+                margin: 0 0 0.55rem 0;
+            }
+
+            .manifesto-content h2 {
+                margin: 0 0 1rem 0;
+                font-size: 1.45rem;
+                font-weight: 800;
+                letter-spacing: 0.8px;
+                text-transform: uppercase;
+                line-height: 1.2;
+                color: #111111;
+            }
+
+            .manifesto-content p {
+                margin: 0 0 0.9rem 0;
+                font-size: 0.94rem;
+                line-height: 1.65;
+                color: #333333;
+                text-align: justify;
+            }
+
+            .manifesto-content p:last-child {
+                margin-bottom: 0;
+            }
+
+            /* --- BANNER Y 3 CUADRADOS DE NÚMEROS ALINEADOS POR ABAJO --- */
+            .inline-stats-block {
+                margin-top: 1.1rem;
+                width: 100%;
+            }
+
+            .inline-stats-banner {
+                background: none;
+                border-top: 1px solid #e2e2e2;
+                color: #111111;
+                text-align: center;
+                font-size: 0.72rem;
+                font-weight: 800;
+                letter-spacing: 1.8px;
+                text-transform: uppercase;
+                padding: 0.85rem 0 0.85rem 0;
+            }
+
+            .inline-stats-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.85rem;
+            }
+
+            .inline-stat-square {
+                aspect-ratio: 1 / 1;
+                background-color: #fafafa;
+                border: 1px solid #e6e6e6;
+                padding: 0.85rem 0.65rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .inline-stat-title {
+                font-size: 0.68rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                color: #555555;
+                line-height: 1.25;
+                margin-bottom: 0.45rem;
+            }
+
+            .inline-stat-number {
+                font-size: 2.15rem;
+                font-weight: 800;
+                line-height: 1;
+                letter-spacing: 0.5px;
+                color: #111111;
+            }
+
+            /* --- FRANJA 2: LAS REGLAS DEL JUEGO (ANATOMÍA DE FICHA DE BAR CANADÁ) --- */
+            .franja-criterios {
+                background-color: var(--franja-criterios-bg);
+                color: var(--franja-criterios-texto);
+                padding-top: 4.5rem;
+                padding-bottom: 5.5rem;
+            }
+
+            .franja-criterios .franja-inner {
+                max-width: 1120px;
+            }
+
+            .anatomy-layout {
+                display: grid;
+                grid-template-columns: 1fr 295px 1fr;
+                gap: 0;
+                align-items: stretch;
+            }
+
+            .anatomy-col {
+                position: relative;
+            }
+
+            .anatomy-col-left {
+                text-align: right;
+            }
+
+            .anatomy-col-right {
+                text-align: left;
+            }
+
+            .callout-item {
+                position: absolute;
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .anatomy-col-left .callout-item {
+                right: 0;
+                padding-right: 56px;
+                align-items: flex-end;
+            }
+
+            .anatomy-col-right .callout-item {
+                left: 0;
+                padding-left: 56px;
+                align-items: flex-start;
+            }
+
+            /* Línea horizontal recta con el mismo margen (12px) hacia la ficha y hacia el texto */
+            .anatomy-col-left .callout-item::before {
+                content: '';
+                position: absolute;
+                top: 1.52rem;
+                right: 12px;
+                width: 32px;
+                height: 1px;
+                background-color: rgba(255, 255, 255, 0.52);
+            }
+
+            .anatomy-col-right .callout-item::before {
+                content: '';
+                position: absolute;
+                top: 1.52rem;
+                left: 12px;
+                width: 32px;
+                height: 1px;
+                background-color: rgba(255, 255, 255, 0.52);
+            }
+
+            /* Coordenadas verticales ajustadas */
+            .callout-top {
+                top: 6px;
+            }
+
+            .callout-top::before {
+                right: 40px !important;
+                width: 12px !important;
+            }
+
+            .callout-zona {
+                top: 295px;
+            }
+
+            .callout-cats {
+                top: 345px;
+            }
+
+            .callout-almuerzo {
+                top: 470px;
+            }
+
+            .callout-maps {
+                top: 518px;
+            }
+
+            .callout-nota {
+                top: 295px;
+            }
+
+            .callout-resena {
+                top: 390px;
+            }
+
+            .callout-blog {
+                top: 518px;
+            }
+
+            .callout-kicker {
+                display: block;
+                font-size: 0.66rem;
+                font-weight: 800;
+                letter-spacing: 1.25px;
+                text-transform: uppercase;
+                color: var(--orange-brand);
+                line-height: 1.1;
+                margin-bottom: 0.25rem;
+            }
+
+            .callout-item h3 {
+                margin: 0;
+                font-size: 0.94rem;
+                font-weight: 800;
+                letter-spacing: 0.55px;
+                text-transform: uppercase;
+                line-height: 1.2;
+                color: #ffffff;
+            }
+
+            /* --- FICHA CENTRAL DE BAR CANADÁ (IDÉNTICA AL MAPA, ESQUINAS RECTAS) --- */
+            .anatomy-card-center {
+                position: relative;
+                width: 295px;
+                margin: 0 auto;
+                z-index: 2;
+            }
+
+            .demo-top-badge {
+                position: absolute;
+                top: -36px;
+                left: -36px;
+                width: 132px;
+                height: 132px;
+                object-fit: contain;
+                z-index: 10;
+                pointer-events: none;
+                filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+            }
+
+            .demo-popup-card,
+            .demo-popup-photo,
+            .demo-popup-photo img,
+            .demo-popup-close,
+            .demo-popup-almuerzo,
+            .demo-popup-btn {
+                border-radius: 0 !important;
+            }
+
+            .demo-popup-card {
+                background: #ffffff;
+                color: #111111;
+                box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+                overflow: hidden;
+                position: relative;
+            }
+
+            .demo-popup-photo {
+                position: relative;
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                background-color: #1f242b;
+                overflow: hidden;
+            }
+
+            .demo-popup-photo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            .demo-popup-close {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 24px;
+                height: 24px;
+                background: rgba(255, 255, 255, 0.92);
+                color: #333333;
+                font-size: 0.8rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
+            }
+
+            .demo-popup-body {
+                padding: 0.95rem 1.05rem 1.05rem 1.05rem;
+                text-align: left;
+            }
+
+            .demo-popup-meta-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 0.25rem;
+            }
+
+            .demo-popup-zona {
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                color: #777777;
+            }
+
+            .demo-popup-rating {
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
+                font-size: 0.8rem;
+                font-weight: 800;
+            }
+
+            .demo-popup-price {
+                color: #111111;
+                letter-spacing: 0.5px;
+            }
+
+            .demo-popup-score {
+                color: var(--orange-brand);
+            }
+
+            .demo-popup-body h3.demo-popup-title {
+                margin: 0 0 0.25rem 0;
+                font-size: 1.15rem;
+                font-weight: 900;
+                letter-spacing: 0.4px;
+                text-transform: uppercase;
+                color: #111111;
+                line-height: 1.15;
+            }
+
+            .demo-popup-cats {
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 600;
+                letter-spacing: 0.8px;
+                text-transform: uppercase;
+                color: var(--orange-brand);
+                margin-bottom: 0.65rem;
+            }
+
+            .demo-popup-desc {
+                margin: 0 0 0.85rem 0;
+                font-size: 0.8rem;
+                line-height: 1.48;
+                color: #333333;
+                text-align: justify;
+            }
+
+            .demo-popup-almuerzo {
+                background-color: #f5f5f5;
+                padding: 0.48rem 0.65rem;
+                margin-bottom: 0.65rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.72rem;
+                font-weight: 500;
+                letter-spacing: 0.7px;
+                text-transform: uppercase;
+                color: var(--orange-brand);
+            }
+
+            .demo-popup-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+
+            .demo-popup-btn {
+                background-color: #efefef;
+                color: #111111;
+                text-align: center;
+                padding: 0.52rem 0.4rem;
+                font-size: 0.72rem;
+                font-weight: 500;
+                letter-spacing: 0.9px;
+                text-transform: uppercase;
+            }
+
+            /* --- FRANJA 3: CIERRE Y ENLACE AL MAPA (IDÉNTICO A LA PORTADA) --- */
+            .franja-cierre {
+                background-color: var(--franja-cierre-bg);
+                color: var(--franja-cierre-texto);
+            }
+
+            .cierre-center {
+                max-width: 720px;
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            .cierre-center p {
+                margin: 1.2rem 0 0 0;
+                font-size: 1.02rem;
+                line-height: 1.7;
+                opacity: 0.85;
+            }
+
+            .franja-footer {
+                text-align: center;
+                margin-top: 2rem;
+            }
+
+            .ver-mas-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                color: inherit;
+                text-decoration: none;
+                font-size: 0.88rem;
+                font-weight: 500;
+                letter-spacing: 1.8px;
+                text-transform: uppercase;
+                padding-bottom: 4px;
+                border-bottom: 1px solid transparent;
+                transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+            }
+
+            .ver-mas-link:hover {
+                opacity: 0.8;
+                border-bottom-color: currentColor;
+            }
+
+            @media (max-width: 960px) {
+                .anatomy-layout {
+                    grid-template-columns: 1fr;
+                    gap: 2.5rem;
+                }
+                .anatomy-card-center {
+                    order: -1;
+                    margin-top: 1.25rem;
+                }
+                .anatomy-col {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 1.5rem 2rem;
+                    text-align: left;
+                }
+                .callout-item {
+                    position: static;
+                    top: auto !important;
+                }
+                .anatomy-col-left .callout-item,
+                .anatomy-col-right .callout-item {
+                    padding-left: 0;
+                    padding-right: 0;
+                    align-items: flex-start;
+                }
+                .anatomy-col-left .callout-item::before,
+                .anatomy-col-right .callout-item::before {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 900px) {
+                .story-stack {
+                    gap: 3.5rem;
+                }
+                .manifesto-split,
+                .manifesto-split.reversed {
+                    grid-template-columns: 1fr;
+                    gap: 2rem;
+                }
+                .manifesto-split.reversed .manifesto-square-wrap {
+                    order: -1;
+                }
+                .manifesto-square-wrap {
+                    max-width: 460px;
+                    margin: 0 auto;
+                }
+                .manifesto-content {
+                    height: auto;
+                }
+            }
+
+            @media (max-width: 600px) {
+                .franja {
+                    padding: 3.5rem 1.25rem;
+                }
+                .franja-hero {
+                    padding-top: 2.5rem;
+                }
+                .manifesto-content p {
+                    text-align: left;
+                }
+                .inline-stat-number {
+                    font-size: 1.75rem;
+                }
+                .inline-stat-title {
+                    font-size: 0.62rem;
+                }
+                .anatomy-col {
+                    grid-template-columns: 1fr;
+                    gap: 1.25rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <Header />
+
+        <div class="page-header-title">
+            <h1>{content.pageTitle}</h1>
+            <p class="page-header-subtitle">{content.pageSubtitle}</p>
+        </div>
+
+        <main>
+            <!-- FRANJA 1: DOS BLOQUES ALTERNADOS (FOTO + HISTORIA Y NÚMEROS) -->
+            <section class="franja franja-hero">
+                <div class="franja-inner">
+                    <div class="story-stack">
+                        <!-- BLOQUE 1: IMAGEN IZQUIERDA + TEXTO BREVE Y NÚMEROS DERECHA -->
+                        <div class="manifesto-split">
+                            <div class="manifesto-square-wrap">
+                                <img src={proyPortada1.src} alt={content.block1Title} />
+                            </div>
+
+                            <div class="manifesto-content">
+                                <div class="manifesto-text-group">
+                                    <span class="manifesto-kicker">{content.block1Kicker}</span>
+                                    <h2>{content.block1Title}</h2>
+                                    <p>{content.block1P}</p>
+                                </div>
+
+                                <div class="inline-stats-block">
+                                    <div class="inline-stats-banner">{content.statsBanner}</div>
+                                    <div class="inline-stats-grid">
+                                        <div class="inline-stat-square">
+                                            <span class="inline-stat-title">{content.statLocales}</span>
+                                            <span class="inline-stat-number">{localesVisitados.length}</span>
+                                        </div>
+                                        <div class="inline-stat-square">
+                                            <span class="inline-stat-title">{content.statTop}</span>
+                                            <span class="inline-stat-number">{totalSpotsTop}</span>
+                                        </div>
+                                        <div class="inline-stat-square">
+                                            <span class="inline-stat-title">{content.statBarrios}</span>
+                                            <span class="inline-stat-number">{barriosUnicos}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BLOQUE 2: TEXTO EXTENSO IZQUIERDA + IMAGEN DERECHA -->
+                        <div class="manifesto-split reversed">
+                            <div class="manifesto-content">
+                                <div class="manifesto-text-group">
+                                    <span class="manifesto-kicker">{content.block2Kicker}</span>
+                                    <h2>{content.block2Title}</h2>
+                                    <p>{content.block2P1}</p>
+                                    <p>{content.block2P2}</p>
+                                    <p>{content.block2P3}</p>
+                                </div>
+                            </div>
+
+                            <div class="manifesto-square-wrap">
+                                <img src={proyPortada2.src} alt={content.block2Title} />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FRANJA 2: LAS REGLAS DEL JUEGO (ANATOMÍA DE UNA FICHA) -->
+            <section class="franja franja-criterios">
+                <div class="franja-inner">
+                    <div class="franja-header">
+                        <h2 class="franja-title">{content.criteriosTitle}</h2>
+                        <p class="franja-subtitle">{content.criteriosSubtitle}</p>
+                    </div>
+
+                    <div class="anatomy-layout">
+                        <!-- COLUMNA IZQUIERDA (5 SEÑALADORES) -->
+                        <div class="anatomy-col anatomy-col-left">
+                            {content.calloutsLeft.map((item) => (
+                                <div class={`callout-item callout-${item.id}`}>
+                                    <span class="callout-kicker">{item.kicker}</span>
+                                    <h3>{item.titulo}</h3>
+                                </div>
+                            ))}
+                        </div>
+
+                        <!-- FICHA CENTRAL DE BAR CANADÁ -->
+                        <div class="anatomy-card-center">
+                            <img src="/spot_top.png" alt="Local Top Recomendado" class="demo-top-badge" />
+
+                            <div class="demo-popup-card">
+                                <div class="demo-popup-photo">
+                                    <img src={barCanadaImgSrc} alt={content.cardDemo.nombre} />
+                                    <span class="demo-popup-close" aria-hidden="true">✕</span>
+                                </div>
+
+                                <div class="demo-popup-body">
+                                    <div class="demo-popup-meta-row">
+                                        <span class="demo-popup-zona">{content.cardDemo.zona}</span>
+                                        <div class="demo-popup-rating">
+                                            <span class="demo-popup-price">{content.cardDemo.precio}</span>
+                                            <span class="demo-popup-score">★ {content.cardDemo.nota}</span>
+                                        </div>
+                                    </div>
+
+                                    <h3 class="demo-popup-title">{content.cardDemo.nombre}</h3>
+                                    <span class="demo-popup-cats">{content.cardDemo.categorias}</span>
+                                    <p class="demo-popup-desc">{content.cardDemo.desc}</p>
+
+                                    <div class="demo-popup-almuerzo">
+                                        <span>{content.cardDemo.almuerzoLabel}</span>
+                                        <span>{content.cardDemo.almuerzoPrecio}</span>
+                                    </div>
+
+                                    <div class="demo-popup-actions">
+                                        <span class="demo-popup-btn">{content.cardDemo.btnMaps}</span>
+                                        <span class="demo-popup-btn">{content.cardDemo.btnResena}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COLUMNA DERECHA (3 SEÑALADORES) -->
+                        <div class="anatomy-col anatomy-col-right">
+                            {content.calloutsRight.map((item) => (
+                                <div class={`callout-item callout-${item.id}`}>
+                                    <span class="callout-kicker">{item.kicker}</span>
+                                    <h3>{item.titulo}</h3>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FRANJA 3: CIERRE Y ENLACE AL MAPA -->
+            <section class="franja franja-cierre">
+                <div class="franja-inner cierre-center">
+                    <h2 class="franja-title">{content.cierreTitle}</h2>
+                    <p>{content.cierreText}</p>
+                    <div class="franja-footer">
+                        <a href={translatePath('/mapa', lang)} class="ver-mas-link">{content.cierreBtn}</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <Footer />
+    </body>
+</html>
