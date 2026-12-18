@@ -128,7 +128,7 @@
     "nombre": "Horno Hugo Rodríguez",
     "categorias": ["cafeteria-tradicional", "panaderia"],
     "zona": "Extramurs",
-    "puntuacion": 8,
+    "puntuacion": 8.5,
     "precioNivel": 1,
     "googleMaps": "",
     "postUrl": "",

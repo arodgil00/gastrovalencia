@@ -1,26 +1,54 @@
 [
   {
+    "_ideas_pendientes": [
+      "Paella hecha a leña",
+      "Algo horneado",
+      "Mesa de almuerzo",
+      "Running",
+      "Ciudad de las Artes",
+      "Horchatería",
+      "Albufera",
+      "Huerta",
+      "Vitrina de bar",
+      "Tardeo",
+      "Navidad",
+      "Playa",
+      "Pascua",
+      "Spooky season"
+    ],
     "imagen": "/portada1.jpg",
-    "subtitulo": "Turismo y buena mesa: combina una jornada por la ciudad con los templos gastronómicos imprescindibles",
-    "subtitulo_va": "Turisme i bona taula: combina una jornada per la ciutat amb els temples gastronòmics imprescindibles",
-    "subtitulo_en": "Sightseeing and great food: combine a day in the city with its must-visit culinary temples"
+    "subtitulo": "Cultura de esmorzaret. Pan crujiente, gasto generoso, cacau del collaret y cremaet bien quemado.",
+    "subtitulo_va": "Cultura d'esmorzaret. Pa cruixent, gasto generós, cacau del collaret i cremaet ben cremat.",
+    "subtitulo_en": "True esmorzaret culture. Crusty bread, generous fillings, roasted peanuts, and properly torched cremaet."
   },
   {
-    "imagen": "/portada2.jpeg",
-    "subtitulo": "De la Albufera al plato: las mejores arrocerías tradicionales y secas de la zona",
-    "subtitulo_va": "De l'Albufera al plat: les millors arrosseries tradicionals i d'arròs sec de la zona",
-    "subtitulo_en": "From the Albufera to the plate: the best traditional and dry-rice restaurants in the area"
+    "imagen": "/portada2.jpg",
+    "subtitulo": "Paella a leña y arroces secos en su punto. Las casas de comidas y arrocerías que nunca fallan.",
+    "subtitulo_va": "Paella a llenya i arrossos secs al seu punt. Les cases de menjars i arrosseries que no fallen mai.",
+    "subtitulo_en": "Wood-fired paella and spot-on dry rices. The local rice houses and eateries that never miss."
   },
   {
     "imagen": "/portada3.jpg",
-    "subtitulo": "El ritual sagrado del esmorzaret valenciano: bocadillos de categoría, cremaet y barra clásica",
-    "subtitulo_va": "El ritual sagrat de l'esmorzaret valencià: entrepans de categoria, cremaet i barra clàssica",
-    "subtitulo_en": "The sacred ritual of the Valencian esmorzaret: top-notch sandwiches, cremaet, and classic bar counters"
+    "subtitulo": "Producto fresco y vida de barrio. Mercados, hornos y barras donde empieza la buena cocina.",
+    "subtitulo_va": "Producte fresc i vida de barri. Mercats, forns i barres on comença la bona cuina.",
+    "subtitulo_en": "Fresh produce and neighborhood life. Markets, bakeries, and counters where good cooking begins."
   },
   {
     "imagen": "/portada4.jpg",
-    "subtitulo": "Valencia Ciudad del Running: después de sumar kilómetros por el Jardín del Turia, toca reponer fuerzas en los mejores locales",
-    "subtitulo_va": "València Ciutat del Running: després de sumar quilòmetres pel Jardí del Túria, toca reposar forces als millors locals",
-    "subtitulo_en": "Valencia Running City: after clocking miles through the Turia Gardens, it's time to refuel at the best local spots"
+    "subtitulo": "Valencia de punta a punta. Recorre la ciudad y acierta en cada parada con nuestra guía de calle.",
+    "subtitulo_va": "València de punta a punta. Recorre la ciutat i encerta en cada parada amb la nostra guia de carrer.",
+    "subtitulo_en": "Valencia from end to end. Explore the city and eat right at every stop with our street-level guide."
+  },
+  {
+    "imagen": "/portada5.jpg",
+    "subtitulo": "Para cenar y compartir. Barras animadas, platos al centro y mesas con personalidad en cada barrio.",
+    "subtitulo_va": "Per a sopar i compartir. Barres animades, plats al centre i taules amb personalitat a cada barri.",
+    "subtitulo_en": "For dinner and sharing. Lively counters, shared plates, and character-filled tables in every neighborhood."
+  },
+  {
+    "imagen": "/portada6.jpg",
+    "subtitulo": "De l'Albufera a la mesa. El paisaje natural donde nace nuestra cultura del arroz y la cocina de proximidad.",
+    "subtitulo_va": "De l'Albufera a la taula. El paisatge natural on naix la nostra cultura de l'arròs i la cuina de proximitat.",
+    "subtitulo_en": "From the Albufera to the table. The natural landscape behind our rice culture and local cooking."
   }
 ]

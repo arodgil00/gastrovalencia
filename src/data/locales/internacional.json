@@ -756,5 +756,70 @@
     "coords": [39.47273956371532, -0.3775561765394357],
     "destacado": true,
     "descripcion": "Pizzaería italiana para llevar"
+  },
+  {
+    "id": "pizzi1",
+    "nombre": "Pizzi",
+    "categorias": ["italiano"],
+    "zona": "Extramurs",
+    "puntuacion": 9,
+    "precioNivel": 1,
+    "googleMaps": "https://maps.app.goo.gl/B9TNVn4KnwyAsV5m7",
+    "postUrl": "",
+    "coords": [39.46636289517326, -0.38573529656243477],
+    "destacado": false,
+    "descripcion": "Pizza napoletana artesanal para llevar"
+  },
+  {
+    "id": "pizzi2",
+    "nombre": "Pizzi",
+    "categorias": ["italiano"],
+    "zona": "Eixample",
+    "puntuacion": 9,
+    "precioNivel": 1,
+    "googleMaps": "https://maps.app.goo.gl/jgs5MXta9S6TCD5A9",
+    "postUrl": "",
+    "coords": [39.46241755809279, -0.3633436448084722],
+    "destacado": false,
+    "descripcion": "Pizza napoletana artesanal para llevar"
+  },
+  {
+    "id": "pizzi3",
+    "nombre": "Pizzi",
+    "categorias": ["italiano"],
+    "zona": "Eixample",
+    "puntuacion": 9,
+    "precioNivel": 1,
+    "googleMaps": "https://maps.app.goo.gl/EsRep7PKj63wXxAr5",
+    "postUrl": "",
+    "coords": [39.46634764432773, -0.36755779607578903],
+    "destacado": false,
+    "descripcion": "Pizza napoletana artesanal para llevar"
+  },
+  {
+    "id": "pizzi4",
+    "nombre": "Pizzi",
+    "categorias": ["italiano"],
+    "zona": "Eixample",
+    "puntuacion": 9,
+    "precioNivel": 1,
+    "googleMaps": "https://maps.app.goo.gl/qELEjrkrEy5RqU4z5",
+    "postUrl": "",
+    "coords": [39.463431815119925, -0.37228124298669985],
+    "destacado": false,
+    "descripcion": "Pizza napoletana artesanal para llevar"
+  },
+  {
+    "id": "pizzi5",
+    "nombre": "Pizzi",
+    "categorias": ["italiano"],
+    "zona": "Ciutat Vella",
+    "puntuacion": 9,
+    "precioNivel": 1,
+    "googleMaps": "https://maps.app.goo.gl/vmyYP6hhrqMBHDUY8",
+    "postUrl": "",
+    "coords": [39.47283191757242, -0.3775465505786369],
+    "destacado": false,
+    "descripcion": "Pizza napoletana artesanal para llevar"
   }
 ]

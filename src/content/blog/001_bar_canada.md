@@ -4,7 +4,7 @@ description: 'Bocadillos generosos, ambiente de barra de toda la vida y cremaet 
 pubDate: '2026-12-01'
 slug: 'bar-canada'
 local: 'bar_canada'
-heroImage: '../../assets/blog-placeholder-1.jpg'
+heroImage: '../../assets/spots/bar_canada.jpeg'
 ---
 
 Hay bares en Valencia que no necesitan cartel luminoso ni carta con QR para llenarse cada mañana. El **Bar Canadá** es exactamente eso: un bar de barrio de los de toda la vida donde a partir de las nueve y media empieza el desfile continuo de platos de *gasto*, barras de pan recién salidas y *cremaets* quemándose detrás de la barra.
