@@ -17,6 +17,7 @@ import sushijapoData from '../data/locales/sushijapo.json';
 import supermercadosData from '../data/locales/supermercados.json';
 import cafeteriasData from '../data/locales/cafeterias.json';
 import internacionalData from '../data/locales/internacional.json';
+import gruposConfig from '../data/categoriasGrupos.json';
 
 interface Props {
     lang?: Lang;
@@ -83,13 +84,32 @@ const todosLosLocales = todosLosLocalesConCoords.map((item) => {
     };
 });
 
-// Lista de pares [id, nombreVisible] para los botones de filtros
-const listaCategorias = Object.entries(categoriasMapa);
+// Pseudocategorías (7 grupos) con sus claves exactas de categorias.json
+const categoriasValidas = new Set(Object.keys(categoriasMapa));
 
-// Claves EXACTAS de tu categorias.json para los botones fijados arriba
-const pildorasTopKeys = ['esmorzaret', 'tradicional', 'restaurante', 'neotradicional', 'turismo'];
-const pildorasTop = listaCategorias.filter(([key]) => pildorasTopKeys.includes(key));
-const pildorasResto = listaCategorias.filter(([key]) => !pildorasTopKeys.includes(key));
+const gruposCategorias = gruposConfig
+    .map((grupo) => ({
+        id: grupo.id,
+        label: grupo.labels[lang] || grupo.labels.es,
+        keys: grupo.keys.filter((k) => categoriasValidas.has(k))
+    }))
+    .filter((grupo) => grupo.keys.length > 0);
+
+// Por si algún día añades una categoría en categorias.json que no esté en ningún grupo
+const keysAsignadas = new Set(gruposCategorias.flatMap((g) => g.keys));
+const keysSueltas = Object.keys(categoriasMapa).filter((k) => !keysAsignadas.has(k));
+if (keysSueltas.length > 0) {
+    const grupoOtros = gruposCategorias.find((g) => g.id === 'otros');
+    if (grupoOtros) {
+        grupoOtros.keys.push(...keysSueltas);
+    } else {
+        gruposCategorias.push({
+            id: 'otros',
+            label: lang === 'va' ? 'Altres' : lang === 'en' ? 'Others' : 'Otros',
+            keys: keysSueltas
+        });
+    }
+}
 
 const extraTitles = {
     es: {
@@ -102,7 +122,8 @@ const extraTitles = {
         onlyBlog: 'LEE SOBRE EL LOCAL',
         bothMaps: 'MAPS',
         bothBlog: 'RESEÑA',
-        mobileCats: 'Categorías'
+        mobileCats: 'Categorías',
+        showAllGroup: 'Ver todo'
     },
     va: {
         clearSearch: 'Netejar cerca',
@@ -114,7 +135,8 @@ const extraTitles = {
         onlyBlog: 'LLIG SOBRE EL LOCAL',
         bothMaps: 'MAPS',
         bothBlog: 'RESSENYA',
-        mobileCats: 'Categories'
+        mobileCats: 'Categories',
+        showAllGroup: 'Veure tot'
     },
     en: {
         clearSearch: 'Clear search',
@@ -126,7 +148,8 @@ const extraTitles = {
         onlyBlog: 'READ ABOUT THIS SPOT',
         bothMaps: 'MAPS',
         bothBlog: 'REVIEW',
-        mobileCats: 'Categories'
+        mobileCats: 'Categories',
+        showAllGroup: 'Show all'
     }
 }[lang];
 
@@ -286,7 +309,7 @@ const clientStrings = {
                 align-items: center;
                 flex-wrap: nowrap;
                 overflow-x: auto;
-                gap: 0.4rem;
+                gap: 0.45rem;
                 flex: 1;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
@@ -313,13 +336,16 @@ const clientStrings = {
                 background: #f4f4f4;
                 border: 1px solid #e0e0e0;
                 color: #444;
-                padding: 0.35rem 0.8rem;
+                padding: 0.35rem 0.85rem;
                 border-radius: 20px;
                 font-size: 0.78rem;
                 font-weight: 600;
                 cursor: pointer;
                 transition: all 0.2s ease;
                 user-select: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.3rem;
             }
 
             .filter-btn:hover {
@@ -333,10 +359,46 @@ const clientStrings = {
                 box-shadow: 0 2px 6px rgba(255, 107, 74, 0.3);
             }
 
-            .btn-more-cats {
-                background: #111 !important;
-                color: #fff !important;
-                border-color: #111 !important;
+            .group-btn .group-arrow {
+                font-size: 0.65rem;
+                opacity: 0.8;
+                transition: transform 0.2s ease;
+            }
+
+            .group-btn.panel-open .group-arrow {
+                transform: rotate(180deg);
+            }
+
+            .subcat-panel-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 0.55rem;
+                gap: 0.5rem;
+            }
+
+            .subcat-panel-title {
+                font-size: 0.7rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: #666;
+            }
+
+            .subcat-group-all-btn {
+                background: transparent;
+                border: none;
+                color: var(--orange-brand, #ff6b4a);
+                font-size: 0.7rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                cursor: pointer;
+                padding: 0;
+            }
+
+            .subcat-group-all-btn:hover {
+                text-decoration: underline;
             }
 
             /* Controles exclusivos de móvil ocultos en escritorio */
@@ -356,7 +418,7 @@ const clientStrings = {
                 padding: 0.9rem 1rem 1.5rem 1rem;
                 z-index: 2000;
                 height: auto;
-                max-height: 60vh;
+                max-height: 62vh;
                 overflow-y: auto;
             }
 
@@ -364,7 +426,30 @@ const clientStrings = {
                 display: block;
             }
 
-            /* --- DESPLEGABLE OTRAS CATEGORÍAS (ESCRITORIO) --- */
+            .mobile-group-block {
+                margin-bottom: 1rem;
+            }
+
+            .mobile-group-block:last-child {
+                margin-bottom: 0;
+            }
+
+            .mobile-group-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 0.45rem;
+            }
+
+            .mobile-group-title {
+                font-size: 0.72rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: #111;
+            }
+
+            /* --- DESPLEGABLE SUBCATEGORÍAS (ESCRITORIO) --- */
             .categories-dropdown-panel {
                 display: none;
                 position: absolute;
@@ -374,7 +459,7 @@ const clientStrings = {
                 background: white;
                 border-bottom: 1px solid #ddd;
                 box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-                padding: 0.8rem 1rem;
+                padding: 0.75rem 1rem 0.9rem 1rem;
                 z-index: 100;
                 max-height: 280px;
                 overflow-y: auto;
@@ -388,6 +473,14 @@ const clientStrings = {
                 display: flex;
                 flex-wrap: wrap;
                 gap: 0.4rem;
+            }
+
+            .group-subpanel {
+                display: none;
+            }
+
+            .group-subpanel.active {
+                display: block;
             }
 
             /* --- CONTENEDOR DEL MAPA Y ELEMENTOS FLOTANTES --- */
@@ -839,21 +932,40 @@ const clientStrings = {
                 <button type="button" id="search-clear" class="search-clear" style="display: none;" title={extraTitles.clearSearch}>✖</button>
             </div>
             
-            <!-- Filtros de escritorio -->
+            <!-- Filtros de escritorio (Pseudocategorías) -->
             <div class="filters-bar" id="filters-bar">
-                <button class="filter-btn active" data-category="todos">{t('map.all')}</button>
-                {pildorasTop.map(([catKey]) => (
-                    <button class="filter-btn" data-category={catKey}>{getCategoryLabel(catKey, lang)}</button>
+                <button type="button" class="filter-btn active" data-category="todos">{t('map.all')}</button>
+                {gruposCategorias.map((grupo) => (
+                    <button
+                        type="button"
+                        class="filter-btn group-btn"
+                        data-group-toggle={grupo.id}
+                        aria-expanded="false"
+                    >
+                        <span>{grupo.label}</span>
+                        <span class="group-arrow">▾</span>
+                    </button>
                 ))}
-                <button class="filter-btn btn-more-cats" id="btn-toggle-more">{t('map.moreCats', { count: pildorasResto.length })}</button>
             </div>
 
+            <!-- Panel desplegable con las subcategorías del grupo activo (Escritorio) -->
             <div class="categories-dropdown-panel" id="more-cats-panel">
-                <div class="grid-categories">
-                    {pildorasResto.map(([catKey]) => (
-                        <button class="filter-btn" data-category={catKey}>{getCategoryLabel(catKey, lang)}</button>
-                    ))}
-                </div>
+                {gruposCategorias.map((grupo) => (
+                    <div class="group-subpanel" data-group-panel={grupo.id}>
+                        <div class="grid-categories">
+                            {grupo.keys.map((catKey) => (
+                                <button
+                                    type="button"
+                                    class="filter-btn subcat-btn"
+                                    data-category={catKey}
+                                    data-parent-group={grupo.id}
+                                >
+                                    {getCategoryLabel(catKey, lang)}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                ))}
             </div>
 
             <!-- Fila de filtros exclusiva para móvil -->
@@ -866,15 +978,24 @@ const clientStrings = {
                 </button>
             </div>
 
-            <!-- Desplegable de pastillas exclusivo para móvil (cubre todo el mapa) -->
+            <!-- Desplegable agrupado exclusivo para móvil (salto de línea por bloque, sin títulos) -->
             <div class="mobile-cats-panel" id="mobile-cats-panel">
-                <div class="grid-categories">
-                    {listaCategorias.map(([catKey]) => (
-                        <button type="button" class="filter-btn mobile-cat-pill" data-category={catKey}>
-                            {getCategoryLabel(catKey, lang)}
-                        </button>
-                    ))}
-                </div>
+                {gruposCategorias.map((grupo) => (
+                    <div class="mobile-group-block">
+                        <div class="grid-categories">
+                            {grupo.keys.map((catKey) => (
+                                <button
+                                    type="button"
+                                    class="filter-btn mobile-cat-pill"
+                                    data-category={catKey}
+                                    data-parent-group={grupo.id}
+                                >
+                                    {getCategoryLabel(catKey, lang)}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                ))}
             </div>
         </div>
 
@@ -919,12 +1040,15 @@ const clientStrings = {
         <!-- Leaflet JS -->
         <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
-        <script is:inline define:vars={{ todosLosLocales, categoriasMapa, translatedCategorias, lang, clientStrings }}>
+        <script is:inline define:vars={{ todosLosLocales, categoriasMapa, translatedCategorias, lang, clientStrings, gruposCategorias }}>
             document.addEventListener('DOMContentLoaded', () => {
-                // Control del Panel Desplegable "Otras categorías" (Escritorio)
-                const btnToggleMore = document.getElementById('btn-toggle-more');
                 const panel = document.getElementById('more-cats-panel');
                 const geoBanner = document.getElementById('geo-banner');
+                const groupButtons = Array.from(document.querySelectorAll('.group-btn'));
+                const groupPanels = Array.from(document.querySelectorAll('.group-subpanel'));
+                const subcatButtons = Array.from(document.querySelectorAll('.subcat-btn'));
+                const btnTodos = document.querySelector('.filter-btn[data-category="todos"]');
+                const groupSelectAllBtns = Array.from(document.querySelectorAll('[data-group-select-all]'));
 
                 // Control del Panel Desplegable de Pastillas (Móvil)
                 const mobileDropdownToggle = document.getElementById('mobile-dropdown-toggle');
@@ -933,6 +1057,9 @@ const clientStrings = {
                 const mobilePanel = document.getElementById('mobile-cats-panel');
                 const mobileBtnTodos = document.getElementById('mobile-btn-todos');
                 const mobilePills = Array.from(document.querySelectorAll('.mobile-cat-pill'));
+                const mobileGroupSelectAllBtns = Array.from(document.querySelectorAll('[data-mobile-group-select-all]'));
+
+                let openGroupId = null;
 
                 function adjustGeoBannerPosition() {
                     if (!geoBanner || geoBanner.classList.contains('hidden')) return;
@@ -943,12 +1070,29 @@ const clientStrings = {
                     }
                 }
 
-                if (btnToggleMore && panel) {
-                    btnToggleMore.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        panel.classList.toggle('open');
-                        adjustGeoBannerPosition();
-                    });
+                function setDesktopPanel(groupId) {
+                    openGroupId = groupId;
+                    if (!panel) return;
+
+                    if (!groupId) {
+                        panel.classList.remove('open');
+                        groupButtons.forEach((b) => {
+                            b.classList.remove('panel-open');
+                            b.setAttribute('aria-expanded', 'false');
+                        });
+                        groupPanels.forEach((p) => p.classList.remove('active'));
+                    } else {
+                        panel.classList.add('open');
+                        groupButtons.forEach((b) => {
+                            const isTarget = b.getAttribute('data-group-toggle') === groupId;
+                            b.classList.toggle('panel-open', isTarget);
+                            b.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+                        });
+                        groupPanels.forEach((p) => {
+                            p.classList.toggle('active', p.getAttribute('data-group-panel') === groupId);
+                        });
+                    }
+                    adjustGeoBannerPosition();
                 }
 
                 if (mobileDropdownToggle && mobilePanel) {
@@ -962,9 +1106,9 @@ const clientStrings = {
 
                 document.addEventListener('click', (e) => {
                     if (panel && panel.classList.contains('open')) {
-                        if (!panel.contains(e.target) && e.target !== btnToggleMore) {
-                            panel.classList.remove('open');
-                            adjustGeoBannerPosition();
+                        const clickedGroupBtn = groupButtons.some((b) => b.contains(e.target));
+                        if (!panel.contains(e.target) && !clickedGroupBtn) {
+                            setDesktopPanel(null);
                         }
                     }
                     if (mobilePanel && mobilePanel.classList.contains('open')) {
@@ -1307,26 +1451,38 @@ const clientStrings = {
                     });
                 }
 
-                // Elementos de filtrado (Escritorio + sincronización con Móvil)
-                const filterButtons = document.querySelectorAll('.filter-btn:not(#btn-toggle-more):not([data-mobile-todos]):not(.mobile-cat-pill)');
-                const btnTodos = document.querySelector('.filter-btn[data-category="todos"]');
+                // Elementos de filtrado
                 const countSpan = document.getElementById('visible-count');
                 const searchInput = document.getElementById('search-input');
                 const searchClearBtn = document.getElementById('search-clear');
 
-                function syncMobileUI() {
-                    const activeCategories = Array.from(filterButtons)
-                        .filter(btn => btn !== btnTodos && btn.classList.contains('active'))
-                        .map(btn => btn.getAttribute('data-category'));
+                function getActiveCategories() {
+                    return subcatButtons
+                        .filter((btn) => btn.classList.contains('active'))
+                        .map((btn) => btn.getAttribute('data-category'));
+                }
 
-                    mobilePills.forEach(pill => {
+                function syncUIState() {
+                    const activeCategories = getActiveCategories();
+                    const isAllActive = activeCategories.length === 0;
+
+                    if (btnTodos) btnTodos.classList.toggle('active', isAllActive);
+                    if (mobileBtnTodos) mobileBtnTodos.classList.toggle('active', isAllActive);
+
+                    // Marcar en naranja los botones de grupo que tengan alguna subcategoría activa
+                    groupButtons.forEach((gBtn) => {
+                        const gid = gBtn.getAttribute('data-group-toggle');
+                        const hasActiveChild = subcatButtons.some(
+                            (sb) => sb.getAttribute('data-parent-group') === gid && sb.classList.contains('active')
+                        );
+                        gBtn.classList.toggle('active', hasActiveChild);
+                    });
+
+                    // Sincronizar pastillas de móvil
+                    mobilePills.forEach((pill) => {
                         pill.classList.toggle('active', activeCategories.includes(pill.getAttribute('data-category')));
                     });
 
-                    const isAllActive = activeCategories.length === 0;
-                    if (mobileBtnTodos) {
-                        mobileBtnTodos.classList.toggle('active', isAllActive);
-                    }
                     if (mobileDropdownText) {
                         mobileDropdownText.textContent = isAllActive
                             ? clientStrings.mobileCats
@@ -1335,19 +1491,16 @@ const clientStrings = {
                 }
 
                 function updateMapMarkers() {
-                    const activeCategories = Array.from(filterButtons)
-                        .filter(btn => btn !== btnTodos && btn.classList.contains('active'))
-                        .map(btn => btn.getAttribute('data-category'));
-
+                    const activeCategories = getActiveCategories();
                     const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
                     let visibleCount = 0;
 
                     markersGroup.forEach(({ marker, categorias, nombre, zona }) => {
                         let matchesCategory = false;
-                        if (btnTodos.classList.contains('active') || activeCategories.length === 0) {
+                        if (activeCategories.length === 0) {
                             matchesCategory = true;
                         } else {
-                            matchesCategory = categorias.some(c => activeCategories.includes(c));
+                            matchesCategory = categorias.some((c) => activeCategories.includes(c));
                         }
 
                         let matchesSearch = true;
@@ -1367,9 +1520,20 @@ const clientStrings = {
                         countSpan.textContent = visibleCount;
                     }
 
-                    syncMobileUI();
+                    syncUIState();
                 }
 
+                function selectEntireGroup(groupId) {
+                    const grupo = gruposCategorias.find((g) => g.id === groupId);
+                    if (!grupo) return;
+                    const groupKeysSet = new Set(grupo.keys);
+                    subcatButtons.forEach((sb) => {
+                        sb.classList.toggle('active', groupKeysSet.has(sb.getAttribute('data-category')));
+                    });
+                    updateMapMarkers();
+                }
+
+                // Buscador
                 if (searchInput && searchClearBtn) {
                     searchInput.addEventListener('input', () => {
                         searchClearBtn.style.display = searchInput.value.length > 0 ? 'flex' : 'none';
@@ -1384,47 +1548,69 @@ const clientStrings = {
                     });
                 }
 
-                filterButtons.forEach((btn) => {
-                    btn.addEventListener('click', () => {
-                        const category = btn.getAttribute('data-category');
-                        if (!category) return;
-
-                        if (category === 'todos') {
-                            filterButtons.forEach(b => b.classList.remove('active'));
-                            btnTodos.classList.add('active');
-                        } else {
-                            btnTodos.classList.remove('active');
-                            btn.classList.toggle('active');
-
-                            const anyActive = Array.from(filterButtons).some(b => b !== btnTodos && b.classList.contains('active'));
-                            if (!anyActive) {
-                                btnTodos.classList.add('active');
-                            }
-                        }
-
-                        updateMapMarkers();
-                    });
-                });
-
-                // Eventos exclusivos de móvil (sincronizados con las mismas clases de escritorio)
-                if (mobileBtnTodos) {
-                    mobileBtnTodos.addEventListener('click', () => {
-                        filterButtons.forEach(b => b.classList.remove('active'));
-                        if (btnTodos) btnTodos.classList.add('active');
+                // Botón "Todos" (Escritorio)
+                if (btnTodos) {
+                    btnTodos.addEventListener('click', () => {
+                        subcatButtons.forEach((sb) => sb.classList.remove('active'));
+                        setDesktopPanel(null);
                         updateMapMarkers();
                     });
                 }
 
+                // Botones de Pseudocategorías
+                groupButtons.forEach((gBtn) => {
+                    gBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const groupId = gBtn.getAttribute('data-group-toggle');
+                        if (!groupId) return;
+
+                        if (openGroupId === groupId) {
+                            setDesktopPanel(null);
+                        } else {
+                            setDesktopPanel(groupId);
+                        }
+                    });
+                });
+
+                // Botón "Ver todo" dentro del subpanel de escritorio
+                groupSelectAllBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const groupId = btn.getAttribute('data-group-select-all');
+                        if (groupId) selectEntireGroup(groupId);
+                    });
+                });
+
+                // Subcategorías (Escritorio)
+                subcatButtons.forEach((sb) => {
+                    sb.addEventListener('click', () => {
+                        sb.classList.toggle('active');
+                        updateMapMarkers();
+                    });
+                });
+
+                // Botón "Todos" (Móvil)
+                if (mobileBtnTodos) {
+                    mobileBtnTodos.addEventListener('click', () => {
+                        subcatButtons.forEach((sb) => sb.classList.remove('active'));
+                        updateMapMarkers();
+                    });
+                }
+
+                // Botón "Ver todo" dentro de cada bloque móvil
+                mobileGroupSelectAllBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const groupId = btn.getAttribute('data-mobile-group-select-all');
+                        if (groupId) selectEntireGroup(groupId);
+                    });
+                });
+
+                // Pastillas (Móvil)
                 mobilePills.forEach((pill) => {
                     pill.addEventListener('click', () => {
                         const cat = pill.getAttribute('data-category');
-                        const targetBtn = Array.from(filterButtons).find(b => b.getAttribute('data-category') === cat);
+                        const targetBtn = subcatButtons.find((sb) => sb.getAttribute('data-category') === cat);
                         if (targetBtn) {
                             targetBtn.classList.toggle('active');
-                        }
-                        const anyActive = Array.from(filterButtons).some(b => b !== btnTodos && b.classList.contains('active'));
-                        if (btnTodos) {
-                            btnTodos.classList.toggle('active', !anyActive);
                         }
                         updateMapMarkers();
                     });
@@ -1437,33 +1623,31 @@ const clientStrings = {
                 if (catParam) {
                     const targetCats = catParam.split(',').map((c) => c.trim()).filter(Boolean);
                     let algunaActivada = false;
-                    let algunaEnDesplegable = false;
+                    let primerGrupoEncontrado = null;
 
-                    filterButtons.forEach((btn) => {
-                        const btnCat = btn.getAttribute('data-category');
-                        if (btnCat && targetCats.includes(btnCat)) {
-                            btn.classList.add('active');
+                    subcatButtons.forEach((sb) => {
+                        const sbCat = sb.getAttribute('data-category');
+                        if (sbCat && targetCats.includes(sbCat)) {
+                            sb.classList.add('active');
                             algunaActivada = true;
-                            if (panel && panel.contains(btn)) {
-                                algunaEnDesplegable = true;
+                            if (!primerGrupoEncontrado) {
+                                primerGrupoEncontrado = sb.getAttribute('data-parent-group');
                             }
                         } else {
-                            btn.classList.remove('active');
+                            sb.classList.remove('active');
                         }
                     });
 
                     if (algunaActivada) {
-                        if (algunaEnDesplegable && panel && window.innerWidth > 768) {
-                            panel.classList.add('open');
-                            adjustGeoBannerPosition();
+                        if (primerGrupoEncontrado && window.innerWidth > 768) {
+                            setDesktopPanel(primerGrupoEncontrado);
                         }
                         updateMapMarkers();
-                    } else if (btnTodos) {
-                        btnTodos.classList.add('active');
-                        syncMobileUI();
+                    } else {
+                        syncUIState();
                     }
                 } else {
-                    syncMobileUI();
+                    syncUIState();
                 }
 
                 // --- APERTURA DIRECTA DE UN LOCAL DESDE LA PORTADA (?local=...) ---

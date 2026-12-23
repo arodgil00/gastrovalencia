@@ -1,0 +1,37 @@
+[
+  {
+    "id": "local",
+    "labels": { "es": "Local", "va": "Local", "en": "Local" },
+    "keys": ["esmorzaret", "tradicional", "restaurante", "neotradicional", "arroceria", "lateria", "turismo", "llevar"]
+  },
+  {
+    "id": "europa",
+    "labels": { "es": "Europa", "va": "Europa", "en": "Europe" },
+    "keys": ["italiano", "bulgaro"]
+  },
+  {
+    "id": "asiatico",
+    "labels": { "es": "Asiático", "va": "Asiàtic", "en": "Asian" },
+    "keys": ["indio", "sushi", "ramen", "hot-pot", "poke", "coreano", "chino", "tailandes", "dumplings"]
+  },
+  {
+    "id": "america",
+    "labels": { "es": "América", "va": "Amèrica", "en": "Americas" },
+    "keys": ["burger", "peruano", "venezolano", "colombiano", "mexicano"]
+  },
+  {
+    "id": "oriente",
+    "labels": { "es": "Oriente", "va": "Orient", "en": "Middle East" },
+    "keys": ["marroqui", "kebab"]
+  },
+  {
+    "id": "dulce",
+    "labels": { "es": "Dulce", "va": "Dolç", "en": "Sweet" },
+    "keys": ["cafeteria-tradicional", "cafeteria-moderna", "cafeteria-especialidad", "panaderia"]
+  },
+  {
+    "id": "otros",
+    "labels": { "es": "Otros", "va": "Altres", "en": "Others" },
+    "keys": ["cocteleria", "supermercado"]
+  }
+]
