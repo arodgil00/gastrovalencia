@@ -7,10 +7,15 @@ const t = useTranslations(currentLang);
 ---
 
 <footer>
-    &copy; {today.getFullYear()} Gastro Valencia. {t('footer.rights')}
+    <div class="footer-copy">
+        <span>&copy; {today.getFullYear()} Gastro Valencia</span>
+        <span>{t('footer.rights')}</span>
+    </div>
     <div class="legal-links">
-        <a href="/aviso-legal">{t('footer.legal')}</a> | 
-        <a href="/politica-de-privacidad">{t('footer.privacy')}</a> | 
+        <a href="/aviso-legal">{t('footer.legal')}</a>
+        <span class="sep">|</span>
+        <a href="/politica-de-privacidad">{t('footer.privacy')}</a>
+        <span class="sep">|</span>
         <a href="/politica-de-cookies">{t('footer.cookies')}</a>
     </div>
 </footer>
@@ -25,6 +30,11 @@ const t = useTranslations(currentLang);
         border-top: 1px solid #eee;
         margin-top: 0 !important;
     }
+    .footer-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
     .legal-links {
         margin-top: 0.8em;
     }
@@ -37,4 +47,19 @@ const t = useTranslations(currentLang);
         color: #d9381e;
         text-decoration: underline;
     }
+
+    @media (max-width: 600px) {
+        .legal-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .legal-links .sep {
+            display: none;
+        }
+        .legal-links a {
+            margin: 0;
+        }
+    }
 </style>
+```[cite: 17]

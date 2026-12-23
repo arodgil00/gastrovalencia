@@ -1,6 +1,6 @@
 [
   {
-    "id": "hyper-asia",
+    "id": "hyper_asia",
     "nombre": "Hyper Asia",
     "categorias": ["supermercado"],
     "zona": "Extramurs",
@@ -8,7 +8,7 @@
     "precioNivel": 3,
     "googleMaps": "",
     "postUrl": "",
-    "coords": [39.46477878204528, -0.3786733786605079],
+    "coords": [39.46470318213846, -0.3786302284531621],
     "imagen": "",
     "descripcion": "Gran supermercado junto a la Estación del Norte. Especialidad en productos y utensilios de cocina asiáticos. También tiene sección sudamericana y árabe",
     "destacado": true
@@ -27,7 +27,7 @@
     "descripcion": "Supermercado pequeño tailandés. buen trato al cliente"
   },
   {
-    "id": "taj-mahal",
+    "id": "taj_mahal",
     "nombre": "Supermercado Taj Mahal Tres Cruces",
     "categorias": ["supermercado"],
     "zona": "L'Olivereta",
@@ -41,7 +41,7 @@
     "destacado": true
   },
   {
-    "id": "italianissimo-valencia",
+    "id": "italianissimo_valencia",
     "nombre": "Supermarket Italianissimo",
     "categorias": ["supermercado"],
     "zona": "Patraix",
@@ -53,7 +53,7 @@
     "descripcion": "Tienda de productos gourmet importados de Italia"
   },
   {
-    "id": "la-despensa-de-frida",
+    "id": "la_despensa_de_frida",
     "nombre": "La Despensa de Frida",
     "categorias": ["supermercado"],
     "zona": "Eixample",
@@ -65,7 +65,7 @@
     "descripcion": "Tienda especializada en ingredientes y productos mexicanos. Dentro del Mercado de Ruzafa"
   },
   {
-    "id": "tienda-tangra",
+    "id": "tienda_tangra",
     "nombre": "Tienda Tangra",
     "categorias": ["supermercado"],
     "zona": "",
@@ -119,7 +119,7 @@
     "destacado": true
   },
   {
-    "id": "la-bottega",
+    "id": "la_bottega",
     "nombre": "La Bottega",
     "categorias": ["supermercado"],
     "zona": "Extramurs",
@@ -132,7 +132,7 @@
     "descripcion": "Tienda italiana dentro del Mercado de Rojas Clemente"
   },
   {
-    "id": "quart-de-kilo",
+    "id": "quart_de_kilo",
     "nombre": "La Bottega",
     "categorias": ["supermercado"],
     "zona": "Extramurs",

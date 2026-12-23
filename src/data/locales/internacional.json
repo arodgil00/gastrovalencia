@@ -395,7 +395,7 @@
   {
     "id": "okawa",
     "nombre": "Okawa BBQ Japanese - Sushi",
-    "categorias": ["Sushi"],
+    "categorias": ["sushi"],
     "zona": "Camins al Grau",
     "puntuacion": null,
     "googleMaps": "",
@@ -589,7 +589,7 @@
     "descripcion": "Local de french tacos y kebabs"
   },
   {
-    "id": "kings_corner1",
+    "id": "kings_corner2",
     "nombre": "King's Corner Primado Reig",
     "categorias": ["kebab"],
     "zona": "Benimaclet",

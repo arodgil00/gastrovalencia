@@ -268,7 +268,7 @@ const content = {
         pageSubtitle: 'HOW GASTRO VALENCIA WAS COOKED UP',
 
         // Block 1: The map and the city
-        block1Kicker: 'AT THE COUNTER & IN THE NEIGHBORHOOD',
+        block1Kicker: 'AT THE BAR & NEIGHBORHOOD',
         block1Title: 'THE MAP WE WERE MISSING',
         block1P:
             'Between tourist traps and inflated social media hype, finding the real gems in Valencia is getting harder. Here on a single map are the neighborhood bars, bakeries, rice houses, and restaurants worth coming back to.',
@@ -451,6 +451,7 @@ const content = {
             .franja-inner {
                 max-width: 1020px;
                 margin: 0 auto;
+                min-width: 0;
             }
 
             .franja-header {
@@ -487,6 +488,7 @@ const content = {
                 display: flex;
                 flex-direction: column;
                 gap: 5rem;
+                min-width: 0;
             }
 
             .manifesto-split {
@@ -494,6 +496,7 @@ const content = {
                 grid-template-columns: 415px 1fr;
                 gap: 3.25rem;
                 align-items: stretch;
+                min-width: 0;
             }
 
             .manifesto-split.reversed {
@@ -504,11 +507,13 @@ const content = {
             .manifesto-square-wrap {
                 position: relative;
                 width: 100%;
+                max-width: 100%;
                 aspect-ratio: 1 / 1;
                 align-self: start;
                 overflow: hidden;
                 border-radius: 0;
                 background-color: #f0f0f0;
+                min-width: 0;
             }
 
             .manifesto-square-wrap img {
@@ -525,6 +530,7 @@ const content = {
                 justify-content: space-between;
                 align-items: stretch;
                 height: 100%;
+                min-width: 0;
             }
 
             .manifesto-split.reversed .manifesto-content {
@@ -535,6 +541,7 @@ const content = {
             .manifesto-text-group {
                 display: flex;
                 flex-direction: column;
+                min-width: 0;
             }
 
             .manifesto-kicker {
@@ -544,8 +551,9 @@ const content = {
                 letter-spacing: 1.2px;
                 text-transform: uppercase;
                 color: var(--orange-brand);
-                line-height: 1;
+                line-height: 1.3;
                 margin: 0 0 0.55rem 0;
+                overflow-wrap: break-word;
             }
 
             .manifesto-content h2 {
@@ -556,6 +564,7 @@ const content = {
                 text-transform: uppercase;
                 line-height: 1.2;
                 color: #111111;
+                overflow-wrap: break-word;
             }
 
             .manifesto-content p {
@@ -574,6 +583,7 @@ const content = {
             .inline-stats-block {
                 margin-top: 1.1rem;
                 width: 100%;
+                min-width: 0;
             }
 
             .inline-stats-banner {
@@ -590,7 +600,7 @@ const content = {
 
             .inline-stats-grid {
                 display: grid;
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 gap: 0.85rem;
             }
 
@@ -604,6 +614,7 @@ const content = {
                 align-items: center;
                 justify-content: center;
                 text-align: center;
+                min-width: 0;
             }
 
             .inline-stat-title {
@@ -758,6 +769,7 @@ const content = {
             .anatomy-card-center {
                 position: relative;
                 width: 295px;
+                max-width: 100%;
                 margin: 0 auto;
                 z-index: 2;
             }
@@ -935,6 +947,7 @@ const content = {
                 font-size: 1.02rem;
                 line-height: 1.7;
                 opacity: 0.85;
+                text-align: justify;
             }
 
             .franja-footer {
@@ -964,7 +977,7 @@ const content = {
 
             @media (max-width: 960px) {
                 .anatomy-layout {
-                    grid-template-columns: 1fr;
+                    grid-template-columns: minmax(0, 1fr);
                     gap: 2.5rem;
                 }
                 .anatomy-card-center {
@@ -999,14 +1012,15 @@ const content = {
                 }
                 .manifesto-split,
                 .manifesto-split.reversed {
-                    grid-template-columns: 1fr;
+                    grid-template-columns: minmax(0, 1fr);
                     gap: 2rem;
                 }
                 .manifesto-split.reversed .manifesto-square-wrap {
                     order: -1;
                 }
                 .manifesto-square-wrap {
-                    max-width: 460px;
+                    width: 100%;
+                    max-width: 100%;
                     margin: 0 auto;
                 }
                 .manifesto-content {
@@ -1021,14 +1035,21 @@ const content = {
                 .franja-hero {
                     padding-top: 2.5rem;
                 }
-                .manifesto-content p {
-                    text-align: left;
+                .manifesto-content p,
+                .cierre-center p {
+                    text-align: justify;
+                }
+                .inline-stats-grid {
+                    gap: 0.5rem;
+                }
+                .inline-stat-square {
+                    padding: 0.65rem 0.35rem;
                 }
                 .inline-stat-number {
-                    font-size: 1.75rem;
+                    font-size: 1.6rem;
                 }
                 .inline-stat-title {
-                    font-size: 0.62rem;
+                    font-size: 0.6rem;
                 }
                 .anatomy-col {
                     grid-template-columns: 1fr;

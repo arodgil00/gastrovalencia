@@ -341,7 +341,7 @@
   {
     "id": "honest_greens",
     "nombre": "Honest Greens",
-    "categorias": ["neotradicoional", "cafeteria-moderna"],
+    "categorias": ["neotradicional", "cafeteria-moderna"],
     "zona": "Ciutat Vella",
     "puntuacion": 8.5,
     "precioNivel": 3,
@@ -364,7 +364,7 @@
   {
     "id": "five_coffee",
     "nombre": "Five Coffee",
-    "categorias": ["Cafetería de especialidad"],
+    "categorias": ["cafeteria-especialidad"],
     "zona": "Eixample",
     "puntuacion": null,
     "precioNivel": 2,
@@ -429,7 +429,7 @@
     "postUrl": "",
     "coords": [39.46958944434319, -0.38960763383597],
     "destacado": true,
-    "descripcion": "Horno emblemático de la ciudad de Valencia, en Ángel Guimerá"
+    "descripcion": "Horno emblemático de la ciudad de Valencia. Gran variedad de panes y dulces, donde destacan sus tortas Cristina"
   },
   {
     "id": "raimundo2",
@@ -440,7 +440,7 @@
     "googleMaps": "",
     "postUrl": "",
     "coords": [39.45845815259218, -0.3848139539025211],
-    "descripcion": "Horno emblemático de la ciudad de Valencia"
+    "descripcion": "Horno emblemático de la ciudad de Valencia. Gran variedad de panes y dulces, donde destacan sus tortas Cristina"
   },
   {
     "id": "aspai1",
@@ -661,5 +661,95 @@
     "postUrl": "",
     "coords": [39.46243259383218, -0.3610651068280478],
     "descripcion": ""
+  },
+  {
+    "id": "nonnas_burriana",
+    "nombre": "Nonna's Borriana Bocagelateria",
+    "categorias": ["cafeteria-tradicional", "tradicional"],
+    "zona": "Burriana",
+    "puntuacion": null,
+    "precioNivel": null,
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJ1_N5DocDYA0RD0ZAvmuAl8U",
+    "postUrl": "",
+    "coords": [39.86432027312701, -0.07419448758989172],
+    "descripcion": "Bocagelatería y cafetería en el puerto de Burriana."
+  },
+  {
+    "id": "monterrey_vilavella",
+    "nombre": "Bar Cafetería Monterrey",
+    "categorias": ["cafeteria-tradicional"],
+    "zona": "La Vilavella",
+    "puntuacion": null,
+    "precioNivel": null,
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Bar+Cafeteria+Monterrey+Placa+de+la+Vila+3+La+Vilavella+Castello",
+    "postUrl": "",
+    "coords": [],
+    "descripcion": "Bar cafetería en la plaza de La Vilavella."
+  },
+  {
+    "id": "el_merengue",
+    "nombre": "El Merengue",
+    "categorias": ["cafeteria-tradicional"],
+    "zona": "Alicante",
+    "direccion": "Av. Alfonso El Sabio, 44, 03004 Alicante",
+    "puntuacion": null,
+    "precioNivel": null,
+    "almuerzo": "",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=El+Merengue+Av+Alfonso+El+Sabio+44+Alicante",
+    "postUrl": "",
+    "coords": [],
+    "destacado": null,
+    "descripcion": "Local clásico de desayunos, comidas y meriendas en el centro de Alicante."
+  },
+  {
+    "id": "mitja_lluna",
+    "nombre": "Mitja Lluna Café - Bar",
+    "categorias": ["cafeteria-tradicional"],
+    "zona": "El Campello",
+    "direccion": "C. de Sant Joan Bosco, 13, 03560 El Campello, Alicante",
+    "puntuacion": null,
+    "precioNivel": null,
+    "almuerzo": "",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJTVrErI87Yg0RoB0PIFnMjSs",
+    "postUrl": "",
+    "coords": [38.4297599, -0.3953343],
+    "destacado": null,
+    "descripcion": "Café-bar de barrio en El Campello."
+  },
+  {
+    "id": "la_teulada",
+    "nombre": "La Teulada Restaurante Cafetería",
+    "categorias": ["cafeteria-tradicional", "restaurante"],
+    "zona": "Elche",
+    "puntuacion": null,
+    "precioNivel": null,
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=La+Teulada+Restaurante+Cafeteria+Fray+Luis+de+Leon+5+Elche",
+    "postUrl": "",
+    "coords": [],
+    "descripcion": "Restaurante cafetería en Elche abierto desde primera hora."
+  },
+  {
+    "id": "pastisseria_comes",
+    "nombre": "Pastissería Comes",
+    "categorias": ["cafeteria-tradicional", "restaurante"],
+    "zona": "L'Eliana",
+    "puntuacion": null,
+    "precioNivel": null,
+    "googleMaps": "",
+    "postUrl": "",
+    "coords": [39.56612308918237, -0.5300782275054717],
+    "descripcion": ""
+  },
+  {
+    "id": "fron_desamparats",
+    "nombre": "Forn Desamparats",
+    "categorias": ["cafeteria-tradicional"],
+    "zona": "Ciutat Vella",
+    "puntuacion": 9.5,
+    "precioNivel": 2,
+    "googleMaps": "https://maps.app.goo.gl/WRSUf4z1AD6E5uXTA",
+    "coords": [39.47261960740661, -0.38142586072750684],
+    "destacado": true,
+    "descripcion": "Horno de barrio. Destacan sus empanadillas de boniato y naranja, son todo un clásico"
   }
 ]

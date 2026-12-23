@@ -52,9 +52,16 @@ const imagenesSpots = import.meta.glob<{ default: ImageMetadata }>(
     { eager: true }
 );
 
-// Filtrar únicamente los locales que tengan coordenadas válidas para el contador y el mapa
+// Filtrar únicamente los locales que tengan coordenadas numéricas válidas (evita [null, null] -> [0, 0])
 const todosLosLocalesConCoords = todosLosLocalesBase.filter(
-    (item) => item && item.coords && Array.isArray(item.coords) && item.coords.length >= 2
+    (item) =>
+        item &&
+        Array.isArray(item.coords) &&
+        item.coords.length >= 2 &&
+        typeof item.coords[0] === 'number' &&
+        typeof item.coords[1] === 'number' &&
+        !Number.isNaN(item.coords[0]) &&
+        !Number.isNaN(item.coords[1])
 );
 
 // Asociación de cada local con coordenadas válidas a su URL optimizada producida por Astro
@@ -94,7 +101,8 @@ const extraTitles = {
         onlyMaps: 'BÚSCALO EN MAPS',
         onlyBlog: 'LEE SOBRE EL LOCAL',
         bothMaps: 'MAPS',
-        bothBlog: 'RESEÑA'
+        bothBlog: 'RESEÑA',
+        mobileCats: 'Categorías'
     },
     va: {
         clearSearch: 'Netejar cerca',
@@ -105,7 +113,8 @@ const extraTitles = {
         onlyMaps: "BUSCA'L A MAPS",
         onlyBlog: 'LLIG SOBRE EL LOCAL',
         bothMaps: 'MAPS',
-        bothBlog: 'RESSENYA'
+        bothBlog: 'RESSENYA',
+        mobileCats: 'Categories'
     },
     en: {
         clearSearch: 'Clear search',
@@ -116,7 +125,8 @@ const extraTitles = {
         onlyMaps: 'FIND IT ON MAPS',
         onlyBlog: 'READ ABOUT THIS SPOT',
         bothMaps: 'MAPS',
-        bothBlog: 'REVIEW'
+        bothBlog: 'REVIEW',
+        mobileCats: 'Categories'
     }
 }[lang];
 
@@ -132,7 +142,8 @@ const clientStrings = {
     onlyMaps: extraTitles.onlyMaps,
     onlyBlog: extraTitles.onlyBlog,
     bothMaps: extraTitles.bothMaps,
-    bothBlog: extraTitles.bothBlog
+    bothBlog: extraTitles.bothBlog,
+    mobileCats: extraTitles.mobileCats
 };
 ---
 
@@ -207,12 +218,12 @@ const clientStrings = {
                 text-transform: uppercase;
             }
 
-            /* --- BARRA DE FILTROS SUPERIOR --- */
+            /* --- BARRA DE FILTROS SUPERIOR (ESCRITORIO) --- */
             .filters-bar-wrapper {
                 background: #ffffff;
                 border-top: 1px solid #f0f0f0;
                 border-bottom: 1px solid #e0e0e0;
-                z-index: 20;
+                z-index: 2000;
                 position: relative;
                 display: flex;
                 align-items: center;
@@ -328,7 +339,32 @@ const clientStrings = {
                 border-color: #111 !important;
             }
 
-            /* --- DESPLEGABLE OTRAS CATEGORÍAS --- */
+            /* Controles exclusivos de móvil ocultos en escritorio */
+            .mobile-filter-row {
+                display: none;
+            }
+
+            .mobile-cats-panel {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-bottom: 1px solid #ddd;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+                padding: 0.9rem 1rem 1.5rem 1rem;
+                z-index: 2000;
+                height: auto;
+                max-height: 60vh;
+                overflow-y: auto;
+            }
+
+            .mobile-cats-panel.open {
+                display: block;
+            }
+
+            /* --- DESPLEGABLE OTRAS CATEGORÍAS (ESCRITORIO) --- */
             .categories-dropdown-panel {
                 display: none;
                 position: absolute;
@@ -374,7 +410,7 @@ const clientStrings = {
                 position: sticky;
                 bottom: 16px;
                 left: 16px;
-                z-index: 1000;
+                z-index: 400; /* Por debajo de los popups de Leaflet */
                 width: fit-content;
                 margin-left: 16px;
                 margin-top: -50px;
@@ -565,6 +601,18 @@ const clientStrings = {
                 border: none !important;
             }
 
+            :global(.gastro-top-stamp) {
+                position: absolute;
+                top: -38px;
+                left: -38px;
+                width: 120px;
+                height: 120px;
+                object-fit: contain;
+                z-index: 99999;
+                pointer-events: none;
+                filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.45));
+            }
+
             /* --- PUNTO DE GEOLOCALIZACIÓN ANIMADO --- */
             :global(.leaflet-div-icon.user-location-icon-wrapper) {
                 background: transparent !important;
@@ -705,6 +753,68 @@ const clientStrings = {
                 opacity: 0.9;
             }
 
+            /* --- ADAPTACIÓN MÓVIL --- */
+            @media (max-width: 768px) {
+                .filters-bar-wrapper {
+                    flex-direction: column;
+                    align-items: stretch;
+                    padding: 0.5rem 0.75rem;
+                    gap: 0;
+                }
+
+                .filter-title,
+                .search-wrapper,
+                .filters-bar,
+                .categories-dropdown-panel {
+                    display: none !important;
+                }
+
+                .mobile-filter-row {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    width: 100%;
+                }
+
+                .mobile-filter-label {
+                    font-size: 0.74rem;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 0.8px;
+                    color: #111;
+                    white-space: nowrap;
+                }
+
+                .mobile-dropdown-btn {
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.4rem;
+                    background: #111111;
+                    color: #ffffff;
+                    border: 1px solid #111111;
+                    padding: 0.38rem 0.8rem;
+                    border-radius: 20px;
+                    font-size: 0.78rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                }
+
+                .geo-banner-pop {
+                    left: 12px;
+                    right: 12px;
+                    max-width: none;
+                }
+
+                :global(.gastro-top-stamp) {
+                    top: -24px;
+                    left: -24px;
+                    width: 82px;
+                    height: 82px;
+                }
+            }
+
             @media (max-width: 600px) {
                 .franja {
                     padding: 3.5rem 1.25rem;
@@ -729,6 +839,7 @@ const clientStrings = {
                 <button type="button" id="search-clear" class="search-clear" style="display: none;" title={extraTitles.clearSearch}>✖</button>
             </div>
             
+            <!-- Filtros de escritorio -->
             <div class="filters-bar" id="filters-bar">
                 <button class="filter-btn active" data-category="todos">{t('map.all')}</button>
                 {pildorasTop.map(([catKey]) => (
@@ -741,6 +852,27 @@ const clientStrings = {
                 <div class="grid-categories">
                     {pildorasResto.map(([catKey]) => (
                         <button class="filter-btn" data-category={catKey}>{getCategoryLabel(catKey, lang)}</button>
+                    ))}
+                </div>
+            </div>
+
+            <!-- Fila de filtros exclusiva para móvil -->
+            <div class="mobile-filter-row">
+                <span class="mobile-filter-label">{t('map.filter')}</span>
+                <button type="button" class="filter-btn active" id="mobile-btn-todos" data-mobile-todos="true">{t('map.all')}</button>
+                <button type="button" class="mobile-dropdown-btn" id="mobile-dropdown-toggle" aria-expanded="false">
+                    <span id="mobile-dropdown-text">{extraTitles.mobileCats}</span>
+                    <span id="mobile-dropdown-arrow">▾</span>
+                </button>
+            </div>
+
+            <!-- Desplegable de pastillas exclusivo para móvil (cubre todo el mapa) -->
+            <div class="mobile-cats-panel" id="mobile-cats-panel">
+                <div class="grid-categories">
+                    {listaCategorias.map(([catKey]) => (
+                        <button type="button" class="filter-btn mobile-cat-pill" data-category={catKey}>
+                            {getCategoryLabel(catKey, lang)}
+                        </button>
                     ))}
                 </div>
             </div>
@@ -789,10 +921,18 @@ const clientStrings = {
 
         <script is:inline define:vars={{ todosLosLocales, categoriasMapa, translatedCategorias, lang, clientStrings }}>
             document.addEventListener('DOMContentLoaded', () => {
-                // Control del Panel Desplegable "Otras categorías"
+                // Control del Panel Desplegable "Otras categorías" (Escritorio)
                 const btnToggleMore = document.getElementById('btn-toggle-more');
                 const panel = document.getElementById('more-cats-panel');
                 const geoBanner = document.getElementById('geo-banner');
+
+                // Control del Panel Desplegable de Pastillas (Móvil)
+                const mobileDropdownToggle = document.getElementById('mobile-dropdown-toggle');
+                const mobileDropdownText = document.getElementById('mobile-dropdown-text');
+                const mobileDropdownArrow = document.getElementById('mobile-dropdown-arrow');
+                const mobilePanel = document.getElementById('mobile-cats-panel');
+                const mobileBtnTodos = document.getElementById('mobile-btn-todos');
+                const mobilePills = Array.from(document.querySelectorAll('.mobile-cat-pill'));
 
                 function adjustGeoBannerPosition() {
                     if (!geoBanner || geoBanner.classList.contains('hidden')) return;
@@ -811,6 +951,15 @@ const clientStrings = {
                     });
                 }
 
+                if (mobileDropdownToggle && mobilePanel) {
+                    mobileDropdownToggle.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const isOpen = mobilePanel.classList.toggle('open');
+                        mobileDropdownToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                        if (mobileDropdownArrow) mobileDropdownArrow.textContent = isOpen ? '▴' : '▾';
+                    });
+                }
+
                 document.addEventListener('click', (e) => {
                     if (panel && panel.classList.contains('open')) {
                         if (!panel.contains(e.target) && e.target !== btnToggleMore) {
@@ -818,11 +967,18 @@ const clientStrings = {
                             adjustGeoBannerPosition();
                         }
                     }
+                    if (mobilePanel && mobilePanel.classList.contains('open')) {
+                        if (!mobilePanel.contains(e.target) && !mobileDropdownToggle.contains(e.target)) {
+                            mobilePanel.classList.remove('open');
+                            if (mobileDropdownToggle) mobileDropdownToggle.setAttribute('aria-expanded', 'false');
+                            if (mobileDropdownArrow) mobileDropdownArrow.textContent = '▾';
+                        }
+                    }
                 });
 
                 window.addEventListener('resize', adjustGeoBannerPosition);
 
-                // Scroll Horizontal
+                // Scroll Horizontal (Escritorio)
                 const filtersBar = document.getElementById('filters-bar');
                 if (filtersBar) {
                     filtersBar.addEventListener('wheel', (evt) => {
@@ -877,7 +1033,6 @@ const clientStrings = {
                         const mapCenterX = mapRect.left + (mapRect.width / 2);
                         const popupCenterX = popupRect.left + (popupRect.width / 2);
 
-                        // Píxeles libres desde la barra de filtros hasta el borde blanco de la tarjeta
                         const margenSuperior = 48;
 
                         const panX = popupCenterX - mapCenterX;
@@ -1044,7 +1199,13 @@ const clientStrings = {
 
                 if (Array.isArray(todosLosLocales)) {
                     todosLosLocales.forEach((item) => {
-                        if (!item.coords || !Array.isArray(item.coords) || item.coords.length < 2) return;
+                        if (
+                            !item.coords ||
+                            !Array.isArray(item.coords) ||
+                            item.coords.length < 2 ||
+                            typeof item.coords[0] !== 'number' ||
+                            typeof item.coords[1] !== 'number'
+                        ) return;
 
                         const catKeys = item.categorias || [];
                         const catNombres = catKeys.map(key => translatedCategorias[key] || key);
@@ -1097,7 +1258,7 @@ const clientStrings = {
 
                         const isDestacado = item.destacado === true || item.destacado === 'true' || item.sello === true || item.top === true;
                         const stampHTML = isDestacado 
-                            ? `<img src="/spot_top.png" alt="Sello de garantía" class="gastro-top-stamp" style="position: absolute; top: -38px; left: -38px; width: 120px; height: 120px; object-fit: contain; z-index: 99999; pointer-events: none; filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.45));" />` 
+                            ? `<img src="/spot_top.png" alt="Sello de garantía" class="gastro-top-stamp" />` 
                             : '';
 
                         const pendienteHTML = isPendiente 
@@ -1146,17 +1307,37 @@ const clientStrings = {
                     });
                 }
 
-                // Elementos de filtrado
-                const filterButtons = document.querySelectorAll('.filter-btn:not(#btn-toggle-more)');
+                // Elementos de filtrado (Escritorio + sincronización con Móvil)
+                const filterButtons = document.querySelectorAll('.filter-btn:not(#btn-toggle-more):not([data-mobile-todos]):not(.mobile-cat-pill)');
                 const btnTodos = document.querySelector('.filter-btn[data-category="todos"]');
                 const countSpan = document.getElementById('visible-count');
                 const searchInput = document.getElementById('search-input');
                 const searchClearBtn = document.getElementById('search-clear');
 
+                function syncMobileUI() {
+                    const activeCategories = Array.from(filterButtons)
+                        .filter(btn => btn !== btnTodos && btn.classList.contains('active'))
+                        .map(btn => btn.getAttribute('data-category'));
+
+                    mobilePills.forEach(pill => {
+                        pill.classList.toggle('active', activeCategories.includes(pill.getAttribute('data-category')));
+                    });
+
+                    const isAllActive = activeCategories.length === 0;
+                    if (mobileBtnTodos) {
+                        mobileBtnTodos.classList.toggle('active', isAllActive);
+                    }
+                    if (mobileDropdownText) {
+                        mobileDropdownText.textContent = isAllActive
+                            ? clientStrings.mobileCats
+                            : `${clientStrings.mobileCats} (${activeCategories.length})`;
+                    }
+                }
+
                 function updateMapMarkers() {
-                    const activeCategories = Array.from(document.querySelectorAll('.filter-btn.active'))
-                        .map(btn => btn.getAttribute('data-category'))
-                        .filter(cat => cat !== 'todos');
+                    const activeCategories = Array.from(filterButtons)
+                        .filter(btn => btn !== btnTodos && btn.classList.contains('active'))
+                        .map(btn => btn.getAttribute('data-category'));
 
                     const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
                     let visibleCount = 0;
@@ -1185,15 +1366,13 @@ const clientStrings = {
                     if (countSpan) {
                         countSpan.textContent = visibleCount;
                     }
+
+                    syncMobileUI();
                 }
 
                 if (searchInput && searchClearBtn) {
                     searchInput.addEventListener('input', () => {
-                        if (searchInput.value.length > 0) {
-                            searchClearBtn.style.display = 'flex';
-                        } else {
-                            searchClearBtn.style.display = 'none';
-                        }
+                        searchClearBtn.style.display = searchInput.value.length > 0 ? 'flex' : 'none';
                         updateMapMarkers();
                     });
                     
@@ -1227,6 +1406,30 @@ const clientStrings = {
                     });
                 });
 
+                // Eventos exclusivos de móvil (sincronizados con las mismas clases de escritorio)
+                if (mobileBtnTodos) {
+                    mobileBtnTodos.addEventListener('click', () => {
+                        filterButtons.forEach(b => b.classList.remove('active'));
+                        if (btnTodos) btnTodos.classList.add('active');
+                        updateMapMarkers();
+                    });
+                }
+
+                mobilePills.forEach((pill) => {
+                    pill.addEventListener('click', () => {
+                        const cat = pill.getAttribute('data-category');
+                        const targetBtn = Array.from(filterButtons).find(b => b.getAttribute('data-category') === cat);
+                        if (targetBtn) {
+                            targetBtn.classList.toggle('active');
+                        }
+                        const anyActive = Array.from(filterButtons).some(b => b !== btnTodos && b.classList.contains('active'));
+                        if (btnTodos) {
+                            btnTodos.classList.toggle('active', !anyActive);
+                        }
+                        updateMapMarkers();
+                    });
+                });
+
                 // --- ACTIVACIÓN AUTOMÁTICA SI VIENE FILTRADO DESDE LA PORTADA (?cat=...) ---
                 const urlParams = new URLSearchParams(window.location.search);
                 const catParam = urlParams.get('cat');
@@ -1250,14 +1453,17 @@ const clientStrings = {
                     });
 
                     if (algunaActivada) {
-                        if (algunaEnDesplegable && panel) {
+                        if (algunaEnDesplegable && panel && window.innerWidth > 768) {
                             panel.classList.add('open');
                             adjustGeoBannerPosition();
                         }
                         updateMapMarkers();
                     } else if (btnTodos) {
                         btnTodos.classList.add('active');
+                        syncMobileUI();
                     }
+                } else {
+                    syncMobileUI();
                 }
 
                 // --- APERTURA DIRECTA DE UN LOCAL DESDE LA PORTADA (?local=...) ---

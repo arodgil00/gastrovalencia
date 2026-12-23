@@ -49,9 +49,9 @@ const spotsTopManuales = {
 const turismoManuales = {
     desayuno: 'pope',
     almuerzo: 'casa_baldo',
-    comida: 'famós',
+    comida: 'el_famos',
     merienda: 'santa_catalina1',
-    cena: ''
+    cena: 'la_pilareta'
 };
 
 const copyExtra = {
@@ -371,16 +371,69 @@ const rutaTurismoDia = pasosTurismoConfig
     })
     .filter((entry) => Boolean(entry.spot));
 
+import { execSync } from 'node:child_process';
+
+// Archivos JSON de locales en el mismo orden en que los tienes en src/data/locales/
+const archivosLocalesGit = [
+    'src/data/locales/tradicional.json',
+    'src/data/locales/restaurantes.json',
+    'src/data/locales/neotradicional.json',
+    'src/data/locales/burgers.json',
+    'src/data/locales/sushijapo.json',
+    'src/data/locales/supermercados.json',
+    'src/data/locales/cafeterias.json',
+    'src/data/locales/internacional.json'
+];
+
+// Obtiene el timestamp del último commit en el que se tocó la línea "puntuacion" de cada local
+function obtenerFechasPuntuacionGit(): Record<string, number> {
+    const fechas: Record<string, number> = {};
+
+    for (const ruta of archivosLocalesGit) {
+        try {
+            // git blame --line-porcelain da el author-time exacto de cada línea del JSON
+            const salida = execSync(`git blame --line-porcelain "${ruta}"`, {
+                encoding: 'utf-8',
+                stdio: ['ignore', 'pipe', 'ignore']
+            });
+
+            let currentId: string | null = null;
+            let currentTime = 0;
+
+            for (const linea of salida.split('\n')) {
+                if (linea.startsWith('author-time ')) {
+                    currentTime = parseInt(linea.replace('author-time ', '').trim(), 10) || 0;
+                } else if (linea.startsWith('\t')) {
+                    const contenido = linea.slice(1);
+                    const matchId = contenido.match(/"id"\s*:\s*"([^"]+)"/);
+                    if (matchId) {
+                        currentId = matchId[1];
+                    }
+                    if (currentId && /"puntuaci[oó]n"\s*:\s*[0-9]/.test(contenido)) {
+                        fechas[currentId] = Math.max(fechas[currentId] || 0, currentTime);
+                    }
+                }
+            }
+        } catch {
+            // Si no hay git disponible en algún entorno, se ignora sin romper el build
+        }
+    }
+
+    return fechas;
+}
+
 // 4. ÚLTIMOS FICHAJES DEL MAPA (descontando pendientes de visitar)
 const localesVisitados = todosLosLocales.filter((item) => Boolean(item.puntuacion || item.puntuacio));
+const fechasGit = obtenerFechasPuntuacionGit();
 
 const ultimosFichajes = [...localesVisitados]
     .sort((a, b) => {
-        if (a.fecha && b.fecha) {
-            return new Date(b.fecha).valueOf() - new Date(a.fecha).valueOf();
-        }
-        if (a.fecha) return -1;
-        if (b.fecha) return 1;
+        const idA = String(a.id || '');
+        const idB = String(b.id || '');
+        const tA = fechasGit[idA] || 0;
+        const tB = fechasGit[idB] || 0;
+
+        if (tB !== tA) return tB - tA;
         return b._orderIndex - a._orderIndex;
     })
     .slice(0, 4);
@@ -1210,6 +1263,55 @@ const mapaCardTituloPrin = mapaCard[`tituloPrincipal_${lang}`] || mapaCard.titul
                     height: 44px;
                 }
 
+                /* Orden limpio y compacto en móvil para Spot Top y Últimos Fichajes */
+                .editorial-grid-5 .editorial-meta,
+                .editorial-grid-4 .editorial-meta {
+                    display: contents;
+                }
+                .editorial-grid-5 .editorial-meta .sep,
+                .editorial-grid-4 .editorial-meta .sep {
+                    display: none;
+                }
+                .editorial-grid-5 .editorial-photo-wrap,
+                .editorial-grid-4 .editorial-photo-wrap {
+                    order: 0;
+                    margin-bottom: 0.55rem; /* Espacio entre la foto y la categoría */
+                }
+                .editorial-grid-5 .editorial-meta > span:first-child,
+                .editorial-grid-4 .editorial-meta > span:first-child {
+                    order: 1;
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                    letter-spacing: 0.9px;
+                    text-transform: uppercase;
+                    color: var(--orange-brand);
+                    line-height: 1.1;
+                    margin-bottom: 0.08rem; /* Espacio entre categoría y nombre */
+                }
+                .editorial-grid-5 .editorial-card h3,
+                .editorial-grid-4 .editorial-card h3 {
+                    order: 2;
+                    line-height: 1.12;
+                    margin: 0 0 0.08rem 0; /* Espacio entre nombre y ubicación/puntuación */
+                }
+                .editorial-grid-5 .editorial-meta .meta-secondary,
+                .editorial-grid-4 .editorial-meta .meta-secondary {
+                    order: 3;
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                    letter-spacing: 0.9px;
+                    text-transform: uppercase;
+                    color: inherit;
+                    opacity: 0.85;
+                    line-height: 1.1;
+                    margin-bottom: 0.35rem; /* Espacio entre ubicación/puntuación y descripción */
+                }
+                .editorial-grid-5 .editorial-card p,
+                .editorial-grid-4 .editorial-card p {
+                    order: 4;
+                    line-height: 1.32;
+                }
+
                 /* Centra la 5ª ficha impar de Selección Spot Top */
                 .editorial-grid-5 .editorial-card:last-child {
                     grid-column: 1 / -1;
@@ -1583,3 +1685,4 @@ const mapaCardTituloPrin = mapaCard[`tituloPrincipal_${lang}`] || mapaCard.titul
         <Footer />
     </body>
 </html>
+```[cite: 35]

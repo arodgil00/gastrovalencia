@@ -30,9 +30,9 @@ const sections: SectionDictionary = {
             en: 'BLOG'
         },
         'nav.nosotros': {
-            es: 'NOSOTROS',
-            va: 'NOSALTRES',
-            en: 'ABOUT US'
+            es: 'PROYECTO',
+            va: 'PROJECTE',
+            en: 'PROJECT'
         }
     },
 
@@ -204,14 +204,14 @@ const sections: SectionDictionary = {
             en: 'All'
         },
         'map.moreCats': {
-            es: '➕ Otras categorías ({count})',
-            va: '➕ Altres categories ({count})',
-            en: '➕ More categories ({count})'
+            es: 'Otras categorías ({count})',
+            va: 'Altres categories ({count})',
+            en: 'More categories ({count})'
         },
         'map.geoText': {
-            es: '📍 ¿Quieres ver en tu zona cuáles son los mejores lugares? Danos permiso para conocer tu ubicación.',
-            va: '📍 Vols vore a la teua zona quins són els millors llocs? Dóna’ns permís per a conéixer la teua ubicació.',
-            en: '📍 Want to see the best spots in your area? Allow us to access your location.'
+            es: '¿Buscas lo mejor cerca de ti? Activa tu ubicación',
+            va: 'Busques el millor prop de tu? Activa la teua ubicació',
+            en: 'Looking for the best spots nearby? Enable your location'
         },
         'map.geoYes': {
             es: 'Sí, busca bares cerca de mí',
@@ -244,14 +244,14 @@ const sections: SectionDictionary = {
             en: 'Esmorzaret'
         },
         'map.review': {
-            es: '📄 Leer reseña en el blog',
-            va: '📄 Llegir ressenya al blog',
-            en: '📄 Read blog review'
+            es: 'Leer reseña en el blog',
+            va: 'Llegir ressenya al blog',
+            en: 'Read blog review'
         },
         'map.openMaps': {
-            es: '📍 Abrir en Google Maps',
-            va: '📍 Obrir a Google Maps',
-            en: '📍 Open in Google Maps'
+            es: 'Abrir en Google Maps',
+            va: 'Obrir a Google Maps',
+            en: 'Open in Google Maps'
         },
         'map.recTitle': {
             es: '¿Nos falta un bar? ¡Mándanoslo!',
@@ -272,9 +272,9 @@ const sections: SectionDictionary = {
 
     footer: {
         'footer.rights': {
-            es: 'Todos los derechos reservados.',
-            va: 'Tots els drets reservats.',
-            en: 'All rights reserved.'
+            es: 'Todos los derechos reservados',
+            va: 'Tots els drets reservats',
+            en: 'All rights reserved'
         },
         'footer.legal': {
             es: 'Aviso Legal',

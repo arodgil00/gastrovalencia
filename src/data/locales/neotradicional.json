@@ -365,7 +365,7 @@
     "nombre": "Ultramarinos Pope",
     "categorias": ["neotradicional"],
     "zona": "El Pla del Real",
-    "puntuacion": 9,
+    "puntuacion": 9.5,
     "precioNivel": 3,
     "almuerzo": "6 - 10 €",
     "googleMaps": "",
@@ -550,7 +550,7 @@
   {
     "id": "palace_fesol",
     "nombre": "Palace Fesol",
-    "categorias": ["neotradicional", "arrocería"],
+    "categorias": ["neotradicional", "arroceria"],
     "zona": "Eixample",
     "puntuacion": null,
     "googleMaps": "",
