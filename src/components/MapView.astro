@@ -173,7 +173,7 @@ const clientStrings = {
 <!doctype html>
 <html lang={lang}>
     <head>
-        <BaseHead title={`${t('map.title')} | ${SITE_TITLE}`} description="Explora los mejores locales gastronómicos de Valencia en nuestro mapa interactivo." />
+        <BaseHead description="Explora los mejores locales gastronómicos de Valencia en nuestro mapa interactivo." />
         <!-- Leaflet CSS -->
         <link
             rel="stylesheet"
@@ -184,7 +184,7 @@ const clientStrings = {
         <style>
             :root {
                 --accent: #d9381e;
-                --orange-brand: #ff6b4a;
+                --orange-brand: #f47735;
                 --bg-light: #fafafa;
                 --text-main: #111;
             }
@@ -277,8 +277,8 @@ const clientStrings = {
 
             .search-input:focus {
                 background: white;
-                border-color: var(--orange-brand, #ff6b4a);
-                box-shadow: 0 0 0 2px rgba(255, 107, 74, 0.2);
+                border-color: var(--orange-brand, #f47735);
+                box-shadow: 0 0 0 2px rgba(244, 119, 53, 0.2);
             }
 
             .search-clear {
@@ -353,10 +353,10 @@ const clientStrings = {
             }
 
             .filter-btn.active {
-                background: var(--orange-brand, #ff6b4a);
+                background: var(--orange-brand, #f47735);
                 color: white;
-                border-color: var(--orange-brand, #ff6b4a);
-                box-shadow: 0 2px 6px rgba(255, 107, 74, 0.3);
+                border-color: var(--orange-brand, #f47735);
+                box-shadow: 0 2px 6px rgba(244, 119, 53, 0.3);
             }
 
             .group-btn .group-arrow {
@@ -388,7 +388,7 @@ const clientStrings = {
             .subcat-group-all-btn {
                 background: transparent;
                 border: none;
-                color: var(--orange-brand, #ff6b4a);
+                color: var(--orange-brand, #f47735);
                 font-size: 0.7rem;
                 font-weight: 700;
                 text-transform: uppercase;
@@ -508,6 +508,12 @@ const clientStrings = {
                 margin-left: 16px;
                 margin-top: -50px;
                 pointer-events: none;
+                transition: opacity 0.2s ease;
+            }
+
+            .sticky-badge-container.oculto {
+                opacity: 0;
+                pointer-events: none;
             }
 
             .map-floating-badge {
@@ -524,46 +530,43 @@ const clientStrings = {
             }
 
             .map-floating-badge span {
-                color: var(--orange-brand, #ff6b4a);
+                color: var(--orange-brand, #f47735);
                 font-weight: 800;
             }
 
-            /* --- VENTANA EMERGENTE DE GEOLOCALIZACIÓN --- */
+            /* --- VENTANA EMERGENTE DE GEOLOCALIZACIÓN (COMPACTA Y EDITORIAL) --- */
             .geo-banner-pop {
                 position: absolute;
-                top: 16px;
-                right: 16px;
+                top: 12px;
+                right: 12px;
                 z-index: 1000;
-                background: #eef5ff;
-                border: 1px solid #c4dcff;
+                background: #ffffff;
+                border: 1px solid rgba(0, 0, 0, 0.14);
                 border-radius: 14px;
-                padding: 1rem 1.1rem;
-                max-width: 310px;
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-                backdrop-filter: blur(8px);
-                transition: top 0.25s ease, opacity 0.3s ease, transform 0.3s ease;
+                padding: 0.55rem 0.75rem;
+                max-width: 340px;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+                transition: top 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
             }
 
             .geo-banner-pop.hidden {
                 opacity: 0;
                 pointer-events: none;
-                transform: translateY(-10px);
+                transform: translateY(-8px);
                 display: none;
             }
 
             .geo-banner-close {
                 position: absolute;
-                top: 8px;
-                right: 10px;
+                top: 4px;
+                right: 6px;
                 background: transparent;
                 border: none;
-                font-size: 0.75rem;
-                color: #555;
+                font-size: 0.65rem;
+                color: #888;
                 cursor: pointer;
-                padding: 4px;
+                padding: 2px;
                 line-height: 1;
-                border-radius: 50%;
-                transition: color 0.2s ease;
             }
 
             .geo-banner-close:hover {
@@ -571,31 +574,32 @@ const clientStrings = {
             }
 
             .geo-banner-text {
-                margin: 0 0 0.8rem 0;
-                font-size: 0.81rem;
-                color: #1b365d;
+                margin: 0 0 0.45rem 0;
+                font-size: 0.74rem;
+                color: #292929;
                 font-weight: 600;
-                line-height: 1.35;
-                padding-right: 14px;
+                line-height: 1.25;
+                padding-right: 16px;
             }
 
             .geo-banner-actions {
                 display: flex;
-                gap: 0.5rem;
+                gap: 0.4rem;
                 align-items: center;
             }
 
             .geo-btn-yes {
                 flex: 2;
-                background: var(--orange-brand, #ff6b4a);
+                background: var(--orange-brand, #f47735);
                 color: white;
                 border: none;
-                padding: 0.45rem 0.6rem;
+                padding: 0.35rem 0.55rem;
                 border-radius: 8px;
-                font-size: 0.74rem;
+                font-size: 0.68rem;
                 font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.6px;
                 cursor: pointer;
-                transition: background 0.2s ease, transform 0.1s ease;
                 white-space: nowrap;
             }
 
@@ -605,20 +609,21 @@ const clientStrings = {
 
             .geo-btn-no {
                 flex: 1;
-                background: white;
-                color: #555;
-                border: 1px solid #c0d0e6;
-                padding: 0.45rem 0.6rem;
+                background: #f4f4f4;
+                color: #444;
+                border: 1px solid #e0e0e0;
+                padding: 0.35rem 0.5rem;
                 border-radius: 8px;
-                font-size: 0.74rem;
+                font-size: 0.68rem;
                 font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
                 cursor: pointer;
-                transition: background 0.2s ease;
                 text-align: center;
             }
 
             .geo-btn-no:hover {
-                background: #f0f4f9;
+                background: #e9e9e9;
                 color: #111;
             }
 
@@ -696,14 +701,14 @@ const clientStrings = {
 
             :global(.gastro-top-stamp) {
                 position: absolute;
-                top: -38px;
-                left: -38px;
-                width: 120px;
-                height: 120px;
+                top: -32px;
+                left: -32px;
+                width: 108px;
+                height: 108px;
                 object-fit: contain;
                 z-index: 99999;
                 pointer-events: none;
-                filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.45));
+                filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.22));
             }
 
             /* --- PUNTO DE GEOLOCALIZACIÓN ANIMADO --- */
@@ -848,6 +853,10 @@ const clientStrings = {
 
             /* --- ADAPTACIÓN MÓVIL --- */
             @media (max-width: 768px) {
+                .map-page-container {
+                    height: calc(100svh - 155px);
+                }
+
                 .filters-bar-wrapper {
                     flex-direction: column;
                     align-items: stretch;
@@ -895,16 +904,24 @@ const clientStrings = {
                 }
 
                 .geo-banner-pop {
-                    left: 12px;
-                    right: 12px;
+                    top: 8px;
+                    left: 8px;
+                    right: 8px;
                     max-width: none;
+                    padding: 0.45rem 0.65rem;
+                    border-radius: 14px;
+                }
+
+                :global(.gastro-popup-photo) {
+                    aspect-ratio: 16 / 10 !important;
                 }
 
                 :global(.gastro-top-stamp) {
-                    top: -24px;
-                    left: -24px;
-                    width: 82px;
-                    height: 82px;
+                    top: -18px;
+                    left: -18px;
+                    width: 68px;
+                    height: 68px;
+                    filter: drop-shadow(0px 1px 3px rgba(0, 0, 0, 0.2));
                 }
             }
 
@@ -1113,7 +1130,7 @@ const clientStrings = {
                     if (panel && panel.classList.contains('open')) {
                         geoBanner.style.top = `${panel.offsetHeight + 16}px`;
                     } else {
-                        geoBanner.style.top = '16px';
+                        geoBanner.style.top = window.innerWidth <= 768 ? '8px' : '12px';
                     }
                 }
 
@@ -1184,7 +1201,7 @@ const clientStrings = {
                     const num = parseFloat(rating);
                     if (isNaN(num)) return '';
                     const formattedRating = Number.isInteger(num) ? num : num.toFixed(1);
-                    return `<span style="font-size: 0.85rem; font-weight: 900; color: #ff6b4a; white-space: nowrap;">★ ${formattedRating}</span>`;
+                    return `<span style="font-size: 0.85rem; font-weight: 900; color: #f47735; white-space: nowrap;">★ ${formattedRating}</span>`;
                 }
 
                 function renderPriceSymbol(item) {
@@ -1211,8 +1228,14 @@ const clientStrings = {
                 
                 L.control.zoom({ position: 'bottomright' }).addTo(map);
 
+                const badgeContainer = document.querySelector('.sticky-badge-container');
+
                 // --- CENTRAR SIEMPRE LA TARJETA EN EL MEDIO DEL MAPA ---
                 map.on('popupopen', function(e) {
+                    if (badgeContainer && window.innerWidth <= 768) {
+                        badgeContainer.classList.add('oculto');
+                    }
+
                     const popupEl = e.popup.getElement();
                     const mapEl = document.getElementById('map');
                     if (!popupEl || !mapEl) return;
@@ -1224,7 +1247,7 @@ const clientStrings = {
                         const mapCenterX = mapRect.left + (mapRect.width / 2);
                         const popupCenterX = popupRect.left + (popupRect.width / 2);
 
-                        const margenSuperior = 48;
+                        const margenSuperior = window.innerWidth <= 768 ? 16 : 48;
 
                         const panX = popupCenterX - mapCenterX;
                         const panY = (popupRect.top - margenSuperior) - mapRect.top;
@@ -1233,6 +1256,12 @@ const clientStrings = {
                             map.panBy([panX, panY], { animate: true, duration: 0.45 });
                         }
                     });
+                });
+
+                map.on('popupclose', function() {
+                    if (badgeContainer) {
+                        badgeContainer.classList.remove('oculto');
+                    }
                 });
 
                 // --- BOTÓN DE DIANA PARA RE-CENTRAR ---
@@ -1374,7 +1403,7 @@ const clientStrings = {
                 }).addTo(map);
 
                 const orangeSvg = `<svg width="30" height="42" viewBox="0 0 30 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M15 0C6.71573 0 0 6.71573 0 15C0 26.25 15 42 15 42C15 42 30 26.25 30 15C30 6.71573 23.2843 0 15 0Z" fill="#FF6B4A"/>
+                    <path d="M15 0C6.71573 0 0 6.71573 0 15C0 26.25 15 42 15 42C15 42 30 26.25 30 15C30 6.71573 23.2843 0 15 0Z" fill="#f47735"/>
                     <circle cx="15" cy="15" r="6" fill="white"/>
                 </svg>`;
 
@@ -1401,7 +1430,7 @@ const clientStrings = {
                         const catKeys = item.categorias || [];
                         const catNombres = catKeys.map(key => translatedCategorias[key] || key);
                         const tagsText = catNombres.join(', ');
-                        const tagsHTML = tagsText ? `<p style="margin: 0 0 8px 0; font-size: 0.78rem; color: #ff6b4a; font-weight: 700; text-transform: uppercase;">${tagsText}</p>` : '';
+                        const tagsHTML = tagsText ? `<p style="margin: 0 0 8px 0; font-size: 0.78rem; color: #f47735; font-weight: 700; text-transform: uppercase;">${tagsText}</p>` : '';
                         
                         const ratingNum = item.puntuacion || item.puntuacio;
                         const isPendiente = !ratingNum; 
@@ -1416,7 +1445,7 @@ const clientStrings = {
 
                         const almuerzoVal = item.almuerzo || item.almuerzoPrecio;
                         const almuerzoHTML = (almuerzoVal && almuerzoVal.trim() !== '') ? `
-                            <p style="margin: 0 0 8px 0; font-size: 0.78rem; color: #ff6b4a; font-weight: 500; text-transform: uppercase; background: #f8f8f8; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; width: 100%; box-sizing: border-box;">
+                            <p style="margin: 0 0 8px 0; font-size: 0.78rem; color: #f47735; font-weight: 500; text-transform: uppercase; background: #f8f8f8; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; width: 100%; box-sizing: border-box;">
                                 <span>${clientStrings.lunch}</span>
                                 <span>${almuerzoVal}</span>
                             </p>
@@ -1462,7 +1491,7 @@ const clientStrings = {
                         const popupContent = `
                             <div style="display: flex; flex-direction: column; width: 100%; box-sizing: border-box; position: relative; background: #ffffff;">
                                 ${stampHTML}
-                                <div style="position: relative; width: 100%; aspect-ratio: 1 / 1; flex-shrink: 0; overflow: hidden; background-color: #eee;">
+                                <div class="gastro-popup-photo" style="position: relative; width: 100%; aspect-ratio: 1 / 1; flex-shrink: 0; overflow: hidden; background-color: #eee;">
                                     <div style="width: 100%; height: 100%; background-image: url('${spotImageUrl}'); background-size: cover; background-position: center;"></div>
                                     ${pendienteHTML}
                                 </div>
