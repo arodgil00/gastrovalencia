@@ -6,6 +6,7 @@ import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/spots/bar_canada.jpeg';
 import { SITE_TITLE } from '../consts';
 import { Font } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
 	title: string;
@@ -51,3 +52,5 @@ const { title, description, image = FallbackImage } = Astro.props;
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
+
+<Analytics />
