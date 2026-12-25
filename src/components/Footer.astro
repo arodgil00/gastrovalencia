@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, translatePath, useTranslations } from '../i18n/utils';
 
 const today = new Date();
 const currentLang = getLangFromUrl(Astro.url);
@@ -12,11 +12,11 @@ const t = useTranslations(currentLang);
         <span>{t('footer.rights')}</span>
     </div>
     <div class="legal-links">
-        <a href="/aviso-legal">{t('footer.legal')}</a>
+        <a href={translatePath('/aviso-legal', currentLang)}>{t('footer.legal')}</a>
         <span class="sep">|</span>
-        <a href="/politica-de-privacidad">{t('footer.privacy')}</a>
+        <a href={translatePath('/politica-de-privacidad', currentLang)}>{t('footer.privacy')}</a>
         <span class="sep">|</span>
-        <a href="/politica-de-cookies">{t('footer.cookies')}</a>
+        <a href={translatePath('/politica-de-cookies', currentLang)}>{t('footer.cookies')}</a>
     </div>
 </footer>
 
@@ -44,7 +44,7 @@ const t = useTranslations(currentLang);
         margin: 0 0.4em;
     }
     .legal-links a:hover {
-        color: #d9381e;
+        color: #f47735;
         text-decoration: underline;
     }
 
@@ -62,4 +62,3 @@ const t = useTranslations(currentLang);
         }
     }
 </style>
-```[cite: 17]

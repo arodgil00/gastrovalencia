@@ -10,7 +10,7 @@
     "postUrl": "",
     "coords": [39.47386845214039, -0.3762621844653995],
     "destacado": true,
-    "descripcion": "Horchatería y chocolatería histórica. Especialidad en buñuelos y chocolate caliente. Lugar emblemático"
+    "descripcion": "Dos siglos de tradición en pleno centro: horchata con fartons y chocolate con churros. Lugar emblemático"
   },
   {
     "id": "santa_catalina2",
@@ -22,7 +22,7 @@
     "googleMaps": "",
     "postUrl": "",
     "coords": [39.47471996748191, -0.3758208316783319],
-    "descripcion": "Horchatería y chocolatería histórica. Especialidad en buñuelos y chocolate caliente"
+    "descripcion": "Horchata, fartons y chocolate con churros junto a la plaza de la Reina"
   },
   {
     "id": "valor1",
@@ -35,7 +35,7 @@
     "postUrl": "",
     "destacado": true,
     "coords": [39.474197743571246, -0.3750401329042212],
-    "descripcion": "Chocolatería tradicional con churros"
+    "descripcion": "Marca nacida en Villajoyosa en 1881 que forma parte de la historia del chocolate valenciano"
   },
   {
     "id": "valor2",
@@ -47,7 +47,7 @@
     "googleMaps": "",
     "postUrl": "",
     "coords": [39.47043284336855, -0.3785223056044661],
-    "descripcion": "Chocolatería tradicional con churros"
+    "descripcion": "Marca nacida en Villajoyosa en 1881 que forma parte de la historia del chocolate valenciano"
   },
   {
     "id": "valor3",
@@ -59,7 +59,7 @@
     "googleMaps": "",
     "postUrl": "",
     "coords": [39.4570405922257, -0.3472105433494527],
-    "descripcion": "Chocolatería tradicional con churros. Dentro del Corte Ingles (Av. Francia)"
+    "descripcion": "Marca nacida en Villajoyosa en 1881 que forma parte de la historia del chocolate valenciano. Dentro del Corte Ingles (Av. Francia)"
   },
   {
     "id": "orxateria_daniel1",
@@ -72,7 +72,7 @@
     "postUrl": "",
     "coords": [39.49535953416687, -0.3547710483346823],
     "destacado": true,
-    "descripcion": "Cuna histórica de la horchata tradicional y fartons en Alboraya"
+    "descripcion": "Cuna histórica de la horchata tradicional y fartons en Alboraya. Sitio muy recomendado"
   },
   {
     "id": "orxateria_daniel2",

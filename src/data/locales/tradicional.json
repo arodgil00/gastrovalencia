@@ -446,17 +446,6 @@
     "descripcion": "Especialidad en tapas variadas"
   },
   {
-    "id": "el_nino_lloron",
-    "nombre": "El Niño Llorón",
-    "categorias": ["esmorzaret", "supermercado"],
-    "zona": "",
-    "puntuacion": null,
-    "googleMaps": "",
-    "postUrl": "",
-    "coords": [39.4633816387477, -0.37224164414310534],
-    "descripcion": "Ultramarinos y charcutería con posibilidad de bocadillos para llevar"
-  },
-  {
     "id": "el_templat",
     "nombre": "Taberna El Templat",
     "categorias": ["tradicional"],
@@ -690,14 +679,12 @@
     "nombre": "Taberna Amparín",
     "categorias": ["tradicional", "esmorzaret"],
     "zona": "Jesús",
-    "direccion": "Carrer de Joaquín Navarro, 26, Jesús, 46017 València",
     "puntuacion": null,
     "precioNivel": null,
     "almuerzo": "",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query=Taberna+Amparin+Valencia",
     "postUrl": "",
     "coords": [39.452970, -0.386990],
-    "destacado": null,
     "descripcion": "Taberna clásica en el barrio de Jesús con tapeo tradicional y almuerzos."
   },
   {
@@ -705,14 +692,12 @@
     "nombre": "La Murta vins i tapes",
     "categorias": ["tradicional"],
     "zona": "Benimaclet",
-    "direccion": "Carrer de la Murta, 14, Benimaclet, 46020 València",
     "puntuacion": null,
     "precioNivel": null,
     "almuerzo": "",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query=La+Murta+vins+i+tapes+Valencia",
     "postUrl": "",
     "coords": [39.486030, -0.357750],
-    "destacado": null,
     "descripcion": "Taberna relajada de Benimaclet con tapas tradicionales, vinos y bocadillos."
   },
   {
@@ -720,14 +705,12 @@
     "nombre": "Bocateria Els Lluïsos",
     "categorias": ["tradicional", "esmorzaret"],
     "zona": "Vila-real",
-    "direccion": "Av. de la Mura, 12, 12540 Vila-real, Castelló",
     "puntuacion": null,
     "precioNivel": null,
     "almuerzo": "",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJnUi7y-MGYA0R18YR-gnKALU",
     "postUrl": "",
     "coords": [39.9373413, -0.1012033],
-    "destacado": null,
     "descripcion": "Bocatería clásica muy conocida en Vila-real."
   },
   {
@@ -735,14 +718,12 @@
     "nombre": "Mesón Restaurante Los Casanueva",
     "categorias": ["tradicional"],
     "zona": "Sant Vicent del Raspeig",
-    "direccion": "C. la Huerta, 11, Loc 12, 03690 Sant Vicent del Raspeig, Alicante",
     "puntuacion": null,
     "precioNivel": null,
     "almuerzo": "",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query=Meson+Restaurante+Los+Casanueva+Sant+Vicent+del+Raspeig",
     "postUrl": "",
     "coords": [],
-    "destacado": null,
     "descripcion": "Mesón tradicional en Sant Vicent del Raspeig."
   },
   {
@@ -750,14 +731,12 @@
     "nombre": "Bar La Masía Del Sur",
     "categorias": ["tradicional"],
     "zona": "El Campello",
-    "direccion": "C. Sant Bartomeu, 103, 03560 El Campello, Alicante",
     "puntuacion": null,
     "precioNivel": null,
     "almuerzo": "",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query=La+Masia+Del+Sur+El+Campello",
     "postUrl": "",
     "coords": [],
-    "destacado": null,
     "descripcion": "Bar de tapas y raciones en El Campello."
   },
   {
@@ -765,14 +744,51 @@
     "nombre": "Bar Ma Juana",
     "categorias": ["tradicional"],
     "zona": "El Campello",
-    "direccion": "Avinguda del Carrer de la Mar, 18, 03560 El Campello, Alicante",
     "puntuacion": null,
     "precioNivel": null,
     "almuerzo": "",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query_place_id=ChIJExMS4Po7Yg0RVGCI60uCZc8",
     "postUrl": "",
     "coords": [38.428745, -0.392344],
-    "destacado": null,
     "descripcion": "Bar tradicional en El Campello."
+  },
+  {
+    "id": "la_peluda",
+    "nombre": "La Peluda",
+    "categorias": ["tradicional"],
+    "zona": "El pla del Real",
+    "puntuacion": 8,
+    "precioNivel": 2,
+    "almuerzo": "",
+    "googleMaps": "https://maps.app.goo.gl/TjdSoqzFr97dNw4ZA",
+    "postUrl": "",
+    "coords": [39.472632395844755, -0.36335671469016895],
+    "descripcion": "Quiosco histórico de La Alameda que hereda el mote —sin filtros— de su dueña original. Una institución de calle para el aperitivo de siempre"
+  },
+  {
+    "id": "la_cooperativa_del_mar",
+    "nombre": "La cooperativa del Mar",
+    "categorias": ["tradicional","esmorzaret","lateria"],
+    "zona": "Eixample",
+    "puntuacion": null,
+    "precioNivel": 2,
+    "almuerzo": "",
+    "googleMaps": "https://maps.app.goo.gl/9AS1yn3obXSbUSD3A",
+    "postUrl": "",
+    "coords": [39.46032036614146, -0.3746295455147866],
+    "descripcion": "Bar de conservas y tapeo en la antigua pescadería de Russafa, ideal para vermú y picoteo informal sin pretensiones"
+  },
+  {
+    "id": "el_baret_roca",
+    "nombre": "El Baret Roca",
+    "categorias": ["tradicional","esmorzaret","lateria"],
+    "zona": "Roca",
+    "puntuacion": null,
+    "precioNivel": 2,
+    "almuerzo": "",
+    "googleMaps": "https://maps.app.goo.gl/1sZjS2wo3xQZrttk8",
+    "postUrl": "",
+    "coords": [39.52758127462052, -0.3239543445159018],
+    "descripcion": "Bar de conservas y tapeo en la antigua pescadería de Russafa, ideal para vermú y picoteo informal sin pretensiones"
   }
 ]

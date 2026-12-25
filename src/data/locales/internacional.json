@@ -738,11 +738,23 @@
     "zona": "Eixample",
     "puntuacion": 9.5,
     "precioNivel": 2,
-    "googleMaps": "",
+    "googleMaps": "https://maps.app.goo.gl/fSuYwKcQ88nn9rP68",
     "postUrl": "",
     "coords": [39.46640197783668, -0.36606684257173755],
     "destacado": true,
     "descripcion": "Coctelería speakeasy ambientada en los años 20. Experiencia muy recomendada. Recomendado reservar"
+  },
+  {
+    "id": "hawaika",
+    "nombre": "Hawaika",
+    "categorias": ["cocteleria"],
+    "zona": "Eixample",
+    "puntuacion": 7.5,
+    "precioNivel": 2,
+    "googleMaps": "https://maps.app.goo.gl/DBVrCUBQoknbZYg16",
+    "postUrl": "",
+    "coords": [39.46903612795616, -0.38901414640143084],
+    "descripcion": "Coctelería de inspiración polinesia con una decoración tropical muy cuidada. Destaca por sus cócteles elaborados con fruta natural, servidos en originales vasos tiki, además de zumos, batidos y granizados"
   },
   {
     "id": "portafoglio",
@@ -821,5 +833,17 @@
     "coords": [39.47283191757242, -0.3775465505786369],
     "destacado": false,
     "descripcion": "Pizza napoletana artesanal para llevar"
+  },
+  {
+    "id": "raices",
+    "nombre": "Raices",
+    "categorias": ["italiano"],
+    "zona": "Ciutat Vella",
+    "puntuacion": null,
+    "precioNivel": 2,
+    "googleMaps": "https://maps.app.goo.gl/WUafwutV84dwYaK38",
+    "postUrl": "",
+    "coords": [39.476748463580854, -0.37580533960792467],
+    "descripcion": "Pizza contemporánea de autor"
   }
 ]

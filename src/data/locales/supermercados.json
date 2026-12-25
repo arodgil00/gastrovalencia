@@ -143,5 +143,54 @@
     "coords": [39.47563545707402, -0.38549583793964726],
     "imagen": "",
     "descripcion": "Gran variedad de productos de proximidad"
+  },
+  {
+    "id": "el_nino_lloron",
+    "nombre": "El Niño Llorón",
+    "categorias": ["esmorzaret", "supermercado"],
+    "zona": "Eixample",
+    "puntuacion": 9,
+    "precioNivel": 1,
+    "almuerzo": "4 - 6 €",
+    "googleMaps": "https://maps.app.goo.gl/Rb9PrcWzSmxLRkgy5",
+    "postUrl": "",
+    "coords": [39.4633816387477, -0.37224164414310534],
+    "descripcion": "Ultramarinos clásico de barrio con servicio de bocadillos para almorzar en la calle"
+  },
+  {
+    "id": "coso_blasco1",
+    "nombre": "Coso Blasco Charcutería",
+    "categorias": ["supermercado"],
+    "zona": "Extramurs",
+    "puntuacion": 9.5,
+    "precioNivel": 2,
+    "googleMaps": "",
+    "postUrl": "",
+    "coords": [39.469918442922676, -0.38889749694111647],
+    "descripcion": "Clásico de confianza para llenar la cesta o resolver un aperitivo en casa con embutido y queso de calidad"
+  },
+  {
+    "id": "coso_blasco2",
+    "nombre": "Coso Blasco Charcutería",
+    "categorias": ["supermercado"],
+    "zona": "Mislata",
+    "puntuacion": 9.5,
+    "precioNivel": 2,
+    "googleMaps": "https://maps.app.goo.gl/sMttyPZUmGz65rDH6",
+    "postUrl": "",
+    "coords": [39.47714032903008, -0.41836295838310006],
+    "descripcion": "Clásico de confianza para llenar la cesta o resolver un aperitivo en casa con embutido y queso de calidad"
+  },
+  {
+    "id": "coso_blasco3",
+    "nombre": "Coso Blasco Charcutería",
+    "categorias": ["supermercado"],
+    "zona": "L'Olivereta",
+    "puntuacion": 9.5,
+    "precioNivel": 2,
+    "googleMaps": "https://maps.app.goo.gl/4tjBvPsguEo99hyP8",
+    "postUrl": "",
+    "coords": [39.470990933308904, -0.40846826144408255],
+    "descripcion": "Clásico de confianza para llenar la cesta o resolver un aperitivo en casa con embutido y queso de calidad"
   }
 ]

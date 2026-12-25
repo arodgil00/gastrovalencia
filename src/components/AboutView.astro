@@ -7,6 +7,8 @@ import type { Lang } from '../i18n/ui';
 import { translatePath } from '../i18n/utils';
 import proyPortada1 from '../assets/proyecto/proy_portada1.jpg';
 import proyPortada2 from '../assets/proyecto/proy_portada2.jpg';
+import proyPortada3 from '../assets/proyecto/proy_portada3.jpg';
+import proyPortada4 from '../assets/proyecto/proy_portada4.jpg';
 
 // Importaciones de los JSON para calcular las estadísticas en tiempo real
 import tradicionalData from '../data/locales/tradicional.json';
@@ -80,25 +82,23 @@ const content = {
         pageTitle: 'EL PROYECTO',
         pageSubtitle: 'CÓMO SE HA COCINADO GASTRO VALENCIA',
 
-        // Bloque 1: El mapa y la ciudad
+        // Bloque 1: Lista personal a guía compartida
         block1Kicker: 'A PIE DE BARRA Y DE BARRIO',
-        block1Title: 'EL MAPA QUE NOS FALTABA',
-        block1P:
-            'Entre locales pensados para el turista de paso y reseñas infladas en redes, cada vez cuesta más acertar en Valencia. Aquí tienes en un solo mapa los bares, hornos, arrocerías y restaurantes de la ciudad a los que siempre apetece volver.',
+        block1Title: 'UNA LISTA PERSONAL CONVERTIDA EN GUÍA COMPARTIDA',
+        block1P1:
+            'Gastro Valencia nació de una lista personal de bares y restaurantes que quería probar, sitios a los que siempre volvía y recomendaciones de amigos. Cuando la lista empezó a crecer, decidí convertirla en un mapa para reunir y compartir todos esos descubrimientos.',
         statsBanner: 'NUESTROS NÚMEROS A DÍA DE HOY',
         statLocales: 'Locales probados',
         statTop: 'Spots Top',
         statBarrios: 'Barrios y zonas',
 
-        // Bloque 2: Cómo nace y quién hay detrás
-        block2Kicker: 'CÓMO NACE Y QUIÉN HAY DETRÁS',
-        block2Title: 'DE UNA LISTA PERSONAL A UNA GUÍA COMPARTIDA',
+        // Bloque 2: Una ciudad, miles de formas de comer
+        block2Kicker: 'CALLE, MERCADO Y HUERTA',
+        block2Title: 'UNA CIUDAD, MILES DE FORMAS DE COMER',
         block2P1:
-            'Gastro Valencia empezó hace años como unas simples notas en el móvil para no olvidar dónde hacían el mejor cremaet, qué horno tenía las mejores cocas o en qué bar de barrio merecía la pena pedir el menú del día.',
+            'Valencia tiene una cultura gastronómica enorme. Está en los bares de toda la vida, en los almuerzos de los sábados, en las arrocerías de la huerta, en los mercados y también en las cocinas de otros países que forman parte de la ciudad.',
         block2P2:
-            'Detrás del proyecto no hay ninguna agencia ni equipo comercial: solo un valenciano apasionado por comer bien, recorrer barrios y apuntar con criterio propio qué merece la pena pedir en cada mesa.',
-        block2P3:
-            'Cada punto del mapa parte de visitas reales, pagando la cuenta como cualquier cliente y valorando el producto, el trato y la regularidad por encima de cualquier moda pasajera.',
+            'Gastro Valencia quiere recoger todo eso. No solo los restaurantes más conocidos ni los que aparecen siempre en las mismas recomendaciones. También esos pequeños locales que descubres por casualidad, que te recomienda un amigo o que llevan décadas haciendo bien las cosas.',
 
         // Franja 2: Las reglas del juego (Anatomía de una ficha)
         criteriosTitle: 'LAS REGLAS DEL JUEGO',
@@ -162,6 +162,30 @@ const content = {
             }
         ],
 
+        // Franja 2B: Secciones 3 y 4 alternadas tras Las reglas del juego
+        extraBlocks: [
+            {
+                kicker: 'CRITERIO PROPIO, SIN RANKINGS',
+                titulo: 'DETRÁS DE CADA PUNTO HAY UNA HISTORIA.',
+                img: proyPortada3.src,
+                parrafos: [
+                    'El mapa combina locales que he visitado y valorado personalmente con otros que tengo pendientes de descubrir y que han llegado a mí a través de recomendaciones.',
+                    'No pretendo hacer una clasificación definitiva de los mejores restaurantes de Valencia. Las puntuaciones son personales y los Spots Top reúnen aquellos establecimientos que considero especialmente interesantes y que merece la pena conocer.',
+                    'Algunos tendrán su propia reseña, porque hay sitios que merecen algo más que un punto en un mapa.'
+                ]
+            },
+            {
+                kicker: 'BUZÓN ABIERTO A LA CIUDAD',
+                titulo: 'UN PROYECTO QUE CRECE CON CADA DESCUBRIMIENTO.',
+                img: proyPortada4.src,
+                parrafos: [
+                    'Gastro Valencia es un proyecto independiente, construido poco a poco, visita a visita y recomendación a recomendación.',
+                    'La idea es sencilla: tener cada vez más sitios interesantes reunidos en un mismo lugar y hacer que descubrir dónde comer en Valencia sea un poco más fácil.',
+                    'Y si conoces algún sitio que debería estar aquí, quiero descubrirlo.'
+                ]
+            }
+        ],
+
         // Franja 3: Cierre
         cierreTitle: '¿LISTO PARA ELEGIR DÓNDE IR HOY?',
         cierreText:
@@ -173,25 +197,23 @@ const content = {
         pageTitle: 'EL PROJECTE',
         pageSubtitle: "COM S'HA CUINAT GASTRO VALENCIA",
 
-        // Bloc 1: El mapa i la ciutat
+        // Bloc 1: Llista personal a guia compartida
         block1Kicker: 'A PEU DE BARRA I DE BARRI',
-        block1Title: 'EL MAPA QUE ENS FALTAVA',
-        block1P:
-            'Entre locals pensats per al turista de pas i ressenyes inflades en xarxes, cada vegada costa més encertar a València. Ací tens en un sol mapa els bars, forns, arrosseries i restaurants de la ciutat als quals sempre abelleix tornar.',
+        block1Title: 'UNA LLISTA PERSONAL CONVERTIDA EN GUIA COMPARTIDA',
+        block1P1:
+            'Gastro Valencia va nàixer d’una llista personal de bars i restaurants que volia provar, llocs als quals sempre tornava i recomanacions d’amics. Quan la llista va començar a créixer, vaig decidir convertir-la en un mapa per a reunir i compartir tots eixos descobriments.',
         statsBanner: 'ELS NOSTRES NÚMEROS A DIA DE HUI',
         statLocales: 'Locals provats',
         statTop: 'Spots Top',
         statBarrios: 'Barris i zones',
 
-        // Bloc 2: Com naix i qui hi ha darrere
-        block2Kicker: 'COM NAIX I QUI HI HA DARRERE',
-        block2Title: "D'UNA LLISTA PERSONAL A UNA GUIA COMPARTIDA",
+        // Bloc 2: Una ciutat, milers de formes de menjar
+        block2Kicker: 'CARRER, MERCAT I HORTA',
+        block2Title: 'UNA CIUTAT, MILERS DE FORMES DE MENJAR.',
         block2P1:
-            'Gastro Valencia va començar fa anys com unes simples notes al mòbil per a no oblidar on feien el millor cremaet, quin forn tenia les millors coques o en quin bar de barri pagava la pena demanar el menú del dia.',
+            'València té una cultura gastronòmica enorme. Està en els bars de tota la vida, en els esmorzarets dels dissabtes, en les arrosseries de l’horta, en els mercats i també en les cuines d’altres països que formen part de la ciutat.',
         block2P2:
-            'Darrere del projecte no hi ha cap agència ni equip comercial: només un valencià apassionat per menjar bé, recórrer barris i apuntar amb criteri propi què paga la pena demanar en cada taula.',
-        block2P3:
-            'Cada punt del mapa parteix de visites reals, pagant el compte com qualsevol client i valorant el producte, el tracte i la regularitat per damunt de qualsevol moda passatgera.',
+            'Gastro Valencia vol recollir tot això. No sols els restaurants més coneguts ni els que apareixen sempre en les mateixes recomanacions. També eixos xicotets locals que descobreixes per casualitat, que et recomana un amic o que porten dècades fent bé les coses.',
 
         // Franja 2: Les regles del joc
         criteriosTitle: 'LES REGLES DEL JOC',
@@ -256,6 +278,30 @@ const content = {
             }
         ],
 
+        // Franja 2B: Seccions 3 i 4 alternades
+        extraBlocks: [
+            {
+                kicker: 'CRITERI PROPI, SENSE RÀNQUINGS',
+                titulo: 'DARRERE DE CADA PUNT HI HA UNA HISTÒRIA',
+                img: proyPortada3.src,
+                parrafos: [
+                    'El mapa combina locals que he visitat i valorat personalment amb altres que tinc pendents de descobrir i que han arribat a mi a través de recomanacions.',
+                    'No pretenc fer una classificació definitiva dels millors restaurants de València. Les puntuacions són personals i els Spots Top reuneixen aquells establiments que considere especialment interessants i que paga la pena conéixer.',
+                    'Alguns tindran la seua pròpia ressenya, perquè hi ha llocs que mereixen alguna cosa més que un punt en un mapa.'
+                ]
+            },
+            {
+                kicker: 'BUZÓN ABIERTO A LA CIUDAD',
+                titulo: 'UN PROJECTE QUE CREIX AMB CADA DESCOBRIMENT',
+                img: proyPortada4.src,
+                parrafos: [
+                    'Gastro Valencia és un projecte independent, construït a poc a poc, visita a visita i recomanació a recomanació.',
+                    'La idea és senzilla: tindre cada vegada més llocs interessants reunits en un mateix lloc i fer que descobrir on menjar a València siga una mica més fàcil.',
+                    'I si coneixes algun lloc que hauria d’estar ací, vull descobrir-lo.'
+                ]
+            }
+        ],
+
         // Franja 3: Tancament
         cierreTitle: 'LLEST PER A TRIAR ON ANAR HUI?',
         cierreText:
@@ -267,25 +313,23 @@ const content = {
         pageTitle: 'THE PROJECT',
         pageSubtitle: 'HOW GASTRO VALENCIA WAS COOKED UP',
 
-        // Block 1: The map and the city
+        // Block 1: Personal list to shared guide
         block1Kicker: 'AT THE BAR & NEIGHBORHOOD',
-        block1Title: 'THE MAP WE WERE MISSING',
-        block1P:
-            'Between tourist traps and inflated social media hype, finding the real gems in Valencia is getting harder. Here on a single map are the neighborhood bars, bakeries, rice houses, and restaurants worth coming back to.',
+        block1Title: 'A PERSONAL LIST TURNED INTO A SHARED GUIDE',
+        block1P1:
+            'Gastro Valencia started from a personal list of bars and restaurants I wanted to try, places I always went back to, and recommendations from friends. When the list began to grow, I decided to turn it into a map to gather and share all those discoveries.',
         statsBanner: 'OUR NUMBERS TO DATE',
         statLocales: 'Venues visited',
         statTop: 'Spots Top',
         statBarrios: 'Neighborhoods',
 
-        // Block 2: How it started & who is behind it
-        block2Kicker: 'HOW IT STARTED & WHO IS BEHIND IT',
-        block2Title: 'FROM PERSONAL NOTES TO A SHARED GUIDE',
+        // Block 2: One city, thousands of ways to eat
+        block2Kicker: 'STREETS, MARKETS & HUERTA',
+        block2Title: 'ONE CITY, THOUSANDS OF WAYS TO EAT.',
         block2P1:
-            'Gastro Valencia began years ago as simple phone notes to remember where to get the best cremaet, which bakery made the finest traditional pastries, or which corner bar served a standout daily lunch.',
+            'Valencia has a huge food culture. It lives in neighborhood bars, Saturday esmorzarets, rice houses out in the huerta, local markets, and also in the international kitchens that are part of the city.',
         block2P2:
-            'There is no agency or commercial team behind this project—just a Valencia local passionate about good food, exploring neighborhoods, and recording honest recommendations on what to order at every table.',
-        block2P3:
-            'Every pin comes from real visits, paying the bill like any regular customer and valuing ingredients, hospitality, and consistency over passing trends.',
+            'Gastro Valencia aims to capture all of that. Not just the best-known restaurants or the ones that always show up in the same lists, but also those small spots you stumble across, a friend recommends, or that have been doing things right for decades.',
 
         // Section 2: The rules of the game
         criteriosTitle: 'THE RULES OF THE GAME',
@@ -350,6 +394,30 @@ const content = {
             }
         ],
 
+        // Section 2B: Sections 3 and 4 alternating after The rules of the game
+        extraBlocks: [
+            {
+                kicker: 'NO RANKINGS, JUST NOTES',
+                titulo: 'BEHIND EVERY PIN THERE IS A STORY',
+                img: proyPortada3.src,
+                parrafos: [
+                    'The map combines places I have personally visited and rated with others still on my list that came through recommendations.',
+                    'I am not trying to build a definitive ranking of the best restaurants in Valencia. Scores are personal, and Spots Top brings together venues I find especially interesting and worth knowing.',
+                    'Some will have their own review, because certain places deserve more than a pin on a map.'
+                ]
+            },
+            {
+                kicker: 'OPEN TO YOUR TIPS',
+                titulo: 'A PROJECT THAT GROWS WITH EVERY DISCOVERY',
+                img: proyPortada4.src,
+                parrafos: [
+                    'Gastro Valencia is an independent project, built slowly, visit by visit and recommendation by recommendation.',
+                    'The idea is simple: gather more and more interesting spots in one place and make figuring out where to eat in Valencia a little easier.',
+                    'And if you know a place that belongs here, I want to discover it.'
+                ]
+            }
+        ],
+
         // Section 3: Closing
         cierreTitle: 'READY TO PICK WHERE TO EAT TODAY?',
         cierreText:
@@ -365,7 +433,7 @@ const content = {
         <BaseHead description={SITE_DESCRIPTION} />
         <style>
             :root {
-                --accent: #d9381e;
+                --accent: #f47735;
                 --orange-brand: #f47735;
                 --bg-light: #ffffff;
                 --text-main: #111111;
@@ -375,6 +443,9 @@ const content = {
 
                 --franja-criterios-bg: #0b325c;
                 --franja-criterios-texto: #ffffff;
+
+                --franja-historias-bg: #ffffff;
+                --franja-historias-texto: #111111;
 
                 --franja-cierre-bg: #111111;
                 --franja-cierre-texto: #ffffff;
@@ -484,6 +555,13 @@ const content = {
                 padding-bottom: 5rem;
             }
 
+            .franja-historias {
+                background-color: var(--franja-historias-bg);
+                color: var(--franja-historias-texto);
+                padding-top: 5rem;
+                padding-bottom: 5rem;
+            }
+
             .story-stack {
                 display: flex;
                 flex-direction: column;
@@ -491,24 +569,24 @@ const content = {
                 min-width: 0;
             }
 
-            .manifesto-split {
+            .manifesto-split,
+            .manifesto-split.reversed {
                 display: grid;
                 grid-template-columns: 415px 1fr;
                 gap: 3.25rem;
-                align-items: stretch;
+                align-items: start;
                 min-width: 0;
             }
 
             .manifesto-split.reversed {
                 grid-template-columns: 1fr 415px;
-                align-items: start;
             }
 
             .manifesto-square-wrap {
                 position: relative;
-                width: 100%;
+                width: 415px;
+                height: 415px;
                 max-width: 100%;
-                aspect-ratio: 1 / 1;
                 align-self: start;
                 overflow: hidden;
                 border-radius: 0;
@@ -527,15 +605,14 @@ const content = {
             .manifesto-content {
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
+                justify-content: flex-start;
                 align-items: stretch;
-                height: 100%;
                 min-width: 0;
             }
 
-            .manifesto-split.reversed .manifesto-content {
-                justify-content: flex-start;
-                height: auto;
+            .franja-hero .manifesto-split:not(.reversed) .manifesto-content {
+                height: 415px;
+                justify-content: space-between;
             }
 
             .manifesto-text-group {
@@ -581,7 +658,7 @@ const content = {
 
             /* --- BANNER Y 3 CUADRADOS DE NÚMEROS ALINEADOS POR ABAJO --- */
             .inline-stats-block {
-                margin-top: 1.1rem;
+                margin-top: 0;
                 width: 100%;
                 min-width: 0;
             }
@@ -685,7 +762,6 @@ const content = {
                 align-items: flex-start;
             }
 
-            /* Línea horizontal recta con el mismo margen (12px) hacia la ficha y hacia el texto */
             .anatomy-col-left .callout-item::before {
                 content: '';
                 position: absolute;
@@ -706,7 +782,6 @@ const content = {
                 background-color: rgba(255, 255, 255, 0.52);
             }
 
-            /* Coordenadas verticales ajustadas */
             .callout-top {
                 top: 6px;
             }
@@ -1020,8 +1095,14 @@ const content = {
                 }
                 .manifesto-square-wrap {
                     width: 100%;
+                    height: auto;
+                    aspect-ratio: 1 / 1;
                     max-width: 100%;
                     margin: 0 auto;
+                }
+                .franja-hero .manifesto-split:not(.reversed) .manifesto-content {
+                    height: auto;
+                    gap: 1.5rem;
                 }
                 .manifesto-content {
                     height: auto;
@@ -1081,7 +1162,7 @@ const content = {
                                 <div class="manifesto-text-group">
                                     <span class="manifesto-kicker">{content.block1Kicker}</span>
                                     <h2>{content.block1Title}</h2>
-                                    <p>{content.block1P}</p>
+                                    <p>{content.block1P1}</p>
                                 </div>
 
                                 <div class="inline-stats-block">
@@ -1112,7 +1193,6 @@ const content = {
                                     <h2>{content.block2Title}</h2>
                                     <p>{content.block2P1}</p>
                                     <p>{content.block2P2}</p>
-                                    <p>{content.block2P3}</p>
                                 </div>
                             </div>
 
@@ -1188,6 +1268,42 @@ const content = {
                                 </div>
                             ))}
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FRANJA 2B: SECCIONES 3 Y 4 ALTERNADAS TRAS LAS REGLAS DEL JUEGO -->
+            <section class="franja franja-historias">
+                <div class="franja-inner">
+                    <div class="story-stack">
+                        {content.extraBlocks.map((bloque, idx) => {
+                            const isReversed = idx % 2 === 1;
+                            return (
+                                <div class={`manifesto-split ${isReversed ? 'reversed' : ''}`}>
+                                    {!isReversed && (
+                                        <div class="manifesto-square-wrap">
+                                            <img src={bloque.img} alt={bloque.titulo} />
+                                        </div>
+                                    )}
+
+                                    <div class="manifesto-content">
+                                        <div class="manifesto-text-group">
+                                            <span class="manifesto-kicker">{bloque.kicker}</span>
+                                            <h2>{bloque.titulo}</h2>
+                                            {bloque.parrafos.map((p) => (
+                                                <p>{p}</p>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {isReversed && (
+                                        <div class="manifesto-square-wrap">
+                                            <img src={bloque.img} alt={bloque.titulo} />
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
